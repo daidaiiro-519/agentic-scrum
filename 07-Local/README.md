@@ -28,13 +28,13 @@
 
 ## ChatGPT デスクトップのローカル Codex ホスト
 
-Settings → MCP servers → Add server で STDIO を選べる場合、名前 relay-local、command にPythonの絶対パス、引数に relay_local.py の絶対パスを1つ指定し、保存・再起動します。利用するローカルホストの画面でツール一覧と会話内UIの両方を確認してください。Web版のカスタムMCP登録画面へファイルパスを貼り付けても動きません。Web版で使うには別途リモート接続経路が必要です。
+Settings → Plugins → MCP servers → Add で STDIO を選べる場合、名前 relay_local、command にPythonの絶対パス、引数に relay_local.py の絶対パスを1つ指定し、保存・再起動します。利用するローカルホストの画面でツール一覧と会話内UIの両方を確認してください。Web版のカスタムMCP登録画面へファイルパスを貼り付けても動きません。Web版で使うには別途リモート接続経路が必要です。
 
 ## データの扱い
 
 サーバー自身は外部通信をしません。ツール結果には項目のID、件名、メモが含まれ、ホストやクラウドのAIに渡り得ます。まず架空データで試してください。別のDBを使う場合は引数に --db と専用の新規ファイルの絶対パスを追加します。既存の業務DBは指定しないでください。添付ファイルや別サイトを埋め込む機能は試作に含みません。
 
-公式Python MCPクライアントによるstdio接続、SQLiteの再起動後の読み出し、模擬ホストのブラウザ描画と開閉を確認しました。Claude Desktop、ChatGPT実機は未検証です。
+公式Python MCPクライアントによるstdio接続、SQLiteの再起動後の読み出し、模擬ホストのブラウザ描画と開閉を確認しました。ChatGPT Work の保存済み会話ではツール結果を確認できました。カード表示は未確認です。[検証結果と診断方法](verification.md)
 
 - [Claude Desktop のローカル MCP Apps 公式例](https://claude.com/docs/connectors/building/mcp-apps/getting-started)
 - [OpenAI のローカル MCP 設定](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)

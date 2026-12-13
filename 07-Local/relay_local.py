@@ -1,5 +1,6 @@
 """Local-only, read-only MCP Apps prototype. Python 3.10+ standard library."""
 import argparse
+from datetime import datetime, timezone
 import json
 import sqlite3
 import sys
@@ -14,7 +15,8 @@ TOOL = {
     'description': 'Read the first 20 pending items from the local Relay demo database.',
     'inputSchema': {'type': 'object', 'properties': {}, 'additionalProperties': False},
     'annotations': {'readOnlyHint': True, 'destructiveHint': False, 'openWorldHint': False},
-    '_meta': {'ui': {'resourceUri': URI}},
+    '_meta': {'ui': {'resourceUri': URI}, 'openai/outputTemplate': URI,
+              'openai/ui': {'preferredModelDisplayMode': 'inline'}},
 }
 EXAMPLES = [('PBI 01','いつもの豆を再購入','前回1,600円、今回1,800円。追加前に差額に気づけますか？'),
             ('候補 03','ギフトにメッセージを添える','注文時に短い言葉を添えられる試作を検討します。')]
@@ -58,7 +60,7 @@ def dispatch(msg, path):
     if method=='initialize':
         v = params.get('protocolVersion')
         result = {'protocolVersion':v if v in ('2024-11-05','2025-03-26','2025-06-18','2025-11-25') else '2025-11-25',
-                  'serverInfo':{'name':'relay-local','version':'0.1.0'},
+                  'serverInfo':{'name':'relay-local','version':'0.2.0'},
                   'capabilities':{'resources':{},'tools':{}}}
     elif method=='ping':
         result = {}
@@ -90,6 +92,7 @@ def main():
     args = argparse.ArgumentParser()
     args.add_argument('--db',type=Path,default=Path.home()/'.relay-local-demo'/'relay.sqlite3')
     args.add_argument('--check',action='store_true')
+    args.add_argument('--trace',action='store_true',help='Log method names only, next to the demo DB.')
     opts = args.parse_args()
     path = opts.db.expanduser().resolve()
     prepare(path)
@@ -98,7 +101,16 @@ def main():
         return
     for line in sys.stdin.buffer:
         try:
-            result = dispatch(json.loads(line),path)
+            msg = json.loads(line)
+            result = dispatch(msg,path)
+            if opts.trace and isinstance(msg,dict) and msg.get('method') in (
+                    'initialize','tools/list','resources/list','tools/call','resources/read'):
+                status = 'ok' if result and 'result' in result else 'error'
+                try:
+                    with path.with_name(path.name+'.trace.log').open('a',encoding='utf-8') as log:
+                        print(datetime.now(timezone.utc).isoformat(),msg['method'],status,file=log)
+                except OSError:
+                    print('Relay trace could not be saved.',file=sys.stderr)
         except (ValueError, RecursionError):
             result = {'jsonrpc':'2.0','id':None,'error':{'code':-32700,'message':'Parse error'}}
         if result is not None:

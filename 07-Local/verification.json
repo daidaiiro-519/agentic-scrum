@@ -1,0 +1,104 @@
+{
+  "baseline": {
+    "server": "relay_local",
+    "tool": "relay_inbox",
+    "status": "completed",
+    "mcpAppResourceUri": "ui://relay/local-inbox-v1.html",
+    "mcpAppUi": null,
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Relay Local ｜ 確認待ち\nPBI 01　いつもの豆を再購入\n候補 03　ギフトにメッセージを添える"
+        }
+      ],
+      "structuredContent": {
+        "items": [
+          {
+            "id": "PBI 01",
+            "title": "いつもの豆を再購入",
+            "note": "前回1,600円、今回1,800円。追加前に差額に気づけますか？"
+          },
+          {
+            "id": "候補 03",
+            "title": "ギフトにメッセージを添える",
+            "note": "注文時に短い言葉を添えられる試作を検討します。"
+          }
+        ],
+        "more": false,
+        "sample": true
+      },
+      "_meta": null
+    }
+  },
+  "inline": {
+    "server": "relay_local",
+    "tool": "relay_inbox",
+    "status": "completed",
+    "mcpAppResourceUri": "ui://relay/local-inbox-v1.html",
+    "mcpAppUi": {
+      "resourceUri": "ui://relay/local-inbox-v1.html",
+      "preferredModelDisplayMode": "inline"
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Relay Local ｜ 確認待ち\nPBI 01　いつもの豆を再購入\n候補 03　ギフトにメッセージを添える"
+        }
+      ],
+      "structuredContent": {
+        "items": [
+          {
+            "id": "PBI 01",
+            "title": "いつもの豆を再購入",
+            "note": "前回1,600円、今回1,800円。追加前に差額に気づけますか？"
+          },
+          {
+            "id": "候補 03",
+            "title": "ギフトにメッセージを添える",
+            "note": "注文時に短い言葉を添えられる試作を検討します。"
+          }
+        ],
+        "more": false,
+        "sample": true
+      },
+      "_meta": null
+    }
+  },
+  "inline_compat": {
+    "server": "relay_local",
+    "tool": "relay_inbox",
+    "status": "completed",
+    "mcpAppResourceUri": "ui://relay/local-inbox-v1.html",
+    "mcpAppUi": {
+      "resourceUri": "ui://relay/local-inbox-v1.html",
+      "preferredModelDisplayMode": "inline"
+    },
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Relay Local ｜ 確認待ち\nPBI 01　いつもの豆を再購入\n候補 03　ギフトにメッセージを添える"
+        }
+      ],
+      "structuredContent": {
+        "items": [
+          {
+            "id": "PBI 01",
+            "title": "いつもの豆を再購入",
+            "note": "前回1,600円、今回1,800円。追加前に差額に気づけますか？"
+          },
+          {
+            "id": "候補 03",
+            "title": "ギフトにメッセージを添える",
+            "note": "注文時に短い言葉を添えられる試作を検討します。"
+          }
+        ],
+        "more": false,
+        "sample": true
+      },
+      "_meta": null
+    }
+  }
+}

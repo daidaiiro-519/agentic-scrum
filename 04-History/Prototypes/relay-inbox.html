@@ -1,0 +1,222 @@
+<div id="relay-mcp-inbox" lang="ja">
+<style>
+#relay-mcp-inbox{container-type:inline-size}
+#relay-mcp-inbox .ry-stage{padding:12px 8px}
+#relay-mcp-inbox .ry{
+ --paper:light-dark(#fff,#202124);--ink:light-dark(#19202a,#f6f6f6);--sub:light-dark(#606972,#b8bec7);--edge:light-dark(#e5e6e8,#414448);--quiet:light-dark(#f5f6f7,#2e3034);--warm:light-dark(#fbf4e8,#372e23);--coffee:light-dark(#633919,#ffd2a1);--mint:light-dark(#e4f5ec,#183a31);--green:light-dark(#0c6f50,#83e9bb);--sky:light-dark(#edf1ff,#303550);--blue:light-dark(#3d54b6,#b5c0ff);--round:21px;--gap:16px;
+ font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;letter-spacing:.005em;color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:var(--round);box-shadow:0 3px 12px #101c2b08;overflow:hidden;max-width:720px;margin:auto;overflow-wrap:anywhere}
+#relay-mcp-inbox .ry *{box-sizing:border-box}
+#relay-mcp-inbox .ry :is(h2,h3,p){margin:0;font:inherit}
+#relay-mcp-inbox .ry h2{font-size:18px;line-height:1.45;font-weight:650;letter-spacing:-.025em}
+#relay-mcp-inbox .ry h3{font-size:15px;font-weight:600}
+#relay-mcp-inbox .ry button{font:inherit;font-size:13px;line-height:1.4;font-weight:550;border:1px solid var(--edge);background:var(--paper);color:var(--ink);padding:9px 14px;border-radius:20px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;min-height:36px;transition:background .15s,transform .15s}
+#relay-mcp-inbox .ry button:hover{background:var(--quiet)}
+#relay-mcp-inbox .ry button:active{transform:scale(.98)}
+#relay-mcp-inbox .ry .act{background:var(--ink);color:var(--paper);border-color:transparent}
+#relay-mcp-inbox .ry .act:hover{opacity:.86}
+#relay-mcp-inbox .ry .flat{padding:5px 0;background:none;border:0;min-height:30px;color:var(--sub);border-radius:6px}
+#relay-mcp-inbox .ry .flat:hover{color:var(--ink);text-decoration:underline}
+#relay-mcp-inbox .ry .bar,#relay-mcp-inbox .ry .flex{display:flex;gap:8px;align-items:center;min-width:0;flex-wrap:wrap}
+#relay-mcp-inbox .ry .bar{justify-content:space-between}
+#relay-mcp-inbox .ry .top{padding:15px 20px 13px;border-bottom:1px solid var(--edge)}
+#relay-mcp-inbox .ry .name{font-size:17px;letter-spacing:-.5px;font-weight:700}
+#relay-mcp-inbox .ry .brand{width:26px;height:26px;border-radius:8px;color:#fff;background:#ed6128;display:grid;place-items:center;transform:rotate(-4deg)}
+#relay-mcp-inbox .ry .tiny{font-size:12px;color:var(--sub)}
+#relay-mcp-inbox .ry .small{font-size:13px;color:var(--sub)}
+#relay-mcp-inbox .ry .pad{padding:var(--gap) 20px;display:grid;gap:var(--gap);min-width:0}
+#relay-mcp-inbox .ry .tabs{display:flex;padding:3px;background:var(--quiet);border-radius:24px;gap:2px;width:fit-content}
+#relay-mcp-inbox .ry .tabs button{background:transparent;border:none;padding:6px 13px;color:var(--sub);min-height:32px;font-size:13px;gap:7px}
+#relay-mcp-inbox .ry .tabs button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 3px #0002;color:var(--ink)}
+#relay-mcp-inbox .ry .count{font-variant-numeric:tabular-nums;font-size:12px;font-weight:650}
+#relay-mcp-inbox .ry .item{display:grid;align-items:center;gap:14px;grid-template-columns:76px minmax(0,1fr) auto;width:100%;padding:0;text-align:left;justify-content:initial;border:none;background:none;border-radius:10px}
+#relay-mcp-inbox .ry .item:hover{background:var(--quiet)}
+#relay-mcp-inbox .ry .item + .item{border-radius:0;border-top:1px solid var(--edge);padding-top:var(--gap)}
+#relay-mcp-inbox .ry .words{display:grid;gap:4px;text-align:left;font-weight:400;min-width:0}
+#relay-mcp-inbox .ry .title{font-size:15px;font-weight:600;letter-spacing:-.02em}
+#relay-mcp-inbox .ry .tag{display:inline-flex;align-items:center;gap:4px;color:var(--green);font-weight:550;font-size:12px}
+#relay-mcp-inbox .ry .alt{color:var(--blue)}
+#relay-mcp-inbox .ry .open{display:inline-flex;align-items:center;gap:5px;background:var(--quiet);border-radius:22px;padding:9px 12px;font-size:13px}
+#relay-mcp-inbox .ry .item:hover .open{background:var(--ink);color:var(--paper)}
+#relay-mcp-inbox .ry .picture{background:var(--warm);border-radius:14px;display:grid;place-items:center;width:76px;height:76px;isolation:isolate;overflow:hidden}
+#relay-mcp-inbox .ry .picture.gift{background:var(--sky)}
+#relay-mcp-inbox .ry .paint{position:relative;display:block;width:40px;height:52px;transform:rotate(-7deg);filter:drop-shadow(1px 4px 2px #572b0924)}
+#relay-mcp-inbox .ry .bag{background:linear-gradient(90deg,#d35b12 7%,#ff872d 8%,#ff9d41 87%,#f47826 89%);clip-path:polygon(6% 0,95% 0,94% 17%,100% 98%,0 100%,7% 17%);overflow:hidden;color:#fff6e5;text-align:center;font:800 10px/1.2 Georgia,serif;padding-top:13px;letter-spacing:-.4px}
+#relay-mcp-inbox .ry .bag:before{content:"";position:absolute;inset:3px 0 auto;height:2px;background:#d36023;box-shadow:0 2px #ffb462}
+#relay-mcp-inbox .ry .bag:after{content:"";position:absolute;inset:22px 0 0;background:radial-gradient(ellipse 36px 14px at 80% 98%,#185744 73%,transparent 75%),radial-gradient(ellipse 28px 17px at 9% 100%,#83a45c 78%,transparent 80%),radial-gradient(circle at 50% 61%,#fff0aa 6px,transparent 7px)}
+#relay-mcp-inbox .ry .parcel{height:32px;width:42px;background:linear-gradient(90deg,#8388d3 42%,#ffeac7 42% 58%,#696fb7 58%);transform:rotate(7deg);border-radius:2px;margin-top:9px}
+#relay-mcp-inbox .ry .parcel:after{content:"";position:absolute;left:-3px;top:0;width:48px;height:8px;background:linear-gradient(90deg,#9397e8 42%,#fff1d8 42% 58%,#9397e8 58%);box-shadow:0 2px #37355536;border-radius:2px}
+#relay-mcp-inbox .ry .parcel i{position:absolute;width:19px;height:13px;left:5px;top:-12px;border-radius:80% 70% 0 60%;border:4px solid #e5ae5d;transform:rotate(19deg)}
+#relay-mcp-inbox .ry .parcel i+i{left:19px;transform:scaleX(-1) rotate(19deg)}
+#relay-mcp-inbox .ry .foot{border-top:1px solid var(--edge);padding:13px 20px}
+#relay-mcp-inbox .ry .shop{border-radius:15px;background:var(--warm);color:var(--coffee);padding:16px;display:grid;gap:14px}
+#relay-mcp-inbox .ry .shop .picture{width:94px;height:94px}
+#relay-mcp-inbox .ry .shop .paint{scale:1.55}
+#relay-mcp-inbox .ry .product{display:flex;align-items:center;gap:16px}
+#relay-mcp-inbox .ry .shop .picture.gift{background:none}
+#relay-mcp-inbox .ry .shopname{font:600 18px Georgia,serif;letter-spacing:-.6px}
+#relay-mcp-inbox .ry .shop .action{background:var(--coffee);color:var(--warm);border:0}
+#relay-mcp-inbox .ry .price{font-size:18px;font-weight:650;font-variant-numeric:tabular-nums}
+#relay-mcp-inbox .ry .diff{font-size:12px;background:light-dark(#ffe2c5,#643b23);color:light-dark(#9e4300,#ffd3ad);padding:3px 8px;border-radius:6px}
+#relay-mcp-inbox .ry .big .product{flex-direction:column;text-align:center;padding:8px 0 12px}
+#relay-mcp-inbox .ry .big .product .flex{justify-content:center}
+#relay-mcp-inbox .ry .big .picture{height:146px;width:160px}
+#relay-mcp-inbox .ry .big .paint{scale:2.5}
+#relay-mcp-inbox .ry .big .shop .action{width:100%}
+#relay-mcp-inbox .ry .sheet{display:grid;gap:12px;background:var(--quiet);border-radius:14px;padding:16px}
+#relay-mcp-inbox .ry .sheet p{font-size:13px}
+#relay-mcp-inbox .ry textarea{width:100%;min-height:78px;resize:vertical;border:1px solid var(--edge);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;padding:12px;display:block;margin-top:8px}
+#relay-mcp-inbox .ry .check{color:var(--green);display:inline-flex;align-items:center;gap:6px}
+#relay-mcp-inbox .ry .commit{width:40px;height:40px;display:grid;place-items:center;color:var(--green);background:var(--mint);border-radius:50%}
+#relay-mcp-inbox .ry .step{display:flex;align-items:center;gap:10px}
+#relay-mcp-inbox .ry .screen{min-width:0}
+#relay-mcp-inbox .ry .screen.to{animation:relay-in .22s ease both}
+#relay-mcp-inbox .ry .screen.back{animation:relay-out .22s ease both}
+@keyframes relay-in{from{transform:translateX(15px);opacity:.35}to{transform:none;opacity:1}}
+@keyframes relay-out{from{transform:translateX(-15px);opacity:.35}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#relay-mcp-inbox .ry .screen{animation:none!important}}
+@media(pointer:coarse){#relay-mcp-inbox .ry button:not(.item){min-height:44px}}
+@container(max-width:520px){
+#relay-mcp-inbox .ry-stage{padding:8px 0}
+#relay-mcp-inbox .ry .pad,#relay-mcp-inbox .ry .top,#relay-mcp-inbox .ry .foot{padding-left:13px;padding-right:13px}
+#relay-mcp-inbox .ry .item{grid-template-columns:50px minmax(0,1fr) 17px;gap:9px}
+#relay-mcp-inbox .ry .picture{width:50px;height:60px;border-radius:9px}
+#relay-mcp-inbox .ry .paint{scale:.83}
+#relay-mcp-inbox .ry .open{padding:0;background:none}
+#relay-mcp-inbox .ry .open span,#relay-mcp-inbox .ry .long{display:none}
+#relay-mcp-inbox .ry .shop{padding:13px}
+#relay-mcp-inbox .ry .product{gap:8px}
+#relay-mcp-inbox .ry .shop .picture{width:62px;height:80px;flex-shrink:0}
+#relay-mcp-inbox .ry .shop .paint{scale:1.15}
+#relay-mcp-inbox .ry .big .picture{width:132px;height:130px}
+#relay-mcp-inbox .ry .big .paint{scale:2}
+#relay-mcp-inbox .ry .tabs button{padding:6px 10px}
+#relay-mcp-inbox .ry .title{font-size:14px}
+}
+</style>
+<div class="viz-dotted-background ry-stage">
+<section class="ry" aria-label="Relay の会話内カード">
+<div class="top bar">
+<div class="flex"><span class="brand"><i data-lucide="repeat-2" aria-hidden="true"></i></span><span class="name">Relay</span><span class="tiny"> /　KISSA Coffee</span></div>
+<span class="tiny">MCP Apps<span class="long">　·　操作デモ</span></span>
+</div>
+<div id="ry-window" aria-live="polite"></div>
+</section>
+</div>
+<details class="ry-map">
+<summary>画面遷移をまとめて見る</summary>
+<div class="ry-steps">
+<div class="ry-plate"><svg viewBox="0 0 198 106" role="img" aria-label="会話の中に2件の一覧が現れ、上の行を選択"><g class="ry-drawing" transform="translate(6 5)">
+<rect width="186" height="96" rx="9"/><path d="M114 9h60m-162 9h62"/><rect x="12" y="25" width="162" height="53" rx="6"/><rect class="ry-hit" x="16" y="29" width="154" height="21" rx="4"/><rect x="22" y="33" width="14" height="13" rx="2"/><path d="M42 37h55m-55 5h83m33-7 4 4-4 4"/><rect x="22" y="56" width="14" height="13" rx="2"/><path d="M42 60h75m-75 5h54m62-7 4 4-4 4"/><rect x="12" y="84" width="162" height="6" rx="3"/></g></svg><span>Inbox<span class="text-small text-muted">確認するPBIを選ぶ</span></span></div>
+<svg class="ry-link" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><defs><marker id="ry-head" orient="auto" markerUnits="userSpaceOnUse" refX="8" refY="5" markerWidth="10" markerHeight="10"><path d="M1 1L8 5 1 9" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><line class="over" x1="5%" x2="95%" y1="50%" y2="50%" marker-end="url(#ry-head)"/><line class="down" x1="50%" x2="50%" y1="6%" y2="94%" marker-end="url(#ry-head)"/></svg>
+<div class="ry-plate"><svg viewBox="0 0 198 106" role="img" aria-label="同じ会話の中で一覧が再購入のプレビューに切り替わる"><g class="ry-drawing" transform="translate(6 5)"><rect width="186" height="96" rx="9"/><path d="M114 9h60m-162 9h62"/><rect x="12" y="25" width="162" height="53" rx="6"/><path d="M21 33h32m-32 5h18"/><rect class="ry-hit" x="21" y="42" width="143" height="20" rx="4"/><path d="M31 45h10l2 14H29Z M31 48h10 M49 49h42m-42 6h22"/><rect x="124" y="47" width="34" height="10" rx="4"/><rect x="96" y="67" width="30" height="6" rx="3"/><rect x="130" y="67" width="32" height="6" rx="3" fill="currentColor"/><rect x="12" y="84" width="162" height="6" rx="3"/></g></svg><span>実物を確認<span class="text-small text-muted">変更前と変更後を試す</span></span></div>
+<svg class="ry-link" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><line class="over" x1="5%" x2="95%" y1="50%" y2="50%" marker-end="url(#ry-head)"/><line class="down" x1="50%" x2="50%" y1="6%" y2="94%" marker-end="url(#ry-head)"/></svg>
+<div class="ry-plate"><svg viewBox="0 0 198 106" role="img" aria-label="判断の結果と次の1件のボタンが残り、下の会話欄からも続けられる"><g class="ry-drawing" transform="translate(6 5)"><rect width="186" height="96" rx="9"/><path d="M114 9h60m-162 9h62"/><rect x="12" y="25" width="162" height="42" rx="6"/><circle cx="34" cy="45" r="11" class="ry-hit"/><path d="m29 45 3 3 7-7M54 41h62m-62 8h35"/><rect class="ry-hit" x="126" y="50" width="38" height="11" rx="5"/><rect x="12" y="84" width="162" height="6" rx="3"/></g></svg><span>承認・差し戻し<span class="text-small text-muted">次の1件へ、または会話へ</span></span></div>
+</div></details>
+<style>
+#relay-mcp-inbox .ry-map{margin:6px 8px 0}
+#relay-mcp-inbox .ry-map summary{cursor:pointer;color:var(--muted-foreground)}
+#relay-mcp-inbox .ry-steps{display:grid;grid-template-columns:1fr 50px 1fr 50px 1fr;align-items:center;margin-top:12px}
+#relay-mcp-inbox .ry-plate{text-align:center;min-width:0}
+#relay-mcp-inbox .ry-plate svg{width:100%;display:block}
+#relay-mcp-inbox .ry-plate span{display:block}
+#relay-mcp-inbox .ry-drawing{stroke:color-mix(in srgb,var(--foreground) 52%,var(--background));stroke-linecap:round;fill:var(--background)}
+#relay-mcp-inbox .ry-drawing path{fill:none}
+#relay-mcp-inbox .ry-drawing .ry-hit{fill:color-mix(in srgb,var(--orange) 28%,var(--background));stroke:none}
+#relay-mcp-inbox .ry-link{display:block;width:100%;height:16px;color:var(--muted-foreground);transform:translateY(-22px)}
+#relay-mcp-inbox .ry-link .down{display:none}
+@container(max-width:590px){
+#relay-mcp-inbox .ry-steps{grid-template-columns:1fr}
+#relay-mcp-inbox .ry-plate{display:grid;grid-template-columns:42% 1fr;gap:15px;align-items:center;text-align:left}
+#relay-mcp-inbox .ry-link{width:42%;height:27px;transform:none}
+#relay-mcp-inbox .ry-link .down{display:inline}
+#relay-mcp-inbox .ry-link .over{display:none}
+}
+</style>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('relay-mcp-inbox'),panel=root.querySelector('#ry-window'),surface=root.querySelector('.ry')
+const defaults={page:'in',id:0,done:['',''],memo:['',''],cart:false,gift:false,stage:0,before:false,via:'in'}
+let s=structuredClone(defaults)
+const titles=['いつもの豆を再購入','ギフトにメッセージを添える']
+const status=['品質確認','PBI候補']
+const outcome=['品質を承認しました','PBIに登録しました']
+const secondary=['修正を依頼しました','候補を保留にしました']
+const icon=n=>'<i data-lucide="'+n+'" aria-hidden="true"></i>'
+const btn=(key,label,style='')=>'<button type="button" class="'+style+'" data-do="'+key+'">'+label+'</button>'
+const text=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const art=i=>i?'<span class="picture gift"><span class="paint parcel"><i></i><i></i></span></span>':'<span class="picture"><span class="paint bag">KISSA</span></span>'
+const pending=()=>[0,1].filter(i=>!s.done[i])
+const outCount=()=>1+(s.done[0]==='return'?1:0)
+function row(i){
+const subtitle=i?'注文時に短い言葉を添えられる試作です。':'前回からの値上がりを、カート追加前に表示します。'
+return btn('pick'+i,art(i)+'<span class="words"><span class="flex"><span class="tag '+(i?'alt':'')+'">'+icon(i?'lightbulb':'circle-check')+status[i]+'</span><span class="tiny">'+(i?'候補 03':'PBI 01　·　v2')+'</span></span><span class="title">'+titles[i]+'</span><span class="small">'+subtitle+'</span></span><span class="open"><span>'+(i?'試作を見る':'確認する')+'</span>'+icon('chevron-right')+'</span>','item')
+}
+function inbox(){
+const out=s.page==='out',nums=[pending().length,outCount()]
+const tab=(a,n,i)=>'<button type="button" data-do="'+a+'" aria-pressed="'+(s.page===a)+'">'+icon(i?'send':'inbox')+n+' <span class="count">'+nums[i]+'</span></button>'
+let content=out?'<div class="step">'+icon('loader')+'<div class="words"><h3>お気に入りから豆を探す</h3><span class="small">PBI 02　·　実装中　／　絞り込みの動作を検証中</span></div></div>'+(s.done[0]==='return'?'<div class="step">'+icon('rotate-ccw')+'<div class="words"><h3>'+titles[0]+'</h3><span class="small">PBI 01　·　修正待ち　／　'+text(s.memo[0])+'</span></div></div>':''):pending().map(row).join('')||'<div class="check">'+icon('check-check')+' 今のところ、確認待ちはありません。</div>'
+return '<div class="pad"><div class="bar"><div class="tabs">'+tab('in','Inbox',0)+tab('out','Outbox',1)+'</div><span class="tiny long">'+(out?'AIに依頼中':'チームの確認待ち')+'</span></div>'+content+'</div>'+(s.done.some(Boolean)?'<div class="foot bar"><span class="small">今回の判断</span>'+btn('history','履歴を見る '+icon('chevron-right'),'flat')+'</div>':'')
+}
+function preview(){
+let i=s.id
+let line=i?(s.gift?'「いつもありがとう」':'メッセージカードなし'):(s.before?'現在の価格':'前回 ¥1,600　→　今回')
+let title=i?'ギフトセット':'Asanagi Blend'
+let body='<div class="product">'+art(i)+'<div class="words"><h3>'+title+'</h3><span>'+line+'</span><div class="flex"><span class="price">'+(i?'¥3,200':'¥1,800')+'</span>'+(!i&&!s.before?'<span class="diff">+ ¥200</span>':'')+'</div></div></div>'
+let controls=i?btn('gift',s.gift?'カードを外す':'「いつもありがとう」を添える','action'):s.cart?'<div class="bar"><span class="check">'+icon('check')+'カートに1点追加</span>'+btn('remove','取り消す')+'</div>':s.stage?'<div class="words"><h3>前回より200円高くなりました。</h3><div class="flex">'+btn('add','¥1,800 で追加','action')+btn('stop','やめる')+'</div></div>':btn('try',icon('shopping-bag')+'もう一度買う','action')
+return '<div class="shop"><div class="bar"><span class="shopname">KISSA Coffee</span><span class="tiny">'+(i?'試作':'注文履歴　·　デモ')+'</span></div>'+body+controls+'</div>'
+}
+function back(key='in',label='Inbox'){return btn(key,icon('arrow-left')+label,'flat')}
+function detail(){
+let i=s.id,big=s.page==='big',proof=s.page==='proof'
+return '<div class="pad '+(big?'big':'')+'"><div class="bar">'+(big||proof?back('detail','確認に戻る'):back())+'<span class="tiny">'+(i?'候補 03　·　価値の確認':'PBI 01　·　品質の確認　·　v2')+'</span></div><div class="words"><h2>'+titles[i]+'</h2><p class="small">'+(i?'注文時に一言添えられたら、贈り物に使いたいですか？':'カートに入れる前に、価格の変化に気づけますか？')+'</p></div>'+
+(proof?'<div class="sheet"><h3>PR #42　再購入時の価格確認</h3><p>変更前　現在の価格で即座に追加</p><p>変更後　差額を表示し、価格が変わった場合は同意後に追加</p><div class="words"><span class="check">'+icon('check')+'取消時はカートに追加されない</span><span class="check">'+icon('check')+'同意後は商品が1点だけ増える</span><span class="check">'+icon('check')+'キーボードで確認と取消ができる</span></div><span class="tiny">検証結果はすべてデモ用です。</span></div>':
+'<div class="bar">'+(i?'<span class="small">試作プレビュー</span>':'<div class="tabs">'+[0,1].map(v=>'<button type="button" data-do="version'+v+'" aria-pressed="'+(s.before===!v)+'">'+(v?'変更後':'変更前')+'</button>').join('')+'</div>')+btn(big?'detail':'big',icon(big?'minimize-2':'maximize-2')+(big?'縮小':'拡大'),'flat')+'</div>'+preview())+'</div>'+
+(big?'':'<div class="foot bar">'+(i?'<span class="tiny">候補の判断</span>':btn(proof?'detail':'proof',icon(proof?'eye':'git-pull-request')+(proof?'実物を見る':'PRと検証結果'),'flat'))+'<div class="flex">'+btn('return',i?'保留':'差し戻す')+btn('approve',i?'PBIに登録':'承認する','act')+'</div></div>')
+}
+function decision(){
+const i=s.id,ok=s.page==='approve'
+return '<div class="pad">'+back('detail','確認に戻る')+'<div class="words"><span class="tiny">'+titles[i]+'</span><h2>'+(ok?(i?'この候補をPBIに登録しますか？':'v2 の品質を承認しますか？'):(i?'この候補を保留にしますか？':'どこを直してほしいですか？'))+'</h2></div>'+(ok?'<p class="small">'+(i?'バックログに追加します。着手時期は別途決められます。':'確認結果をチームに共有します。マージや公開は行いません。')+'</p>':(!i?'<form id="ry-note"><label>修正の理由<textarea maxlength="300" required placeholder="例　差額を商品名のすぐ下に出してほしい">'+text(s.memo[0])+'</textarea></label></form>'+btn('example','「差額をもっと目立たせて」を使う','flat'):'<p class="small">履歴に残し、後で検討できます。</p>'))+'</div><div class="foot bar">'+btn('detail','キャンセル')+btn('commit',ok?(i?'登録する':'承認を確定'):(i?'保留する':'修正を依頼'),'act')+'</div>'
+}
+function result(){
+const i=s.id,ok=s.done[i]==='approve'
+return '<div class="pad"><div class="step"><span class="commit">'+icon(ok?'check':i?'clock':'send')+'</span><div class="words"><span class="tiny">'+titles[i]+(i?'':'　·　v2')+'</span><h2>'+(ok?outcome[i]:secondary[i])+'</h2></div></div><p class="small">'+(ok?(i?'PBI 03 としてバックログに追加しました。':'品質の確認は完了です。次はPOや関係者が実物を試せます。'):i?'候補の判断を履歴に残しました。':'同じ目的のスレッドに返しました。「'+text(s.memo[i])+'」')+'</p></div><div class="foot bar">'+back('in','Inboxへ')+(pending().length?btn('pick'+pending()[0],'次の1件へ '+icon('arrow-right'),'act'):btn('out','Outboxを見る'))+'</div>'
+}
+function history(){
+return '<div class="pad">'+back()+'<h2>今回の判断</h2>'+[0,1].filter(i=>s.done[i]).map(i=>'<div class="bar"><div class="words"><h3>'+titles[i]+'</h3><span class="small">'+(s.done[i]==='approve'?outcome[i]:secondary[i])+'</span></div>'+btn('undo'+i,'もう一度試す')+'</div>').join('')+'</div>'
+}
+function render(move=''){
+const page=s.page
+panel.innerHTML='<div class="screen '+move+'">'+(['in','out'].includes(page)?inbox():page==='result'?result():page==='history'?history():['approve','return'].includes(page)?decision():detail())+'</div>'
+if(globalThis.lucide?.createIcons)lucide.createIcons({attrs:{width:16,height:16}})
+}
+function save(){window.openai?.setWidgetState?.({modelContent:{screen:s.page,pbi:s.id?'ギフトメッセージ':'再購入',inbox:pending().length,decisions:s.done},privateContent:{...s,rev:1}})?.catch?.(()=>{})}
+function restore(raw){let obj=raw?.privateContent||raw
+if(obj?.rev!==1||!Array.isArray(obj.done)||!Array.isArray(obj.memo))return
+s=structuredClone(obj)}
+panel.addEventListener('input',e=>{if(e.target.matches('textarea')){s.memo[0]=e.target.value;e.target.setCustomValidity('')}})
+panel.addEventListener('click',e=>{
+let b=e.target.closest('[data-do]');if(!b)return
+const k=b.dataset.do,old=s.page
+if(k.startsWith('pick')){s.id=Number(k.at(-1));s.page='detail';s.stage=0;s.before=false;s.cart=false;s.gift=false}
+else if(k.startsWith('version')){s.before=k==='version0';s.cart=false;s.stage=0}
+else if(k==='try'){if(s.before)s.cart=true;else s.stage=1}
+else if(k==='stop')s.stage=0
+else if(k==='add'||k==='remove'){s.cart=k==='add';s.stage=0}
+else if(k==='gift')s.gift=!s.gift
+else if(k==='example'){s.memo[0]='差額をもっと目立たせてほしいです。';const el=panel.querySelector('textarea');el.value=s.memo[0];el.setCustomValidity('');el.focus();save();return}
+else if(k==='commit'){
+if(!s.id&&old==='return'&&!s.memo[0].trim()){let el=panel.querySelector('textarea');el.setCustomValidity('修正の理由を入力してください');el.reportValidity();return}
+s.done[s.id]=old;s.page='result'
+}else if(k.startsWith('undo')){let i=Number(k.at(-1));s.done[i]='';s.memo[i]='';s.page='in'}
+else s.page=k
+render(old===s.page?'':k==='in'||k==='detail'?'back':'to');save()
+if(e.detail===0){const focus=[...panel.querySelectorAll('button')].find(el=>el.dataset.do===k)||panel.querySelector('button');focus?.focus({preventScroll:true})}
+})
+restore(window.openai?.widgetState);render()
+window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetState){restore(e.detail.globals.widgetState);render()}})
+const style={radius:21,spacing:16}
+if(globalThis.Tweak){let t=new Tweak({container:surface,onChange:()=>{surface.style.setProperty('--round',style.radius+'px');surface.style.setProperty('--gap',style.spacing+'px')}})
+t.addSlider(style,'radius',{label:'角の丸み',min:4,max:32,unit:'px'});t.addSlider(style,'spacing',{label:'項目の間隔',min:10,max:24,unit:'px'})}
+})()
+</script>

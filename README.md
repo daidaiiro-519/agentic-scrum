@@ -31,3 +31,14 @@
 ## 個人向けローカル版
 
 [SQLite + stdio で試す手順](07-Local/README.md)　対応するデスクトップのチャット内で簡易Inboxを開くための試作です。
+
+[ChatGPT Work の検証結果と次の確認事項](07-Local/verification.md) を参照してください。ローカル版は SQLite の確認待ち一覧を取得する段階です。承認・差し戻しの体験は 03-Demo で試せます。
+
+## 開発時の確認
+
+Python 3.10 以上でリポジトリ直下から実行します。AWS への接続は発生しません。ローカル版は初回にデモ用 DB を作成します。
+
+```sh
+python3 06-AWS/test_local.py
+python3 07-Local/relay_local.py --check
+```
