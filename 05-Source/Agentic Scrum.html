@@ -1,0 +1,184 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentic Scrum</title>
+<style>
+
+:root{--bg:#f6f3ee;--surface:#fffdf9;--band:#efe9e0;--line:#cfc6b9;--text:#2b2722;--muted:#5f564c;--amber:#9a4a08;--amber-soft:#fcefd9;--amber-line:#d98a1e;--chip:#f3e6d0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1b18;--surface:#2a2622;--band:#23201c;--line:#4b453d;--text:#eee8df;--muted:#b6ac9f;--amber:#f2b04f;--amber-soft:#3a2d1a;--amber-line:#c98a32;--chip:#3a2d1a}}
+:root[data-theme="dark"]{--bg:#1d1b18;--surface:#2a2622;--band:#23201c;--line:#4b453d;--text:#eee8df;--muted:#b6ac9f;--amber:#f2b04f;--amber-soft:#3a2d1a;--amber-line:#c98a32;--chip:#3a2d1a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;line-height:1.7}
+main{max-width:1032px;margin:0 auto;padding:32px 16px 56px}
+.kicker{margin:0;color:var(--muted);font-size:13px}
+h1{margin:4px 0 12px;font-size:24px;line-height:1.3}
+.goal{margin:0 0 10px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font-size:12px;padding:2px 10px;border-radius:999px;background:var(--chip);color:var(--amber);font-weight:700;white-space:nowrap}
+.lead{margin:0 0 20px;font-size:14px;max-width:62em}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 0}
+.sv svg{display:block;max-width:100%;height:auto;margin:0 auto;font-family:inherit}
+.sv .bd{fill:var(--band);stroke:var(--line);stroke-width:1.5}
+.sv .bx{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.sv .bx-em{fill:var(--amber-soft);stroke:var(--amber-line);stroke-width:1.5}
+.sv .bx-tp{fill:var(--bg);stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 4}
+.sv .ln-tp{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4}
+.sv .ln{fill:none;stroke:var(--muted);stroke-width:1.5}
+.sv .mk{fill:var(--muted)}
+.sv .tx{fill:var(--text)}.sv .mu{fill:var(--muted)}.sv .em{fill:var(--amber)}.sv .tt{font-weight:700}
+.narrow{display:none}
+@media (max-width:640px){.wide{display:none}.narrow{display:block}.fig{padding:8px 0}summary .hint{display:none}}
+.more{margin-top:20px;display:grid;gap:12px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:15px;list-style:none;display:flex;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--amber);border-bottom:2px solid var(--amber);transform:rotate(-45deg);transition:transform .15s;flex:none}
+details[open] summary::before{transform:rotate(45deg)}
+summary .hint{font-weight:400;color:var(--muted);font-size:13px}
+.body{padding:0 0 16px;font-size:14px}
+.body h3{font-size:13px;margin:14px 0 4px;color:var(--amber)}
+.body p,.body ul,.body ol{margin:4px 0}
+.body ul,.body ol{padding-left:1.3em}
+.quote{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg)}
+.places{list-style:none;padding:0 !important;display:grid;gap:8px}
+.places li{border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.places b{margin-right:6px}
+.src{display:block;color:var(--muted);font-size:12px}
+.layer{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--amber);font-weight:700;white-space:nowrap}
+
+section.part{margin-top:36px}
+section.part>h2{font-size:17px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+section.part>h2::before{content:"";width:4px;height:18px;border-radius:2px;background:var(--amber-line);flex:none}
+.note{margin:0 0 14px;font-size:13px;color:var(--muted);max-width:62em}
+.goalbox{background:var(--surface);border:1px solid var(--amber-line);border-radius:14px;padding:16px 18px;margin:0 0 12px}
+.goalbox p{margin:0;font-size:15px}
+.goalbox p+p{margin-top:8px;font-size:14px;color:var(--muted)}
+.map{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.map li{display:grid;grid-template-columns:minmax(0,18em) 24px minmax(0,1fr);align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+.map .from{font-weight:700}
+.map .arrow{color:var(--amber);font-weight:700;text-align:center}
+@media (max-width:640px){.map li{grid-template-columns:20px minmax(0,1fr)}.map .from{grid-column:1 / -1}.map .arrow{text-align:left}}
+.grp{margin:18px 0 6px;font-size:13px;font-weight:700;color:var(--amber)}
+.parts{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.parts li{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) auto;gap:4px 16px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+.parts .stage{font-weight:700;font-size:13px;color:var(--amber)}
+.parts .stage .em{color:var(--amber)}
+.parts .what b{display:block}
+.parts .what>span{display:block;color:var(--muted);font-size:13px}
+.parts .what b+b{margin-top:6px}
+.marks{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.mark{display:inline-block;font-weight:400;margin-left:4px;font-size:12px;padding:1px 9px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);color:var(--muted)}
+.mark.new{border-color:var(--amber-line);color:var(--amber);background:var(--amber-soft)}
+.mark.split{border-color:var(--amber-line);color:var(--amber)}
+@media (max-width:640px){.parts li{grid-template-columns:1fr}.marks{justify-content:flex-start}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--muted);margin:0 0 4px}
+.concept{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg);font-size:14px}
+.concept b{color:var(--amber)}
+.repos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+@media (max-width:640px){.repos{grid-template-columns:1fr}}
+.repos li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+.repos .nm{font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.repos ul{margin:6px 0 0;padding-left:1.2em}
+.repos li li{border:0;padding:0;background:none}
+
+</style></head>
+<body><main>
+<header>
+<p class="kicker">開発ハーネスの全体像</p>
+<h1>Agentic Scrum</h1>
+<div class="goalbox">
+<p><span class="chip">ゴール</span> AI 時代のアジャイル開発（スクラム）を、開発ハーネス Agentic Scrum として作る。ステークホルダーが具体を承認し、Dev が抽象の構造を判断し、AI が作り、合否は決定論的に決める。AgentsSkillsSchema と Builder は、その部品にする。</p>
+<p>pstack（potato さんの作法）に当たる物を、スクラムという共通の型で作る。</p>
+</div>
+</header>
+
+<section class="part" aria-labelledby="h-scrum">
+<h2 id="h-scrum">スクラムとの対応</h2>
+<p class="note">スクラムの役割と成果物ごとに、Agentic Scrum で受け持つこと。</p>
+<ul class="map">
+<li><span class="from">プロダクトオーナー ・ ステークホルダー</span><span class="arrow">→</span><span>具体を承認する。</span></li>
+<li><span class="from">開発者</span><span class="arrow">→</span><span>AI。</span></li>
+<li><span class="from">スクラムチーム（スクラムマスター ・ Dev）</span><span class="arrow">→</span><span>AI が動く仕組み（ハーネス）を作る。ハーネスを作るのも AI。Dev は抽象の構造の方針を判断する。</span></li>
+<li><span class="from">完成の定義</span><span class="arrow">→</span><span>決定論的な合否。</span></li>
+<li><span class="from">インクリメント</span><span class="arrow">→</span><span>承認した具体のとおりに届ける物。</span></li>
+</ul>
+</section>
+
+<section class="part" aria-labelledby="h-fig">
+<h2 id="h-fig">構図</h2>
+<p class="note">上から、往復の形、ステークホルダーと AI の往復、スクラムチームと AI の往復、土台。線は渡す向き。<b style="color:var(--amber)">◆</b> は、誰が承認 ・ 判断するか。破線の枠と線は捨てる試作で、本番の流れと分けて描いた。</p>
+<div class="fig" role="group" aria-label="往復の形と、2 つの目的レベルの往復">
+<div class="sv wide"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1381" width="1000" height="1381" role="img" aria-label="人と AI の具体と抽象の往復が 1 つの形で、それが、ステークホルダーと AI の作る製品の目的レベルと、スクラムチームと AI のハーネスの目的レベルの 2 か所で同じ形で起きる。出来上がったハーネスが、製品の往復で AI が作る過程を支える。土台はナレッジ。"><defs><marker id="ah-w" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker></defs><rect class="bd" x="10" y="10" width="980" height="168" rx="12"/><rect class="bd" x="10" y="188" width="980" height="763" rx="12"/><rect class="bd" x="10" y="961" width="980" height="312" rx="12"/><rect class="bd" x="10" y="1283" width="980" height="88" rx="12"/><rect class="bx" x="410" y="241" width="554" height="607" rx="8"/><text class="em tt" x="26" y="40" font-size="13" data-unit="g">往復の形（1 つ）</text><text class="tx" x="26" y="59" font-size="13" data-unit="g">人と AI の間の、具体と抽象の往復。この往復は、人のキャッチアップにも AI にも要る。この形が、目的レベルの違う 2 か所で、同じ形で起きる。</text><rect class="bx-em" x="26" y="82" width="334" height="80" rx="8"/><text class="tx tt" x="38" y="108" font-size="13" data-unit="g">人</text><text class="tx" x="38" y="127" font-size="13" data-unit="g">要求を伝え、出来上がったときの具体を確かめて承</text><text class="tx" x="38" y="146" font-size="13" data-unit="g">認する。</text><rect class="bx" x="410" y="82" width="554" height="61" rx="8"/><text class="tx tt" x="422" y="108" font-size="13" data-unit="g">AI</text><text class="tx" x="422" y="127" font-size="13" data-unit="g">承認された具体を抽象に起こして作り、作った具体を返す。</text><path class="ln" d="M360,104 L410,104" marker-end="url(#ah-w)"/><path class="ln" d="M410,144 L360,144" marker-end="url(#ah-w)"/><text class="em tt" x="26" y="218" font-size="13" data-unit="p">ステークホルダーと AI の往復 ・ 作る製品の目的レベル</text><text class="tx tt" x="26" y="255" font-size="13" data-unit="p">ステークホルダー</text><text class="tx" x="26" y="274" font-size="13" data-unit="p">顧客、プロダクトオーナー、ビジネスオーナーなど、要</text><text class="tx" x="26" y="293" font-size="13" data-unit="p">求を生み出す人</text><rect class="bx-em" x="26" y="309" width="334" height="251" rx="8"/><text class="em tt" x="38" y="335" font-size="13" data-unit="p">◆ 設計の前に見て、ステークホルダーが承認する</text><text class="tx tt" x="38" y="354" font-size="13" data-unit="p">対象：要求と、製品が出来上がったときの具体</text><text class="tx" x="38" y="373" font-size="13" data-unit="p">目的 ・ 意図と理由 ・ 終わりの条件と、場面 ・ 決し</text><text class="tx" x="38" y="392" font-size="13" data-unit="p">て起きてはいけないこと ・ ステークホルダーにしか</text><text class="tx" x="38" y="411" font-size="13" data-unit="p">決められない問い</text><text class="tx" x="38" y="430" font-size="13" data-unit="p">試作で見えた振る舞いは、ステークホルダーがここ</text><text class="tx" x="38" y="449" font-size="13" data-unit="p">で承認したときだけ受け入れ条件に入る。仕様が</text><text class="tx" x="38" y="468" font-size="13" data-unit="p">「作った物の説明」にならないため。</text><text class="mu" x="38" y="487" font-size="13" data-unit="p">構造は何でもよい。知りたいのは、要求がどんな具</text><text class="mu" x="38" y="506" font-size="13" data-unit="p">体で出来上がるか。設計の語は見せない。基本設計</text><text class="mu" x="38" y="525" font-size="13" data-unit="p">や詳細設計は、ステークホルダーのスコープではな</text><text class="mu" x="38" y="544" font-size="13" data-unit="p">い。</text><rect class="bx-em" x="26" y="580" width="334" height="194" rx="8"/><text class="em tt" x="38" y="606" font-size="13" data-unit="p">◆ Dev（スクラムチーム）が判断する：抽象の構造</text><text class="em tt" x="38" y="625" font-size="13" data-unit="p">の方針</text><text class="tx" x="38" y="644" font-size="13" data-unit="p">少なくとも、抽象の構造に問題が無いかを判断でき</text><text class="tx" x="38" y="663" font-size="13" data-unit="p">なければならない。</text><text class="tx" x="38" y="682" font-size="13" data-unit="p">要求がどんなユースケースに分解され、それがどん</text><text class="tx" x="38" y="701" font-size="13" data-unit="p">なドメインモデルになり、どのアーキテクチャパタ</text><text class="tx" x="38" y="720" font-size="13" data-unit="p">ーンを採るか。</text><text class="mu" x="38" y="739" font-size="13" data-unit="p">考えるのは AI。その方針でよいかを判断するのは</text><text class="mu" x="38" y="758" font-size="13" data-unit="p">Dev。AI の過程の ◆ Dev が方針を判断 で行う。</text><text class="tx tt" x="422" y="267" font-size="13" data-unit="p">AI が抽象に起こして作り、具体を返す</text><text class="tx" x="422" y="286" font-size="13" data-unit="p">下のハーネスの中で、最適な過程を考え、自律的に進める。</text><rect class="bx-tp" x="422" y="311" width="530" height="118" rx="8"/><text class="em" x="434" y="337" font-size="13" data-unit="p">捨てる試作（本番のリポジトリの外）</text><text class="tx" x="434" y="356" font-size="13" data-unit="p">動かせば片付く問い（動き ・ 時間 ・ 実現できるか）を片付け、決定と証拠だけを残</text><text class="tx" x="434" y="375" font-size="13" data-unit="p">す。人に聞かない。</text><text class="tx" x="434" y="394" font-size="13" data-unit="p">必要なら、出来上がったときの具体をステークホルダーに見せる。</text><text class="mu" x="434" y="413" font-size="13" data-unit="p">試作のコードは本番に流用しない。試作は合否の対象にしない。</text><rect class="bx" x="422" y="457" width="117" height="42" rx="8"/><text class="tx tt" x="434" y="483" font-size="13" data-unit="p">ユースケース</text><rect class="bx" x="553" y="457" width="117" height="42" rx="8"/><text class="tx tt" x="565" y="483" font-size="13" data-unit="p">ドメインモデル</text><rect class="bx" x="684" y="457" width="117" height="99" rx="8"/><text class="tx tt" x="696" y="483" font-size="13" data-unit="p">アーキテクチャ</text><text class="tx tt" x="696" y="502" font-size="13" data-unit="p">パターン</text><text class="tx" x="696" y="521" font-size="13" data-unit="p">候補は 2 つ以</text><text class="tx" x="696" y="540" font-size="13" data-unit="p">上</text><rect class="bx-em" x="815" y="457" width="117" height="61" rx="8"/><text class="em tt" x="827" y="483" font-size="13" data-unit="p">◆ Dev が方針</text><text class="em tt" x="827" y="502" font-size="13" data-unit="p">を判断</text><path class="ln" d="M539,479 L553,479" marker-end="url(#ah-w)"/><path class="ln" d="M670,479 L684,479" marker-end="url(#ah-w)"/><path class="ln" d="M801,479 L815,479" marker-end="url(#ah-w)"/><path class="ln-tp" d="M480.5,429 L480.5,457" marker-end="url(#ah-w)"/><rect class="bx" x="422" y="582" width="530" height="61" rx="8"/><text class="tx tt" x="434" y="608" font-size="13" data-unit="p">仕様から試験を書く</text><text class="tx" x="434" y="627" font-size="13" data-unit="p">試験を書く側に、実装を見せない。</text><path class="ln" d="M873.5,518 L873.5,582" marker-end="url(#ah-w)"/><rect class="bx" x="422" y="669" width="530" height="42" rx="8"/><text class="tx tt" x="434" y="695" font-size="13" data-unit="p">AI が本番を作る</text><path class="ln" d="M873.5,643 L873.5,669" marker-end="url(#ah-w)"/><rect class="bx" x="422" y="737" width="530" height="99" rx="8"/><text class="tx tt" x="434" y="763" font-size="13" data-unit="p">試験と合否の判定</text><text class="tx" x="434" y="782" font-size="13" data-unit="p">承認した具体と構成の品質に対して、決定論的に合否を決める。振る舞いが通って</text><text class="tx" x="434" y="801" font-size="13" data-unit="p">も、汚いコードは合格にしない。</text><text class="mu" x="434" y="820" font-size="13" data-unit="p">例：依存の規則を architecture-lint が守らせる。</text><path class="ln" d="M873.5,711 L873.5,737" marker-end="url(#ah-w)"/><rect class="bx" x="410" y="874" width="554" height="61" rx="8"/><text class="tx tt" x="422" y="900" font-size="13" data-unit="p">要求に対する具体の提供</text><text class="tx" x="422" y="919" font-size="13" data-unit="p">API ・ 画面 ・ ツール。承認した具体のとおりに提供する。</text><path class="ln" d="M687.0,848 L687.0,874" marker-end="url(#ah-w)"/><path class="ln" d="M360,333 L422,333" marker-end="url(#ah-w)"/><path class="ln-tp" d="M422,407 L360,407" marker-end="url(#ah-w)"/><path class="ln" d="M410,904.5 L385,904.5 L385,540 L360,540" marker-end="url(#ah-w)"/><text class="em tt" x="26" y="991" font-size="13" data-unit="h">スクラムチームと AI の往復 ・ ハーネスの目的レベル</text><text class="tx tt" x="26" y="1028" font-size="13" data-unit="h">スクラムチーム</text><text class="tx" x="26" y="1047" font-size="13" data-unit="h">スクラムマスター ・ Dev</text><text class="tx" x="26" y="1066" font-size="13" data-unit="h">AI を駆動してハーネスを考え、要求を持続可能な仕組み</text><text class="tx" x="26" y="1085" font-size="13" data-unit="h">にして作り上げることに責務を持つ。</text><text class="mu" x="26" y="1104" font-size="13" data-unit="h">この能力は、AI の恩恵で誰もが持つようになる。</text><rect class="bx-em" x="26" y="1120" width="334" height="137" rx="8"/><text class="em tt" x="38" y="1146" font-size="13" data-unit="h">◆ スクラムチームが確かめて承認する</text><text class="tx tt" x="38" y="1165" font-size="13" data-unit="h">対象：ハーネスが出来上がったときの具体</text><text class="tx" x="38" y="1184" font-size="13" data-unit="h">AI が要求を、品質を保ちながら持続的に作り上げら</text><text class="tx" x="38" y="1203" font-size="13" data-unit="h">れる仕組みになっているか。</text><text class="mu" x="38" y="1222" font-size="13" data-unit="h">ハーネスを一から人が作るのではない。作るのも</text><text class="mu" x="38" y="1241" font-size="13" data-unit="h">AI。</text><rect class="bx" x="410" y="1014" width="554" height="118" rx="8"/><text class="tx tt" x="422" y="1040" font-size="13" data-unit="h">AI がハーネスを作り、具体を返す</text><text class="tx" x="422" y="1059" font-size="13" data-unit="h">土台のナレッジをもとに、ハーネスと Skill と Agent を作り、AI が自律的に進む形を作り</text><text class="tx" x="422" y="1078" font-size="13" data-unit="h">上げる。</text><text class="tx" x="422" y="1097" font-size="13" data-unit="h">機能と非機能（品質 ・ 保守性 ・ 性能 ・ 安定性）の基準と、業務に合ったモデリングの</text><text class="tx" x="422" y="1116" font-size="13" data-unit="h">手法を、決定論的に判定できる形で与える。</text><rect class="bx" x="410" y="1158" width="554" height="61" rx="8"/><text class="tx tt" x="422" y="1184" font-size="13" data-unit="h">出来上がったハーネス</text><text class="tx" x="422" y="1203" font-size="13" data-unit="h">上の製品の往復で、AI が作る過程を支える。</text><path class="ln" d="M687.0,1132 L687.0,1158" marker-end="url(#ah-w)"/><path class="ln" d="M360,1142 L410,1142" marker-end="url(#ah-w)"/><path class="ln" d="M410,1188.5 L385,1188.5 L385,1237 L360,1237" marker-end="url(#ah-w)"/><path class="ln" d="M964,1188.5 L978,1188.5 L978,282 L964,282" marker-end="url(#ah-w)"/><text class="tx tt" x="26" y="1313" font-size="13" data-unit="fd">土台</text><text class="tx" x="26" y="1332" font-size="13" data-unit="fd">ナレッジ</text><text class="tx tt" x="410" y="1313" font-size="13" data-unit="fd">決定論的に考えられる論理と定義</text><text class="tx" x="410" y="1332" font-size="13" data-unit="fd">ドメイン駆動設計、ユースケースによる要求仕様、形式手法、型、アーキテクチャパターンな</text><text class="tx" x="410" y="1351" font-size="13" data-unit="fd">ど、確立して変わらない理論と手法。</text></svg></div>
+<div class="sv narrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 2800" width="360" height="2800" role="img" aria-label="人と AI の具体と抽象の往復が 1 つの形で、それが、ステークホルダーと AI の作る製品の目的レベルと、スクラムチームと AI のハーネスの目的レベルの 2 か所で同じ形で起きる。出来上がったハーネスが、製品の往復で AI が作る過程を支える。土台はナレッジ。"><defs><marker id="ah-n" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker></defs><rect class="bd" x="4" y="4" width="352" height="318" rx="12"/><rect class="bd" x="4" y="332" width="352" height="1695" rx="12"/><rect class="bd" x="4" y="2037" width="352" height="598" rx="12"/><rect class="bd" x="4" y="2645" width="352" height="151" rx="12"/><rect class="bx" x="24" y="764" width="312" height="906" rx="8"/><text class="em tt" x="24" y="32" font-size="13" data-unit="g">往復の形（1 つ）</text><text class="tx" x="24" y="51" font-size="13" data-unit="g">人と AI の間の、具体と抽象の往復。この往復は、人</text><text class="tx" x="24" y="70" font-size="13" data-unit="g">のキャッチアップにも AI にも要る。この形が、目的</text><text class="tx" x="24" y="89" font-size="13" data-unit="g">レベルの違う 2 か所で、同じ形で起きる。</text><rect class="bx-em" x="24" y="118" width="312" height="80" rx="8"/><text class="tx tt" x="36" y="144" font-size="13" data-unit="g">人</text><text class="tx" x="36" y="163" font-size="13" data-unit="g">要求を伝え、出来上がったときの具体を確かめて</text><text class="tx" x="36" y="182" font-size="13" data-unit="g">承認する。</text><rect class="bx" x="24" y="226" width="312" height="80" rx="8"/><text class="tx tt" x="36" y="252" font-size="13" data-unit="g">AI</text><text class="tx" x="36" y="271" font-size="13" data-unit="g">承認された具体を抽象に起こして作り、作った具</text><text class="tx" x="36" y="290" font-size="13" data-unit="g">体を返す。</text><path class="ln" d="M180.0,198 L180.0,226" marker-end="url(#ah-n)"/><path class="ln" d="M24,266.0 L14,266.0 L14,158.0 L24,158.0" marker-end="url(#ah-n)"/><text class="em tt" x="24" y="360" font-size="13" data-unit="p">ステークホルダーと AI の往復 ・ 作る製品の目的レ</text><text class="em tt" x="24" y="379" font-size="13" data-unit="p">ベル</text><text class="tx tt" x="24" y="412" font-size="13" data-unit="p">ステークホルダー</text><text class="tx" x="24" y="431" font-size="13" data-unit="p">顧客、プロダクトオーナー、ビジネスオーナーなど、</text><text class="tx" x="24" y="450" font-size="13" data-unit="p">要求を生み出す人</text><rect class="bx-em" x="24" y="466" width="312" height="270" rx="8"/><text class="em tt" x="36" y="492" font-size="13" data-unit="p">◆ 設計の前に見て、ステークホルダーが承認す</text><text class="em tt" x="36" y="511" font-size="13" data-unit="p">る</text><text class="tx tt" x="36" y="530" font-size="13" data-unit="p">対象：要求と、製品が出来上がったときの具体</text><text class="tx" x="36" y="549" font-size="13" data-unit="p">目的 ・ 意図と理由 ・ 終わりの条件と、場面 ・</text><text class="tx" x="36" y="568" font-size="13" data-unit="p">決して起きてはいけないこと ・ ステークホルダ</text><text class="tx" x="36" y="587" font-size="13" data-unit="p">ーにしか決められない問い</text><text class="tx" x="36" y="606" font-size="13" data-unit="p">試作で見えた振る舞いは、ステークホルダーがこ</text><text class="tx" x="36" y="625" font-size="13" data-unit="p">こで承認したときだけ受け入れ条件に入る。仕様</text><text class="tx" x="36" y="644" font-size="13" data-unit="p">が「作った物の説明」にならないため。</text><text class="mu" x="36" y="663" font-size="13" data-unit="p">構造は何でもよい。知りたいのは、要求がどんな</text><text class="mu" x="36" y="682" font-size="13" data-unit="p">具体で出来上がるか。設計の語は見せない。基本</text><text class="mu" x="36" y="701" font-size="13" data-unit="p">設計や詳細設計は、ステークホルダーのスコープ</text><text class="mu" x="36" y="720" font-size="13" data-unit="p">ではない。</text><path class="ln" d="M180.0,736 L180.0,764" marker-end="url(#ah-n)"/><text class="tx tt" x="36" y="790" font-size="13" data-unit="p">AI が抽象に起こして作り、具体を返す</text><text class="tx" x="36" y="809" font-size="13" data-unit="p">下のハーネスの中で、最適な過程を考え、自</text><text class="tx" x="36" y="828" font-size="13" data-unit="p">律的に進める。</text><rect class="bx-tp" x="36" y="853" width="272" height="175" rx="8"/><text class="em" x="48" y="879" font-size="13" data-unit="p">捨てる試作（本番のリポジトリの外）</text><text class="tx" x="48" y="898" font-size="13" data-unit="p">動かせば片付く問い（動き ・ 時間 ・ 実</text><text class="tx" x="48" y="917" font-size="13" data-unit="p">現できるか）を片付け、決定と証拠だけを</text><text class="tx" x="48" y="936" font-size="13" data-unit="p">残す。人に聞かない。</text><text class="tx" x="48" y="955" font-size="13" data-unit="p">必要なら、出来上がったときの具体をステ</text><text class="tx" x="48" y="974" font-size="13" data-unit="p">ークホルダーに見せる。</text><text class="mu" x="48" y="993" font-size="13" data-unit="p">試作のコードは本番に流用しない。試作は</text><text class="mu" x="48" y="1012" font-size="13" data-unit="p">合否の対象にしない。</text><path class="ln-tp" d="M308,940.5 L319,940.5 L319,736" marker-end="url(#ah-n)"/><rect class="bx" x="36" y="1056" width="288" height="42" rx="8"/><text class="tx tt" x="48" y="1082" font-size="13" data-unit="p">ユースケース</text><path class="ln-tp" d="M180.0,1028 L180.0,1056" marker-end="url(#ah-n)"/><rect class="bx" x="36" y="1124" width="288" height="42" rx="8"/><text class="tx tt" x="48" y="1150" font-size="13" data-unit="p">ドメインモデル</text><path class="ln" d="M180.0,1098 L180.0,1124" marker-end="url(#ah-n)"/><rect class="bx" x="36" y="1192" width="288" height="80" rx="8"/><text class="tx tt" x="48" y="1218" font-size="13" data-unit="p">アーキテクチャ</text><text class="tx tt" x="48" y="1237" font-size="13" data-unit="p">パターン</text><text class="tx" x="48" y="1256" font-size="13" data-unit="p">候補は 2 つ以上</text><path class="ln" d="M180.0,1166 L180.0,1192" marker-end="url(#ah-n)"/><rect class="bx-em" x="36" y="1298" width="288" height="42" rx="8"/><text class="em tt" x="48" y="1324" font-size="13" data-unit="p">◆ Dev が方針を判断</text><path class="ln" d="M180.0,1272 L180.0,1298" marker-end="url(#ah-n)"/><rect class="bx" x="36" y="1366" width="288" height="61" rx="8"/><text class="tx tt" x="48" y="1392" font-size="13" data-unit="p">仕様から試験を書く</text><text class="tx" x="48" y="1411" font-size="13" data-unit="p">試験を書く側に、実装を見せない。</text><path class="ln" d="M180.0,1340 L180.0,1366" marker-end="url(#ah-n)"/><rect class="bx" x="36" y="1453" width="288" height="42" rx="8"/><text class="tx tt" x="48" y="1479" font-size="13" data-unit="p">AI が本番を作る</text><path class="ln" d="M180.0,1427 L180.0,1453" marker-end="url(#ah-n)"/><rect class="bx" x="36" y="1521" width="288" height="137" rx="8"/><text class="tx tt" x="48" y="1547" font-size="13" data-unit="p">試験と合否の判定</text><text class="tx" x="48" y="1566" font-size="13" data-unit="p">承認した具体と構成の品質に対して、決定論</text><text class="tx" x="48" y="1585" font-size="13" data-unit="p">的に合否を決める。振る舞いが通っても、汚</text><text class="tx" x="48" y="1604" font-size="13" data-unit="p">いコードは合格にしない。</text><text class="mu" x="48" y="1623" font-size="13" data-unit="p">例：依存の規則を architecture-lint が守</text><text class="mu" x="48" y="1642" font-size="13" data-unit="p">らせる。</text><path class="ln" d="M180.0,1495 L180.0,1521" marker-end="url(#ah-n)"/><rect class="bx" x="24" y="1698" width="312" height="80" rx="8"/><text class="tx tt" x="36" y="1724" font-size="13" data-unit="p">要求に対する具体の提供</text><text class="tx" x="36" y="1743" font-size="13" data-unit="p">API ・ 画面 ・ ツール。承認した具体のとおりに</text><text class="tx" x="36" y="1762" font-size="13" data-unit="p">提供する。</text><path class="ln" d="M180.0,1670 L180.0,1698" marker-end="url(#ah-n)"/><path class="ln" d="M24,1738.0 L14,1738.0 L14,601.0 L24,601.0" marker-end="url(#ah-n)"/><rect class="bx-em" x="24" y="1798" width="312" height="213" rx="8"/><text class="em tt" x="36" y="1824" font-size="13" data-unit="p">◆ Dev（スクラムチーム）が判断する：抽象の構</text><text class="em tt" x="36" y="1843" font-size="13" data-unit="p">造の方針</text><text class="tx" x="36" y="1862" font-size="13" data-unit="p">少なくとも、抽象の構造に問題が無いかを判断で</text><text class="tx" x="36" y="1881" font-size="13" data-unit="p">きなければならない。</text><text class="tx" x="36" y="1900" font-size="13" data-unit="p">要求がどんなユースケースに分解され、それがど</text><text class="tx" x="36" y="1919" font-size="13" data-unit="p">んなドメインモデルになり、どのアーキテクチャ</text><text class="tx" x="36" y="1938" font-size="13" data-unit="p">パターンを採るか。</text><text class="mu" x="36" y="1957" font-size="13" data-unit="p">考えるのは AI。その方針でよいかを判断するの</text><text class="mu" x="36" y="1976" font-size="13" data-unit="p">は Dev。AI の過程の ◆ Dev が方針を判断 で行</text><text class="mu" x="36" y="1995" font-size="13" data-unit="p">う。</text><text class="em tt" x="24" y="2065" font-size="13" data-unit="h">スクラムチームと AI の往復 ・ ハーネスの目的レベ</text><text class="em tt" x="24" y="2084" font-size="13" data-unit="h">ル</text><text class="tx tt" x="24" y="2117" font-size="13" data-unit="h">スクラムチーム</text><text class="tx" x="24" y="2136" font-size="13" data-unit="h">スクラムマスター ・ Dev</text><text class="tx" x="24" y="2155" font-size="13" data-unit="h">AI を駆動してハーネスを考え、要求を持続可能な仕</text><text class="tx" x="24" y="2174" font-size="13" data-unit="h">組みにして作り上げることに責務を持つ。</text><text class="mu" x="24" y="2193" font-size="13" data-unit="h">この能力は、AI の恩恵で誰もが持つようになる。</text><rect class="bx-em" x="24" y="2209" width="312" height="137" rx="8"/><text class="em tt" x="36" y="2235" font-size="13" data-unit="h">◆ スクラムチームが確かめて承認する</text><text class="tx tt" x="36" y="2254" font-size="13" data-unit="h">対象：ハーネスが出来上がったときの具体</text><text class="tx" x="36" y="2273" font-size="13" data-unit="h">AI が要求を、品質を保ちながら持続的に作り上</text><text class="tx" x="36" y="2292" font-size="13" data-unit="h">げられる仕組みになっているか。</text><text class="mu" x="36" y="2311" font-size="13" data-unit="h">ハーネスを一から人が作るのではない。作るのも</text><text class="mu" x="36" y="2330" font-size="13" data-unit="h">AI。</text><rect class="bx" x="24" y="2374" width="312" height="156" rx="8"/><text class="tx tt" x="36" y="2400" font-size="13" data-unit="h">AI がハーネスを作り、具体を返す</text><text class="tx" x="36" y="2419" font-size="13" data-unit="h">土台のナレッジをもとに、ハーネスと Skill と</text><text class="tx" x="36" y="2438" font-size="13" data-unit="h">Agent を作り、AI が自律的に進む形を作り上げ</text><text class="tx" x="36" y="2457" font-size="13" data-unit="h">る。</text><text class="tx" x="36" y="2476" font-size="13" data-unit="h">機能と非機能（品質 ・ 保守性 ・ 性能 ・ 安定</text><text class="tx" x="36" y="2495" font-size="13" data-unit="h">性）の基準と、業務に合ったモデリングの手法</text><text class="tx" x="36" y="2514" font-size="13" data-unit="h">を、決定論的に判定できる形で与える。</text><path class="ln" d="M180.0,2346 L180.0,2374" marker-end="url(#ah-n)"/><rect class="bx" x="24" y="2558" width="312" height="61" rx="8"/><text class="tx tt" x="36" y="2584" font-size="13" data-unit="h">出来上がったハーネス</text><text class="tx" x="36" y="2603" font-size="13" data-unit="h">上の製品の往復で、AI が作る過程を支える。</text><path class="ln" d="M180.0,2530 L180.0,2558" marker-end="url(#ah-n)"/><path class="ln" d="M24,2588.5 L14,2588.5 L14,2277.5 L24,2277.5" marker-end="url(#ah-n)"/><path class="ln" d="M336,2588.5 L347,2588.5 L347,805 L336,805" marker-end="url(#ah-n)"/><text class="tx tt" x="24" y="2673" font-size="13" data-unit="fd">土台</text><text class="tx" x="24" y="2692" font-size="13" data-unit="fd">ナレッジ</text><text class="tx tt" x="24" y="2719" font-size="13" data-unit="fd">決定論的に考えられる論理と定義</text><text class="tx" x="24" y="2738" font-size="13" data-unit="fd">ドメイン駆動設計、ユースケースによる要求仕様、形</text><text class="tx" x="24" y="2757" font-size="13" data-unit="fd">式手法、型、アーキテクチャパターンなど、確立して</text><text class="tx" x="24" y="2776" font-size="13" data-unit="fd">変わらない理論と手法。</text></svg></div>
+</div>
+</section>
+
+<section class="part" aria-labelledby="h-parts">
+<h2 id="h-parts">Skill と Agent</h2>
+<p class="note">Agent にするのは、文脈を分けないと決定論的に確かめられない所だけ。ほかは Skill。段は、上の図の流れの段。</p>
+<p class="grp">ステークホルダーと AI の往復（本番の流れ）</p>
+<ul class="parts"><li><div class="stage">入口（流れ全体）</div><div class="what"><b>流れの Skill</b><span>1 本の流れを順に回し、段ごとに Skill と Agent を呼ぶ。</span></div><div class="marks"><span class="mark new">作る</span></div></li><li><div class="stage"><span class="em">◆</span> ステークホルダーが具体を承認</div><div class="what"><b>usecase-driven-modeling ・ ステークホルダーと決めるモード</b><span>上流。中身の正は JSON の文書 1 つで、2 つのモードで変わるのは見せ方と、人に聞くこと。</span></div><div class="marks"><span class="mark ">ある</span><span class="mark split">分割が要る</span></div></li><li><div class="stage">捨てる試作</div><div class="what"><b>prototype の Skill</b><b>試作の Agent</b></div><div class="marks"><span class="mark new">作る</span></div></li><li><div class="stage">ユースケース → ドメインモデル → アーキテクチャパターン → <span class="em">◆</span> Dev が方針を判断</div><div class="what"><b>usecase-driven-modeling ・ AI が設計するモード</b><span>承認した具体から、理論の型で設計を起こし、承認した具体に決定論的に結び付ける。Dev が抽象の構造を判断するときに開く。</span></div><div class="marks"><span class="mark ">ある</span><span class="mark split">分割が要る</span></div></li><li><div class="stage">仕様から試験を書く</div><div class="what"><b>仕様から試験を書く Skill</b><b>試験を書く Agent</b></div><div class="marks"><span class="mark new">作る</span></div></li><li><div class="stage">AI が本番を作る</div><div class="what"><b>開発の作法の Skill</b><span>下流（実装）を進める。</span><b>実装の Agent</b></div><div class="marks"><span class="mark ">利用者が作る予定</span></div></li><li><div class="stage">試験と合否の判定</div><div class="what"><b>構成の品質の規則 <span class="mark new">作る</span></b><b>判定の Agent</b><span>書き手と別の文脈。下の「共通の基盤の扱い」のとおり。</span></div><div class="marks"></div></li></ul>
+<p class="grp">スクラムチームと AI の往復（ハーネス）</p>
+<ul class="parts"><li><div class="stage">ナレッジ</div><div class="what"><b>相談役</b><span>利用者の物。非公開。開発の作法の Skill を作るときと、作法で決められない問いのときに呼ぶ。</span></div><div class="marks"><span class="mark ">ある</span></div></li><li><div class="stage">ハーネスを作る</div><div class="what"><b>Agents Skills Builder</b><span>ハーネスの Skill と Agent を作る。すでに、図の往復の形（完成イメージを承認してもらってから作る）になっている。</span><b>diagram-check</b></div><div class="marks"><span class="mark ">ある</span></div></li><li><div class="stage">回す</div><div class="what"><b>agent-coordinator</b><span>coordinator と thread。</span></div><div class="marks"><span class="mark ">ある</span></div></li></ul>
+<div class="concept"><b>共通の基盤の扱い</b><br>スキーマと意味の規則で文書を形式的 ・ 意味的に確かめる考え方は、概念で、道具ではない。Skill と Agent は、実行時に共通の基盤に頼らず、次の 3 つをそれぞれが自分で持つ：検査 ・ 判定を書き手と別の文脈に分けること ・ 最小のログ。承認した文書に対する合否を、これで決定論的に確かめる。</div>
+</section>
+
+<section class="part" aria-labelledby="h-repo">
+<h2 id="h-repo">リポジトリの構成</h2>
+<p class="note">分割の方針。まだ実行していない。</p>
+<ul class="repos">
+<li><span class="nm">AgentsSkillsSchema<span class="mark">公開</span></span>
+<ul><li>schema/：型の契約（JSON Schema）と意味の契約（x-semantics）。規格の文書 ・ 参照実装 ・ 適合のケース。SSOT は JSON で、HTML と Markdown は JSON からの描画</li><li>plugins/builder</li><li>plugins/diagram-check</li></ul></li>
+<li><span class="nm">usecase-driven-modeling<span class="mark">公開 ・ 別リポジトリ</span></span>
+<ul><li>作るときに AgentsSkillsSchema から写すのは、部品の写しと適合のケースだけ</li><li>usecase-driven-modeling の中の、開発だけで使う場所：証明済み Lean モデル ・ 差分試験（保守のたびに回す）・ 形式モデル（x-formal-method：状態遷移 ・ デシジョンテーブル）の語彙の定義 ・ Rust の生成器</li><li>実行時の依存はゼロ</li></ul></li>
+<li><span class="nm">agent-coordinator<span class="mark">今のまま</span></span></li>
+<li><span class="nm">daidaiiro-dev<span class="mark">非公開</span></span>
+<ul><li>相談役</li><li>docs</li><li>今の CLI と MCP の履歴</li></ul></li>
+</ul>
+</section>
+
+<div class="more">
+<details>
+<summary>例：マニュアルの自動化<span class="hint">ステークホルダーと AI の往復の例</span></summary>
+<div class="body">
+<h3>ステークホルダーの言葉</h3>
+<p class="quote">「いまの Web アプリケーションのマニュアルを作成するのがめんどくさいから自動化できないかな。毎回マニュアル見てるけど、内容が古くなってていつも困る」</p>
+<h3>◆ 設計の前に、ステークホルダーが承認する具体</h3>
+<ul>
+<li><b>出来上がったときの具体：</b>アプリが更新されたら、いつも見る場所のマニュアルが最新になっている。見る人は何も意識しない。</li>
+<li><b>決して起きてはいけないこと：</b>更新されたアプリとマニュアルの内容が食い違ったまま見える。</li>
+<li><b>ステークホルダーにしか決められない問い：</b>いつも見る場所はどこか。どれだけ遅れてよいか。公開の前に人の確認を挟むか。</li>
+</ul>
+<p>このあとは、図の流れのとおりに進む。</p>
+</div>
+</details>
+<details>
+<summary>相談役のナレッジで確かめたこと<span class="hint">目的レベルと設計スコープ</span></summary>
+<div class="body">
+<h3>ナレッジに書かれていること</h3>
+<ul>
+<li><b>目的レベル：</b>要約レベル（複数のユーザー目的を含む目的）・ ユーザー目的（主アクターが 1 回で済ませたい仕事）・ サブ機能（ユーザー目的を達成するのに必要な、より小さい目的）の 3 つ。<span class="src">出所：ユースケース ・ 目的レベル</span></li>
+<li><b>設計スコープ：</b>自分たちが設計し検討する責任を負ったシステムの集合と、その境界。ユースケースは 1 つの設計スコープに対して書かれる。<span class="src">出所：ユースケース ・ スコープ</span></li>
+<li><b>設計スコープが変わると、主アクターと目的レベルが変わる：</b>同じ「新しいサービスを追加する」目的でも、企業スコープでは主アクターが顧客で要約レベル、システムスコープでは主アクターが外部顧客の代理人である社員でユーザー目的になる。<span class="src">出所：ユースケース ・ スコープ（新しいサービスを追加する：企業スコープとシステムスコープの 2 つのユースケース）</span></li>
+<li><b>同じ構造がどのレイヤーにも当てはまる：</b>具体と抽象の構造は、個人のタスク ・ プロジェクト ・ 組織全体にも同じ構造で当てはまり、どのレイヤーの話かを常に意識して読む。<span class="src">出所：具体と抽象 ・ はじめに</span></li>
+</ul>
+<h3>この図への当てはめ</h3>
+<p>利用者の言う「目的レベルの違い」は、ナレッジの語では、設計スコープ（作る製品と、ハーネス）と、確かめて承認する人（ステークホルダーと、スクラムチーム）の違いに近い。ナレッジの目的レベル（要約レベル ・ ユーザー目的 ・ サブ機能）とは別の分け方。往復の形は同じ。</p>
+<h3>ナレッジに書かれていないこと</h3>
+<ul>
+<li>図の一番上の往復の形（人と AI のやり取り）。</li>
+<li>ハーネスを設計対象のシステムとして扱うこと。同じ形のやり取りを、違う目的レベルで重ねて回す進め方。</li>
+<li>設計スコープが変われば利害関係者も変わる、とは直接は書かれていない（書かれているのは主アクターと目的レベルが変わる例）。</li>
+</ul>
+</div>
+</details>
+<details>
+<summary>本番の流れの根拠<span class="hint">pstack も同じ形</span></summary>
+<div class="body">
+<p>pstack も、捨てる試作 → 設計を先に決める → 本番、の順で進める。どのコードでも試していない計画を磨き続けるのは失敗、とも書いている。図の捨てる試作は、この「試していない計画」を残さないために置いた。</p>
+<span class="src">出所：pstack の prototype.md ・ feature.md ・ docs/guide/04-design.md</span>
+</div>
+</details>
+</div>
+</main></body></html>
+
+</body></html>

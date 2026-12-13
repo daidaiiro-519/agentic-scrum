@@ -1,0 +1,366 @@
+<div id="relay-scrum" lang="ja" aria-label="Relay 開発体験デモ">
+<style>
+#relay-scrum{
+ --paper:light-dark(#fff,#202023);--side:light-dark(#f8f9fb,#1b1b1e);--ink:light-dark(#20212b,#f2f2f5);--sub:light-dark(#676979,#b4b6c0);--stroke:light-dark(#e6e7ed,#393941);--accent:light-dark(#5b4ad9,#b6acff);--tint:light-dark(#eeecff,#35314f);--ok:light-dark(#13755a,#69d5b8);--warm:light-dark(#ad5217,#f9b17e);--mint:light-dark(#dff4ec,#203c33);--peach:light-dark(#ffeddb,#452f24);--action:#5945d6;--radius:15px;
+ font:14px/1.62 -apple-system,BlinkMacSystemFont,"Inter","Hiragino Sans","Yu Gothic UI","Noto Sans CJK JP",sans-serif; color:var(--ink);container-type:inline-size;overflow-wrap:anywhere;text-align:left;letter-spacing:.005em
+}
+#relay-scrum *{box-sizing:border-box}
+#relay-scrum :is(button,input,textarea,select){font:inherit;color:inherit;letter-spacing:inherit}
+#relay-scrum button,#relay-scrum select,#relay-scrum summary{cursor:pointer}
+#relay-scrum :is(button,select){display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;border:0;padding:0;min-width:0;transition:background .15s}
+#relay-scrum :is(button,summary):hover{filter:brightness(.94);text-decoration-color:currentColor}
+#relay-scrum :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#relay-scrum :is(h1,h2,h3,p,form){padding:0;margin:0;line-height:inherit;color:inherit}
+#relay-scrum h1{font-size:clamp(18px,2.35cqw,24px);line-height:1.43;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+#relay-scrum h2{font-size:16px;font-weight:700}
+#relay-scrum svg{width:17px;height:17px;flex-shrink:0;stroke-width:1.8}
+#relay-scrum .frame{border:1px solid var(--stroke);border-radius:calc(var(--radius) + 4px);background:var(--paper);overflow:hidden}
+#relay-scrum .row,#relay-scrum .split{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#relay-scrum .split{justify-content:space-between}
+#relay-scrum .stack{display:grid;gap:14px;min-width:0;grid-template-columns:minmax(0,1fr);align-content:start}
+#relay-scrum .small,#relay-scrum small{font-size:12px;line-height:1.6;color:var(--sub)}
+#relay-scrum .bar{padding:14px 21px;border-bottom:1px solid var(--stroke);gap:12px}
+#relay-scrum .brand{font:700 21px/1.3 Arial,sans-serif;letter-spacing:-1px;gap:7px}
+#relay-scrum .brand svg{width:27px;height:27px;color:var(--action);stroke-width:3.2}
+#relay-scrum .workspace{border-left:1px solid var(--stroke);padding-left:16px;margin-left:7px;font-weight:550;font-size:13px}
+#relay-scrum .toggle{display:inline-flex;align-items:center;padding:3px;background:var(--side);border:1px solid var(--stroke);border-radius:11px;max-width:100%}
+#relay-scrum .toggle button{font-size:12px;font-weight:550;min-height:31px;color:var(--sub);padding:4px 10px;border-radius:8px}
+#relay-scrum .toggle button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 4px #15183b20;color:var(--ink)}
+#relay-scrum .toggle button[aria-pressed=true] svg{color:var(--accent)}
+#relay-scrum .body{display:grid;grid-template-columns:clamp(238px,28%,295px) minmax(0,1fr);min-height:586px}
+#relay-scrum aside{background:var(--side);border-right:1px solid var(--stroke);display:flex;flex-direction:column;padding:15px 13px;gap:14px}
+#relay-scrum .tabs{display:flex;border-bottom:1px solid var(--stroke);gap:12px}
+#relay-scrum .tabs button{flex:1;font:600 14px/1.5 Arial,sans-serif;gap:6px;color:var(--sub);padding:5px 0 13px;margin-bottom:-1px;border-bottom:2px solid transparent}
+#relay-scrum .tabs button[aria-pressed=true]{border-bottom-color:var(--accent);color:var(--accent)}
+#relay-scrum .count{background:var(--stroke);border-radius:6px;padding:0 6px;font-size:12px}
+#relay-scrum .tabs [aria-pressed=true] .count{background:var(--action);color:white}
+#relay-scrum .list{display:grid;gap:5px}
+#relay-scrum .item{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:6px;padding:13px;border-radius:12px}
+#relay-scrum .item:is(:hover,[aria-current=true]){background:var(--tint)}
+#relay-scrum .item strong{font-size:14px;font-weight:600}
+#relay-scrum .item[aria-current=true] strong{color:var(--accent)}
+#relay-scrum .tag{font-size:12px;display:inline-flex;align-items:center;gap:5px;color:var(--accent);font-weight:600}
+#relay-scrum .ok{color:var(--ok)}
+#relay-scrum .warm{color:var(--warm)}
+#relay-scrum .tag svg{width:15px;height:15px}
+#relay-scrum .goal{margin-top:auto;border-top:1px solid var(--stroke);padding:16px 10px 5px;font-size:13px}
+#relay-scrum .goal p{margin-top:5px}
+#relay-scrum main{min-width:0;display:flex;flex-direction:column;padding:clamp(18px,3.1cqw,34px);gap:22px}
+#relay-scrum .lead{color:var(--sub);font-size:14px;margin-top:6px}
+#relay-scrum .by{font:600 13px/1.5 Arial,sans-serif;color:var(--accent)}
+#relay-scrum .ai{display:grid;place-items:center;background:var(--tint);color:var(--accent);height:28px;width:28px;border-radius:50%}
+#relay-scrum .btn{font-size:13px;font-weight:600;border:1px solid var(--stroke);border-radius:10px;background:var(--paper);min-height:40px;padding:8px 15px}
+#relay-scrum .main{background:var(--action);border-color:var(--action);color:white}
+#relay-scrum .link{color:var(--accent);font-size:13px;min-height:30px;font-weight:550}
+#relay-scrum .btn:disabled{opacity:.46;cursor:default}
+#relay-scrum .actions{justify-content:flex-end;gap:10px}
+#relay-scrum .box{padding:17px;border-radius:var(--radius);border:1px solid var(--stroke)}
+#relay-scrum .soft{background:var(--side);border-radius:var(--radius);padding:15px}
+#relay-scrum .rule{border-top:1px solid var(--stroke);padding-top:12px}
+#relay-scrum details{font-size:13px}
+#relay-scrum summary{color:var(--sub);font-weight:500;padding:4px 0}
+#relay-scrum details[open] summary{margin-bottom:7px}
+#relay-scrum .composer{margin-top:auto}
+#relay-scrum .ask{display:flex;align-items:center;border:1px solid var(--stroke);border-radius:18px;padding:8px 9px 8px 15px;gap:10px;box-shadow:0 3px 10px #16123108}
+#relay-scrum .ask input{flex:1;min-width:0;background:none;border:0;color:inherit;font-size:14px}
+#relay-scrum .ask button{background:var(--ink);color:var(--paper);height:34px;width:34px;border-radius:50%;flex-shrink:0}
+#relay-scrum .ask input::placeholder{color:var(--sub)}
+#relay-scrum .suggest{margin-bottom:10px;gap:7px}
+#relay-scrum .suggest button{font-size:12px;min-height:29px;padding:4px 10px;border-radius:100px;border:1px solid var(--stroke);color:var(--sub)}
+#relay-scrum .suggest button:hover{background:var(--side)}
+#relay-scrum .bubble{justify-self:end;background:var(--tint);padding:9px 14px;border-radius:16px 16px 3px 16px;font-size:13px}
+#relay-scrum :is(select,textarea){background:var(--paper);padding:7px 10px;border:1px solid var(--stroke);border-radius:8px}
+#relay-scrum textarea{width:100%;resize:vertical}
+#relay-scrum .preview{border:1px solid var(--stroke);border-radius:var(--radius);overflow:hidden}
+#relay-scrum .previewtop{padding:9px 14px;background:var(--side);font-size:12px;font-weight:600;color:var(--sub)}
+#relay-scrum .previewtop .toggle{background:var(--stroke);border:0}
+#relay-scrum .previewtop button{min-height:26px;padding:3px 12px}
+#relay-scrum .shop{background:#fffcf6;color:#30251e;display:grid;grid-template-columns:41% minmax(0,1fr);min-height:210px;container-type:normal}
+#relay-scrum .shopinfo{padding:20px 9%;display:flex;flex-direction:column;justify-content:center;gap:9px;font-size:13px}
+#relay-scrum .shopinfo small{color:#795e49}
+#relay-scrum .shopinfo h2{font:500 clamp(21px,2.7cqw,29px)/1.1 Georgia,serif;letter-spacing:-.03em}
+#relay-scrum .buy{background:#30251e;border-radius:8px;color:white;padding:10px 13px;font-size:13px;font-weight:600;min-height:40px}
+#relay-scrum .shop .back{color:#795e49;font-size:12px;text-decoration:underline}
+#relay-scrum .art{position:relative;overflow:hidden;background:linear-gradient(122deg,#8c503939 0%,transparent 33% 63%,#fff5d244 64% 73%,transparent 74%),linear-gradient(143deg,#e2ae79,#ffdeab 58%,#dc975e);display:grid;place-items:center;min-height:196px;isolation:isolate}
+#relay-scrum .art:before{content:"";position:absolute;inset:70% 0 0;background:linear-gradient(#cb8759,#ebaf7d);z-index:-2}
+#relay-scrum .art:after{content:"";position:absolute;width:56%;height:15%;background:#6f361e9e;bottom:10%;left:28%;border-radius:50%;transform:skew(-65deg);filter:blur(5px);z-index:-1}
+#relay-scrum .bag{width:105px;height:157px;position:relative;transform:rotate(-5deg);background:repeating-linear-gradient(88deg,#ffedbb0c 1px,transparent 3px),linear-gradient(100deg,#ae391c,#ee6134 4%,#f7773f 12%,#f06a39 49%,#ef622d 83%,#c64922 90%,#9f3618 91%,#d85526);clip-path:polygon(2% 0,95% 1%,94% 11%,99% 27%,100% 96%,92% 100%,0 99%,2% 91%,0 35%,3% 13%);box-shadow:inset 0 -10px 9px #8d240b40}
+#relay-scrum .bag:before{content:"";position:absolute;inset:5px 0 auto;height:9px;background:repeating-linear-gradient(0deg,#91290944 0 1px,#ffb38c44 1px 2px)}
+#relay-scrum .label{position:absolute;inset:26px 18px 24px 9px;background:linear-gradient(115deg,#fff9e8,#edd9b9);text-align:center;color:#362720;box-shadow:0 2px 4px #782e162f;font:700 18px/1 Georgia,serif;letter-spacing:1px;padding-top:11px}
+#relay-scrum .label span{display:block;font:600 6px/1.5 Arial,sans-serif;letter-spacing:1px}
+#relay-scrum .land{height:43px;margin:5px 0 4px;background:radial-gradient(ellipse 70% 68% at 20% 106%,#293e32 98%,transparent),radial-gradient(ellipse 80% 90% at 106% 100%,#55705d 98%,transparent),radial-gradient(circle at 48% 40%,#e86c39 0 11px,transparent 12px)}
+#relay-scrum .bean{position:absolute;width:17px;height:11px;background:radial-gradient(ellipse 88% 45% at 40% 10%,#a06747,transparent),linear-gradient(175deg,#774126 41%,#2f160b 48% 55%,#72402b 60%,#35170c);border-radius:55%;box-shadow:2px 4px 3px #52280fa6}
+#relay-scrum .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#relay-scrum .choice{display:grid;gap:5px;text-align:left;justify-content:stretch;align-content:start;border:1px solid var(--stroke);border-radius:12px;padding:12px}
+#relay-scrum .choice[aria-pressed=true]{border-color:var(--accent);background:var(--tint)}
+#relay-scrum .progress{height:5px;border-radius:5px;background:var(--stroke);overflow:hidden}
+#relay-scrum .progress div{height:100%;background:var(--accent);transition:width .4s}
+#relay-scrum .review{padding:12px 0;border-bottom:1px solid var(--stroke)}
+#relay-scrum .review:last-child{border:0}
+#relay-scrum .review button{max-width:100%}
+#relay-scrum .msg{font-size:13px;color:var(--ok);background:var(--mint);padding:10px 14px;border-radius:10px}
+#relay-scrum .note{background:var(--peach);color:var(--warm)}
+#relay-scrum .route{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px}
+#relay-scrum .route span{padding:7px 10px;background:var(--tint);border-radius:7px;color:var(--accent)}
+#relay-scrum .foot{padding:7px 4px;color:var(--sub);font-size:12px}
+@container (max-width:760px){
+ #relay-scrum .body{grid-template-columns:1fr;min-height:0}
+ #relay-scrum aside{padding:8px 14px 12px;border:0;border-bottom:1px solid var(--stroke);gap:10px}
+ #relay-scrum .tabs button{flex:initial;padding:5px 8px 8px}
+ #relay-scrum .goal,#relay-scrum .item small{display:none}
+ #relay-scrum .list{display:flex;gap:4px;flex-wrap:wrap}
+ #relay-scrum .item{padding:7px 9px;gap:3px;flex:1 1 126px}
+ #relay-scrum .item strong{font-size:12px}
+ #relay-scrum .bar{padding:12px 15px}
+ #relay-scrum .workspace{padding-left:10px;margin-left:1px}
+}
+@container (max-width:540px){
+ #relay-scrum .bar{gap:10px}
+ #relay-scrum .bar .toggle{width:100%}
+ #relay-scrum .bar .toggle button{flex:auto;padding:6px 3px;gap:4px}
+ #relay-scrum main{padding:16px;gap:16px}
+ #relay-scrum .choices,#relay-scrum .shop{grid-template-columns:1fr}
+ #relay-scrum .art{min-height:146px;height:146px}
+ #relay-scrum .bag{transform:scale(.74) rotate(-5deg);top:-7px}
+ #relay-scrum .shopinfo{padding:16px 20px}
+ #relay-scrum .item{flex:1 1 100%;flex-direction:row;align-items:center}
+ #relay-scrum .item .tag{min-width:92px;font-size:11px}
+ #relay-scrum .previewtop{padding:8px}
+ #relay-scrum .previewtop button{padding:4px 7px}
+ #relay-scrum .actions .btn{flex:auto;padding:9px}
+}
+@media(pointer:coarse){#relay-scrum .toggle button,#relay-scrum .btn,#relay-scrum .suggest button,#relay-scrum .item,#relay-scrum .tabs button,#relay-scrum .buy{min-height:44px}#relay-scrum .ask input{font-size:16px}}
+@media print{#relay-scrum .composer,#relay-scrum .actions{display:none}}
+@media(prefers-reduced-motion:reduce){#relay-scrum *{transition:none!important}}
+</style>
+<div class="frame"><header class="bar split"></header><div class="body"><aside></aside><main><section class="stack" id="relay-view" aria-live="polite"><h1>注文履歴から、いつもの豆を再購入</h1></section><div class="composer"></div></main></div></div>
+<footer class="foot split"><span>体験デモ　·　架空のデータ・定型応答</span><button data-do="reset">最初から体験する</button></footer>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('relay-scrum'),q=t=>root.querySelector(t),view=q('main section')
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const i=n=>`<i data-lucide="${n}" aria-hidden="true"></i>`
+const btn=(k,t,c='btn',attrs='')=>`<button class="${c}" data-do="${k}" ${attrs}>${t}</button>`
+const prime=(k,t,attrs)=>btn(k,t,'btn main',attrs)
+const link=(k,t)=>btn(k,t,'link')
+const actions=(...b)=>`<div class="row actions">${b.join('')}</div>`
+const toggle=(opts,active,name)=>`<div class="toggle" role="group" aria-label="${name}">${opts.map(([k,t])=>btn(k,t,'',`aria-pressed="${active===k}"`)).join('')}</div>`
+const heading=(title,text)=>`<div><h1>${title}</h1>${text?`<p class="lead">${text}</p>`:''}</div>`
+const more=(title,body,open=false)=>`<details ${open?'open':''}><summary>${title}</summary>${body}</details>`
+const msg=(t,w=false)=>`<div class="msg ${w?'note':''}">${t}</div>`
+const tags=['PBI候補','計画待ち','開発中','品質確認','受け入れ','承認済み','保留中']
+const icons=['lightbulb','layers','workflow','clipboard-check','circle-check','check-check','clock']
+const names=['美咲','蓮','杏'],checks=['操作と表示','設計と権限','性能と安定性']
+const plans=['既存のカートを利用','再購入専用の処理を追加']
+const start=()=>({v:3,team:false,box:0,key:'coffee',stage:0,plan:0,owners:[0,1,2],ok:[false,false,false],opened:0,rev:1,fix:'',gift:'new',harness:0,ideas:[],log:[],price:false,until:0,cart:0,before:false,question:'',answer:'',gifttext:'いつもありがとう。',giftEdit:false})
+let s=start(),panel='',timer,chat='',reason=''
+function restore(data){
+ const p=data?.privateContent
+ if(p?.v===3&&Array.isArray(p.ok)){s={...start(),...p};panel='';finish();draw()}
+}
+function save(){
+ window.openai?.setWidgetState?.({modelContent:{view:s.team?'スクラムチーム':'ステークホルダー',reorder:tags[s.stage],design:s.stage>0&&s.stage<6?plans[s.plan]:null,quality:s.ok,priceDifference:s.price,harness:s.harness},privateContent:s})?.catch?.(()=>{})
+}
+const flavor={radius:15,color:'#5945d6',goal:true}
+function style(){root.style.setProperty('--radius',flavor.radius+'px');root.style.setProperty('--action',flavor.color);if(q('.goal'))q('.goal').hidden=!flavor.goal}
+const art=()=>`<div class="art" role="img" aria-label="橙色の袋に入った朝凪ブレンド"><div class="bag"><div class="label">KISSA<span>COFFEE ROASTERS</span><div class="land"></div><span>ASANAGI  /  200 G</span></div></div>${[[12,82,-21],[18,88,35],[76,78,32],[82,84,-36],[72,88,14]].map(([x,y,a])=>`<b class="bean" style="left:${x}%;top:${y}%;transform:rotate(${a}deg)"></b>`).join('')}</div>`
+function store(){
+ let c=s.cart,inside=`<small>11月16日に購入　·　200g</small><h2>Asanagi Blend</h2><div>朝凪ブレンド　<span>¥1,600</span></div>${btn(s.before?'find':'buy',s.before?'商品を探す':i('rotate-ccw')+'もう一度購入','buy')}`
+ if(c===4)inside=`<small>ストア　/　コーヒー豆</small><h2>Asanagi Blend</h2><div>朝凪ブレンド　¥1,800</div>${btn('put','商品を選んでカートへ','buy')}`
+ if(c===1)inside=`<strong>前回から価格が変わりました</strong><div>¥1,600　→　<b>¥1,800</b> ${s.price?'<b style="color:#a53d14">（+¥200）</b>':''}</div><small>朝凪ブレンド　200g × 1</small>${btn('put','この価格でカートに追加','buy')}${btn('back','追加しない','back')}`
+ if(c===2)inside=`<strong class="row">${i('check-circle')}カートに追加しました</strong><div>朝凪ブレンド　200g × 1</div><b>合計　¥1,800</b>${btn('back','注文履歴に戻る','buy')}`
+ return `<div class="preview"><div class="previewtop split"><span class="row">${i('mouse-pointer-2')}${s.stage===0||s.stage===6?'試作品':'動作確認'}　/　${c===2?'カート':'注文履歴'}</span>${toggle([['old','変更前'],['new',s.stage===0||s.stage===6?'提案':'変更後']],s.before?'old':'new','購入体験の比較')}</div><div class="shop">${art()}<div class="shopinfo">${inside}</div></div></div>`
+}
+function tasks(){
+ const n=s.stage,team=s.team,own=team?[1,3].includes(n):[0,4].includes(n)
+ const rows=[['coffee','いつもの豆を再購入',tags[n],icons[n],!own,['試作品を確認','設計と分担を決定','3本のスレッド',s.ok.filter(Boolean).length+' / 3 項目を承認','成果物を確認','効果測定へ','候補に戻せます'][n]]]
+ if(team)rows.push(['harness','価格変更の見落としを防ぐ',s.harness===2?'適用済み':'ハーネス改善','wrench',s.harness===2,'自動テストの提案'])
+ rows.push(['gift','ギフトに一言添える',s.gift==='new'?'受け入れ':s.gift==='ok'?'承認済み':'修正中','gift',team||s.gift!=='new',s.gift==='fix'?'表示の調整':'チーム確認済み'])
+ if(!team)rows.push(...s.ideas.map((x,j)=>['idea'+j,x,'要求','message-square',true,'調査待ち']))
+ return rows
+}
+function nav(){
+ const list=tasks(),cnt=b=>list.filter(x=>x[4]===!!b).length
+ if(!list.some(x=>x[0]===s.key&&x[4]===!!s.box))s.key=list.find(x=>x[4]===!!s.box)?.[0]||''
+ q('header').innerHTML=`<div class="row"><div class="row brand">${i('asterisk')}Relay</div><span class="workspace">Kissa Coffee</span></div>${toggle([['stake',i('user-round')+'ステークホルダー'],['team',i('users-round')+'スクラムチーム']],s.team?'team':'stake','体験する視点')}`
+ q('aside').innerHTML=`<div class="tabs">${['Inbox','Outbox'].map((t,j)=>btn('tab'+j,`${i(j?'send':'inbox')}${t} <span class="count">${cnt(j)}</span>`,'',`aria-pressed="${s.box===j}"`)).join('')}</div><div class="list">${list.filter(x=>x[4]===!!s.box).map(([k,t,g,ic,b,desc])=>btn('open-'+k,`<span class="tag ${['受け入れ','承認済み','適用済み'].includes(g)?'ok':['ハーネス改善','品質確認'].includes(g)?'warm':''}">${i(ic)}${g}</span><strong>${esc(t.length>22?t.slice(0,21)+'…':t)}</strong><small>${desc}</small>`,'item',`aria-current="${s.key===k}"`)).join('')||'<small>今はありません</small>'}</div><div class="goal"><div class="small row">${i('target')}Sprint 12　今週のゴール</div><p>いつもの一杯を、迷わず注文できるようにする。</p></div>`
+}
+function history(){
+ return more('これまでの判断と作業',`<div class="stack">${['要求　いつもの豆を探し直すのが面倒',...s.log].map(t=>`<div>${esc(t)}</div>`).join('')}</div>`)
+}
+function plan(){
+ return heading('どう作り、誰が確認しますか？','PBI 24　·　前回と価格が違うときは、追加前に購入者の同意を取ります。')+
+ more('合意した購入体験を見る',store())+
+ `<div class="choices">${plans.map((x,j)=>btn('plan'+j,`<strong>${s.plan===j?'✓ ':''}${x}</strong><small>${j?'独自の割引を追加しやすい分、価格計算の重複に注意。':'通常購入と価格計算を共有。今回はこちらを推奨。'}</small>`,'choice',`aria-pressed="${s.plan===j}"`)).join('')}</div>
+ <div class="route"><span>注文履歴</span>→<span>${s.plan?'再購入サービス':'既存の価格照会'}</span>→<span>価格確認</span>→<span>カート</span></div>
+ <div><h2>確認の分担</h2>${checks.map((x,j)=>`<label class="review split">${x}<select data-owner="${j}" aria-label="${x}の担当">${names.map((y,l)=>`<option value="${l}" ${s.owners[j]===l?'selected':''}>${y}</option>`).join('')}</select></label>`).join('')}</div>`+actions(prime('run','合意して3つのスレッドに任せる '+i('arrow-right')))
+}
+function testCases(){
+ const cases=[['価格変更・同意なし',1600,1800,false],['価格変更・同意あり',1600,1800,true],['同じ価格',1600,1600,false]]
+ return '<div>'+cases.map(([title,old,now,consent])=>{
+ const allowed=old===now||consent
+ return '<div class="review split"><span>'+title+'</span><b class="ok">'+(allowed?'追加を許可':'追加を停止')+'</b></div>'
+ }).join('')+'</div>'
+}
+function harness(){
+ return heading('価格変更の見落としを防ぐ','在庫と合計額のテストは通っても、値上がりに気づかず買えてしまう場合があります。')+
+ `<div class="box stack"><h2>不具合を仕込んで試す</h2><div>前回 ¥1,600 → 今回 ¥1,800。価格を知らせずに商品をカートへ追加する例です。</div>
+ <div class="rule split"><span>従来の検査</span><b class="warm">${s.harness?'見逃し':'未実行'}</b></div>
+ <div class="split"><span>同意前の追加を禁止する検査</span><b class="ok">${s.harness?'検出':'未実行'}</b></div>
+ ${s.harness?testCases()+msg('正常な再購入は通過。値上げの確認を省いた例だけを止めました。'):prime('test','比較実験を行う')}</div>`+
+ (s.harness===2?msg('次回から、価格変更時の同意も自動で検査します。')+goCoffee():s.harness===1?actions(prime('adopt','共通の検査に加える')):'')
+}
+function process(){
+ let left=Math.max(0,Math.ceil((s.until-Date.now())/1000))
+ return heading(s.fix?'差し戻しを受けて修正中':'3つのスレッドが作業中です',plans[s.plan]+'　·　PBI 24')+
+ (s.fix?msg(esc(s.fix),true):'')+
+ `<div class="box">${['再購入ボタンと価格の表示','注文者の照合とカートへの追加','受け入れ条件から試験を作成'].map((t,j)=>`<div class="review split"><span class="row">${i('git-branch')}${t}</span><b class="tag">${left<=[6,3,1][j]?'完了':'作業中'}</b></div>`).join('')}</div>`+
+ (s.team&&s.harness<2?msg('作業中に、チームに届いたハーネスの改善案を検討できます。')+link('open-harness','改善案を試す '+i('arrow-right')):'')+actions(btn('skip','完了まで進める '+i('fast-forward')))+history()
+}
+function review(){
+ const n=s.ok.filter(Boolean).length
+ const evidence=[store(),`<div class="stack"><b>${plans[s.plan]}</b><div class="route"><span>注文者の照合</span>→<span>現在価格の取得</span>→<span>同意</span>→<span>追加</span></div><p>本人の注文は再購入可能。他の人の注文番号では照会を拒否し、カートは変化しません。</p>${more('PR #241　変更した処理','注文IDとログイン中の顧客IDを照合。価格を再取得し、確認後に価格が変わった場合も追加を中断します。')}</div>`,`<div class="stack"><b>カート追加の応答時間</b><div class="split">95%のリクエスト<span class="ok">184 ms　／　基準 300 ms以内</span></div><div class="progress"><div style="width:61%"></div></div><small>検証環境での1,000回分を想定。タイムアウト後に再送した場合も二重追加なし。</small>${more('PR #242　検証条件','同時接続 20、在庫あり・なしを半数ずつ。再送時は同じ操作IDを使用。')}</div>`]
+ return heading('再購入の品質を確認','PBI 24　·　変更版 v'+s.rev+'　·　'+n+' / 3 項目を承認')+
+ (s.fix?msg('前回の指摘　'+esc(s.fix)+'　'+(s.fix.includes('差額')?(s.price?'差額を表示しました。':'差額を非表示にしました。'):'個別の要望はデモでは自動反映されません。'),true):'')+
+ `<div>${checks.map((x,j)=>`<div class="review stack">${btn('check'+j,`<span class="row">${i(s.ok[j]?'circle-check':'circle')}<b>${x}</b></span><span class="row small">${names[s.owners[j]]}　${s.ok[j]?'承認済み':'確認待ち'} ${i(s.opened===j?'chevron-up':'chevron-down')}</span>`,'split')}${s.opened===j?evidence[j]+(s.harness===2&&j===0?more('追加した検査　·　価格変更時の同意',testCases()):'')+actions(btn('revise','差し戻す'),s.ok[j]?btn('undo'+j,'承認を取り消す'):prime('approve'+j,names[s.owners[j]]+'として承認')):''}</div>`).join('')}</div>`+
+ (n===3?actions(prime('deliver','ステークホルダーに届ける '+i('send'))):'')+history()
+}
+function goCoffee(){return actions(btn('open-coffee','再購入の状況を見る '+i('arrow-right')))}
+function handoff(team,text){
+ return msg(text)+actions(prime(team?'asTeam':'asStake',(team?'スクラムチーム':'ステークホルダー')+'の視点へ '+i('arrow-right')))
+}
+function coffee(){
+ const n=s.stage
+ if(n===0||n===6){
+ if(s.team)return heading('いつもの豆を再購入','まだPBIになる前の試作です。')+store()+handoff(false,'ステークホルダーが価値を検討しています。')
+ return heading('注文履歴から、いつもの豆を再購入','「毎回、同じ豆を探すのが面倒」という声をもとに、試作しました。')+
+ store()+more('この候補を選んだ理由と、まだ分からないこと','リピーター5人のうち3人が、以前買った豆を検索し直していました。再注文が増えるかは未検証です。まずはカートに入れるまでの時間を比較します。')+
+ (n===6?msg('保留中です。試作を残したまま、いつでも採用できます。'):'')+actions(n===0?btn('hold','保留する'):'',prime('pbi','PBIにする '+i('arrow-right')))
+ }
+ if(n===1)return s.team?plan():heading('今週のPBIに追加しました','PBI 24　·　いつもの豆を探し直さずにカートへ追加できるようにする。')+handoff(true,'設計と確認の分担をスクラムチームに依頼しました。')+history()
+ if(n===2)return process()
+ if(n===3)return s.team?review():heading('チームで確認しています','承認が揃うと、ここに動く成果物が届きます。')+`<div class="box">${checks.map((x,j)=>`<div class="review split">${x}<span class="tag">${s.ok[j]?'承認済み':'確認中'}</span></div>`).join('')}</div>`+handoff(true,'品質の確認が '+s.ok.filter(Boolean).length+' / 3 件終わりました。')+history()
+ if(n===4&&s.team)return heading('成果物を届けました','3つの観点で品質を確認しました。')+handoff(false,'ステークホルダーの受け入れ待ちです。')+history()
+ return heading(n===5?'再購入を受け入れました':'いつもの豆、買いやすくなりましたか？',n===5?'次は、カートに入れるまでの時間と再注文率を追います。':'スクラムチームが品質を確認しました。価格が変わったときの体験もお試しください。')+
+ (s.fix?msg('前回の指摘　'+esc(s.fix),true):'')+store()+
+ (n===4?actions(btn('revise','差し戻す'),prime('accept','受け入れる '+i('check'))):msg('受け入れ済み　·　公開はまだ行っていません。'))+history()
+}
+function gift(){
+ return heading('ギフトに一言添える','贈り先に届くカードです。メッセージを変えて仕上がりを試せます。')+
+ `<div class="box stack" style="background:#f5e8d5;color:#51351f;text-align:center;padding:24px"><div style="font:italic 28px Georgia">For you</div><div style="white-space:pre-wrap;max-width:${s.giftEdit?'24em':'15em'};margin:auto">${esc(s.gifttext)}</div><b style="font:600 11px Arial;letter-spacing:2px">KISSA COFFEE</b></div>
+ <form class="stack" id="gift-edit"><textarea aria-label="カードの文面" maxlength="60" required>${esc(s.gifttext)}</textarea><button class="btn">カードに反映</button></form>`+
+ (s.gift==='ok'?msg('カードの仕上がりを受け入れました。'):s.gift==='fix'?msg('カードの文字幅を広げるよう依頼しました。')+actions(btn('gift-finish','修正版を見る')):s.team?msg('ステークホルダーの確認待ちです。'):actions(btn('gift-fix','文字幅の調整を依頼'),prime('gift-ok','受け入れる')))
+}
+function main(){
+ if(panel==='reset')return heading('最初の状態に戻しますか？','このデモでの判断と入力を消去します。')+actions(btn('cancel','戻る'),prime('restart','最初に戻す'))
+ if(panel==='revise')return heading('どこを直しますか？','PBI 24　·　修正後に、チームの品質確認をもう一度行います。')+
+ `<form class="stack" id="correction"><label>スレッドに伝える内容<textarea rows="3" maxlength="180" required>${esc(reason)}</textarea></label><small>デモで再現できる修正は「差額を表示」と「差額を非表示」です。その他の内容は依頼として記録します。</small><div class="row actions"><button type="button" class="btn" data-do="cancel">戻る</button><button class="btn main">修正を依頼する</button></div></form>`
+ if(!s.key&&s.box)return heading('まだ依頼はありません','PBIにした仕事や調査を依頼した要求がここに並びます。')+actions(btn('tab0','Inboxを見る'))
+ if(!s.key)return heading('今のところ、確認はありません。','任せている作業はOutboxから確認できます。')+actions(btn('tab1','Outboxを見る'))
+ if(s.key==='coffee')return coffee()
+ if(s.key==='gift')return gift()
+ if(s.key==='survey')return heading('豆の挽き方を覚えてほしい','毎回「中挽き」を選び直す常連の方から届いた要求です。')+msg('継続購入者に聞き取り中です。今は判断をお願いすることはありません。')+more('何を調べている？','前回の指定を引き継ぐと、贈り物や器具を替えたときに間違えてしまわないか。本人用と贈答用で選び方が変わるかを調べています。',true)+actions(btn('tab0','Inboxに戻る'))
+ if(s.key==='harness')return harness()
+ return heading('要求を記録しました',esc(s.ideas[Number(s.key.slice(4))]))+msg('調査待ちです。今週の開発にはまだ加えていません。')+goCoffee()
+}
+function draw(){
+ const expanded=Array.from(view.querySelectorAll('details[open] summary'),x=>x.textContent)
+ const active=document.activeElement,focus=active?.dataset.do,txt=q('#correction textarea')?.value,gtext=q('#gift-edit textarea')?.value
+ nav()
+ view.innerHTML=`<div class="split"><div class="row by"><span class="ai">${i('sparkles')}</span>Coordinator</div><small>${s.team?'スクラムチーム':'ステークホルダー'}　/　${s.box?'Outbox':'Inbox'}</small></div>`+(s.question&&!panel?`<div class="bubble">${esc(s.question)}</div>${s.answer?msg(esc(s.answer)):''}`:'')+main()
+ let hints=s.team?[['状況は？','今の状況は？'],['改善案を見る','改善案を見せて']]:s.key==='coffee'?[['差額を'+(s.price?'隠す':'見せて'),s.price?'差額を非表示にして':'差額を表示して'],['今週のゴールは？','今週のゴールは？']]:[['今の状況は？','今の状況は？']]
+ if(s.stage>=1&&s.stage!==6&&s.key==='coffee'&&!s.team)hints=[['今の状況は？','今の状況は？'],['今週のゴールは？','今週のゴールは？']]
+ q('.composer').innerHTML=panel?'':`<div class="row suggest">${hints.map(([t,k])=>btn('ask-'+k,t)).join('')}</div><form class="ask" id="relay-ask">${i('message-circle')}<input aria-label="コーディネータへの入力" placeholder="${s.team?'状況・分担・改善案を聞く':'要求をメモ、または状況を聞く'}" maxlength="140" required value="${esc(chat)}"><button aria-label="送信">${i('arrow-up')}</button></form>`
+ view.querySelectorAll('details').forEach(d=>{if(expanded.includes(d.querySelector('summary').textContent))d.open=true})
+ if(txt!=null&&q('#correction textarea'))q('#correction textarea').value=txt
+ if(gtext!=null&&q('#gift-edit textarea'))q('#gift-edit textarea').value=gtext
+ if(globalThis.lucide?.createIcons)lucide.createIcons({attrs:{width:16,height:16}})
+ else root.querySelectorAll('[data-lucide]').forEach(el=>{el.style.fontStyle='normal';el.textContent=({asterisk:'✳',sparkles:'✦','arrow-up':'↑','arrow-right':'→','rotate-ccw':'↻','circle-check':'✓',circle:'○','chevron-down':'⌄','chevron-up':'⌃'})[el.dataset.lucide]||''})
+ style()
+ if(focus)Array.from(root.querySelectorAll('[data-do]')).find(b=>b.dataset.do===focus)?.focus({preventScroll:true})
+ else if(active?.id==='relay-field')q('.ask input')?.focus({preventScroll:true})
+}
+function select(k){
+ s.key=k;s.box=Number(tasks().find(x=>x[0]===k)?.[4]||false);s.cart=0;s.before=false
+}
+function move(n,t){s.stage=n;s.log.push(t);s.log=s.log.slice(-24);select('coffee')}
+function begin(){s.ok=[false,false,false];s.opened=0;s.until=Date.now()+9200;move(2,'v'+s.rev+'　'+plans[s.plan]+'で作業を開始');finish()}
+function finish(){
+ clearTimeout(timer)
+ if(s.stage!==2)return
+ if(Date.now()>=s.until){
+ let follow=s.key==='coffee'
+ s.stage=3;s.log.push('v'+s.rev+'　3スレッド完了、品質確認へ')
+ if(follow)select('coffee')
+ return
+ }
+ timer=setTimeout(()=>{finish();if(s.stage===3){draw();save()}else if(s.key==='coffee'&&!panel)draw()},1000)
+}
+function ask(t){
+ s.question=t;s.answer='';chat=''
+ if(/改善案|ハーネス/.test(t)&&s.team)select('harness')
+ else if(/ゴール/.test(t))s.answer='今週は「いつもの一杯を、迷わず注文できるようにする」がゴールです。'
+ else if(/状況|進捗|確認するもの|いまどう/.test(t)){select('coffee');s.answer='再購入は「'+tags[s.stage]+'」です。今のInboxには'+tasks().filter(a=>!a[4]).length+'件あります。'}
+ else if(/分担|担当/.test(t)&&s.team)s.answer=s.stage===0||s.stage===6?'PBIになった段階でチームが分担を決めます。':checks.map((c,j)=>c+'は'+names[s.owners[j]]).join('、')+'です。'
+ else if(/差額|値上/.test(t)&&[0,6].includes(s.stage)){select('coffee');s.price=!/隠|非表示|消す/.test(t);s.cart=1}
+ else if(/なぜ|根拠|理由/.test(t)){select('coffee');s.answer='利用者5人中3人が、同じ商品を毎回検索していました。再購入率への効果はまだ仮説です。'}
+ else if(/試作|再購入/.test(t)&&/見|試し/.test(t))select('coffee')
+ else if(s.team||/[?？]$/.test(t))s.answer='デモでは「今の状況は？」「今週のゴールは？」「候補の根拠は？」を試せます。'
+ else {s.ideas.push(t);s.ideas=s.ideas.slice(-6);select('idea'+(s.ideas.length-1));s.question=''}
+}
+root.addEventListener('input',e=>{if(e.target.closest('.ask')){chat=e.target.value;e.target.id='relay-field'}})
+root.addEventListener('change',e=>{let j=e.target.dataset.owner;if(j!=null){s.owners[j]=Number(e.target.value);save()}})
+root.addEventListener('submit',e=>{
+ e.preventDefault()
+ let v=e.target.querySelector('textarea,input').value.trim()
+ if(!v)return
+ if(e.target.id==='relay-ask')ask(v)
+ else if(e.target.id==='gift-edit'){s.gifttext=v;s.question=''}
+ else{
+ s.fix=v;s.rev++;s.log.push('差し戻し　'+v);if(v.includes('差額'))s.price=!/非表示|隠|消す/.test(v)
+ panel='';s.question='';begin()
+ }
+ draw();save()
+})
+root.addEventListener('click',e=>{
+ const b=e.target.closest('[data-do]');if(!b)return
+ const k=b.dataset.do,j=Number(k.slice(-1))
+ if(!['old','new','buy','back','find','put'].includes(k)){s.question='';s.answer=''}
+ panel=''
+ if(k==='reset')panel='reset'
+ if(k==='restart'){s=start();chat='';clearTimeout(timer)}
+ if(k==='team'||k==='stake'){s.team=k==='team';s.box=0;s.key='';chat=''}
+ if(k==='asTeam'||k==='asStake'){s.team=k==='asTeam';select('coffee');chat=''}
+ if(k.startsWith('tab')){s.box=j;s.key=''}
+ if(k.startsWith('open-'))select(k.slice(5))
+ if(k.startsWith('ask-'))ask(k.slice(4))
+ if(k==='old'||k==='new'){s.before=k==='old';s.cart=0}
+ if(['buy','back','find','put'].includes(k))s.cart={buy:1,back:0,find:4,put:2}[k]
+ if(k==='pbi')move(1,'ステークホルダーがPBI 24に採用。価格変更時は同意後に追加'+(s.price?'、差額を明記':''))
+ if(k==='hold')move(6,'候補を保留')
+ if(k.startsWith('plan'))s.plan=j
+ if(k==='run'){s.log.push('チーム合意　'+checks.map((x,a)=>x+' '+names[s.owners[a]]).join(' / '));begin()}
+ if(k==='skip'){s.until=0;finish()}
+ if(k.startsWith('check'))s.opened=s.opened===j?-1:j
+ if(k.startsWith('approve')||k.startsWith('undo')){
+ s.ok[j]=k.startsWith('approve');s.opened=s.ok.indexOf(false);s.log.push('v'+s.rev+'　'+names[s.owners[j]]+'が'+checks[j]+(s.ok[j]?'を承認':'の承認を取消'));s.log=s.log.slice(-24)
+ }
+ if(k==='deliver'&&s.ok.every(Boolean))move(4,'v'+s.rev+'　チーム確認完了。成果物を提出')
+ if(k==='accept')move(5,'v'+s.rev+'　ステークホルダーが受け入れ')
+ if(k==='revise'){reason=s.price?'差額を非表示にして、前回と今回の価格だけ見せてください。':'差額を表示して、いくら高くなったか分かるようにしてください。';panel='revise'}
+ if(k==='test'||k==='adopt'){s.harness=k==='test'?1:2;select('harness')}
+ if(k==='gift-fix'||k==='gift-ok'||k==='gift-finish'){s.gift=k==='gift-fix'?'fix':k==='gift-ok'?'ok':'new';s.giftEdit||=k==='gift-finish';select('gift')}
+ draw();save()
+})
+restore(window.openai?.widgetState)
+if(!q('.bar').children.length)draw()
+window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState))
+if(globalThis.Tweak){
+ const t=new Tweak({container:root,onChange:style})
+ t.addSlider(flavor,'radius',{min:4,max:24,step:1,unit:'px',label:'プレビューの角丸'})
+ t.addColorPicker(flavor,'color',{label:'アクションの色',reference:'--action'})
+ t.addToggle(flavor,'goal',{label:'今週のゴールを表示'})
+}
+})()
+</script>

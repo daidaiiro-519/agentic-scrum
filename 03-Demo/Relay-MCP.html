@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay ｜ チャットの中で試す MCP Apps</title>
+<style id="style">
+:root{color-scheme:light dark;--bg:#f6f5f0;--surface:#fff;--text:#16283e;--muted:#516277;--line:#dadfe2;--primary:#174ac1;--secondary:#19447b;--success:#11604c;--caution:#aa420b;--risk:#a33437;--surface-muted:#edf3ff;--radius:19px;--shadow:0 10px 30px #233d6010}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1823;--surface:#172535;--text:#f2f5ff;--muted:#b9c7d5;--line:#415467;--primary:#a0c4ff;--surface-muted:#223a56;--success:#8cdfc0;--caution:#ffac78;--risk:#ffb5bd}}
+*{box-sizing:border-box}body{font:15px/1.72 system-ui,"Yu Gothic UI",sans-serif;color:var(--text);background:var(--bg);margin:0}main{margin:auto;max-width:1120px;padding:30px 28px}header,.row,.tabs{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding-bottom:12px}.brand{font-size:26px;font-weight:900;letter-spacing:-1px;border-bottom:4px solid #ff8037;line-height:1.1}small,footer,.sub{font-size:13px;color:var(--muted)}h1{font-size:clamp(23px,3vw,34px);margin:26px 0 5px;line-height:1.4;letter-spacing:-.04em}p{margin:7px 0 14px}h2{font-size:18px;margin:0 0 10px}h3{font-size:16px;margin:14px 0 0}button{font:inherit;cursor:pointer;border-radius:10px;padding:8px 13px;background:var(--surface);border:1px solid var(--line);color:var(--text);font-size:14px;font-weight:600}button:hover,button:focus-visible{border-color:var(--primary);outline:2px solid var(--primary);outline-offset:1px}.primary{background:#154cca;border-color:#154cca;color:white}button[aria-pressed=true]{background:var(--surface-muted);color:var(--primary);border-color:var(--primary)}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:34px;align-items:start;margin-top:23px}.grid>*{min-width:0}.chat{background:var(--surface);border:1px solid var(--line);padding:20px;border-radius:var(--radius);box-shadow:var(--shadow)}.me{background:var(--surface-muted);margin:15px 0 14px auto;padding:9px 16px;max-width:96%;width:fit-content;border-radius:18px 18px 3px 18px}.tabs{justify-content:flex-start;gap:7px}.chat>p{margin:6px 0 12px}iframe{display:block;width:100%;height:320px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.tag{font-weight:750;color:var(--caution);font-size:13px;letter-spacing:.04em}aside{padding-top:8px}ol{padding-left:22px;margin:14px 0}li{padding:0 0 12px 5px}li::marker{color:var(--primary);font-weight:700}code{font-size:13px;overflow-wrap:anywhere;color:var(--primary)}.note{background:var(--surface-muted);padding:14px 17px;border-radius:12px}.bottom{border-top:1px solid var(--line);margin-top:25px;padding-top:18px}a{color:var(--primary)}footer{margin-top:24px}
+body.widget{background:var(--surface);padding:0}.inside{padding:16px}.inside h2{font-size:20px;margin:6px 0}.preview{background:var(--bg);border-radius:10px;margin:14px 0;padding:13px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.price{font-size:21px;line-height:1.5}.bag{height:79px;width:61px;border-radius:6px;background:#ef7429;box-shadow:inset 0 8px #b1450b,inset 0 -13px #33765d;color:#1e2026;font-weight:900;text-align:center;padding:16px 0;font-size:15px;transform:rotate(-4deg)}.field{display:block;padding:11px 0;border-bottom:1px solid var(--line)}.good{color:var(--success);font-weight:bold}textarea{display:block;width:100%;font:inherit;min-height:70px;padding:6px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;margin:6px 0 12px}
+@media(max-width:780px){main{padding:16px 12px}.grid{grid-template-columns:1fr;gap:10px}.chat{padding:12px}.inside{padding:12px}button{padding:8px 10px}.price{font-size:18px}.preview{gap:10px;padding:10px}}
+@media print{body{background:white;color:black}button{display:none}.grid{display:block}.chat,aside,.bottom{box-shadow:none;break-inside:avoid}iframe{border:0}}
+</style></head>
+<body><main>
+<header><strong class="brand">Relay</strong><span class="sub">MCP Apps の仕組み ｜ オフライン体験版</span><button type="button" onclick="location.reload()">最初に戻す</button></header>
+<h1>チャットの返事を、その場で操作する。</h1>
+<p>質問を選んで、返事の中にあるカードを触ってみてください。架空のデータを使い、通信や保存はこのページ内で再現します。</p>
+<div class="grid">
+<section class="chat" id="conversation"><h2>いつものチャット <small>／ 質問を選択</small></h2>
+<nav class="tabs" aria-label="質問例"><button type="button" data-key="review">今日の確認事項は？</button><button type="button" data-key="quality">最近の品質は？</button></nav>
+<div class="me" id="question"></div><p id="answer" aria-live="polite"></p>
+<iframe id="card" title="Relay の操作カード" sandbox="allow-scripts"></iframe>
+<noscript>操作にはJavaScriptが必要です。下の説明はそのまま読めます。</noscript>
+</section>
+<aside id="trace"><h2>裏側で何が起きた？</h2>
+<ol><li><b>チャットがツールを呼ぶ</b><br><code id="tool">relay_inbox</code><br>サーバーが権限に応じたデータを返します。</li>
+<li><b>チャットが表示用のHTMLを取得</b><br><code id="uri">ui://relay/inbox</code><br>画面のひな型は先に読み込むこともできます。</li>
+<li><b>カードがデータを受け取る</b><br>隔離された枠の中で、JavaScriptが表示を組み立てます。</li></ol>
+<div class="note" aria-live="polite"><div class="tag">直近の操作</div><strong id="action"></strong><p id="detail"></p><code id="event"></code></div>
+<p class="sub" id="state"></p></aside></div>
+<section id="explain" class="bottom"><h2>SSRとの違い</h2>
+<p>SSRはデータを使ってサーバーでHTMLを組み立てる方法です。MCP Appsは、ツールにUIを関連付け、チャット内で表示や操作をやり取りするための規約です。この例は用意したHTMLに結果を流し込む方式です。</p>
+<p>「PRと検証結果」の開閉は表示だけを変えます。「承認を確定」はチャット側に処理を依頼します。本番ではサーバーが権限と成果物の版を確かめ、判断を記録します。確認操作とマージ、リリースは別に扱います。</p></section>
+<footer>このデモは実際の iframe と postMessage を使い、ホスト、MCPサーバー、DBを簡略化しています。実際のAIやPCには接続しません。再読み込みでリセットされます。<br><a href="https://modelcontextprotocol.io/extensions/apps/overview">MCP Apps 公式解説</a></footer></main>
+<template id="view">
+<div class="inside" id="ui"></div>
+<script>
+const ui=document.getElementById('ui'),send=(kind,value)=>parent.postMessage({kind,value},'*')
+let data,open=false,mode='',variant='Skills'
+function btn(id,label,main=false){return '<button type="button" id="'+id+'" class="'+(main?'primary':'')+'">'+label+'</button>'}
+function draw(){
+const head='<div class="row"><b class="tag">Relay　/　MCP UI</b><small>'+ (data.key==='review'?'Inbox　·　PBI 01　·　v2':'品質の傾向　·　架空の集計')+'</small></div>'
+if(data.key==='quality'){
+ui.innerHTML=head+'<h2>例外時の考慮漏れが続いています</h2><small>直前の10件と直近10件のPBIを比較</small><div class="field row">レビュー指摘 <b>11件 → 18件</b></div><div class="field row">不具合 <b>2件 → 4件</b></div><div class="field row">手直しがあったPBI <b>3件 → 6件</b></div><p>どこから調べますか？</p><div class="tabs">'+['Skills','Agents'].map(v=>'<button type="button" aria-pressed="'+(variant===v)+'" id="'+v+'">'+v+'</button>').join('')+'</div><p>'+(variant==='Skills'?'手順を確認。実装前に例外ケースを列挙する手順を加え、過去の同じ課題で新旧の出力を比較します。':'判断基準を確認。レビュー担当のAgentが、異常時の挙動を根拠付きで確認するようにした場合を比較します。')+'</p><small>数値は仮説の手がかりです。変更は適用していません。</small>'
+return}
+ui.innerHTML=head+'<h2>いつもの豆を、注文履歴から再購入</h2><small>価格が変わったとき、追加前に差額が分かるか確認してください。</small><div class="preview"><div class="bag">KISSA<br>☀</div><div><b>Asanagi Blend</b><br><div class="price">¥1,600 → <b>¥1,800</b></div><b class="tag">前回より ¥200 高くなりました</b></div></div><div class="tabs">'+btn('preview','再購入を試す')+btn('show',open?'根拠を閉じる':'PRと検証結果')+'</div>'+
+(mode==='preview'?'<p>今回の価格は1,800円です。カートに追加しますか？</p><div class="tabs">'+btn('add','追加する',true)+btn('cancel','やめる')+'</div>':mode==='added'?'<p class="good">試作のカートに1点追加しました。実際の注文はありません。</p>':'')+
+(open?'<div class="note" style="margin-top:12px"><b>PR #42　価格変更時の確認</b><br>変更点　差額を明示し、追加前に確認。<br>検証例　取消時は0件、同意時のみ1件追加。キーボード操作も確認。</div>':'')+
+'<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:14px">'+(data.status!=='確認待ち'?'<b class="good">'+data.status+'　·　v2</b><p id="reason"></p>':mode==='approve'?'<p>v2 の品質確認を承認しますか？</p><div class="tabs">'+btn('approveNow','承認を確定',true)+btn('cancel','戻る')+'</div>':mode==='return'?'<label>差し戻す理由<textarea id="reason" maxlength="300" placeholder="気になった箇所を入力"></textarea></label><div class="tabs">'+btn('returnNow','差し戻しを確定',true)+btn('cancel','戻る')+'</div>':'<div class="tabs">'+btn('approve','承認',true)+btn('return','差し戻す')+'</div>')+'</div>'
+if(data.reason&&data.status!=='確認待ち')document.getElementById('reason').textContent=data.reason
+}
+ui.onclick=e=>{if(e.target.tagName!=='BUTTON')return
+const id=e.target.id
+if(id==='approveNow'||id==='returnNow'){
+const reason=id==='returnNow'?document.getElementById('reason').value.trim():''
+if(id==='returnNow'&&!reason){document.getElementById('reason').placeholder='理由を入力してください';document.getElementById('reason').focus();return}
+send('decision',{id:'PBI-01',rev:2,ok:id==='approveNow',reason});return}
+if(id==='Skills'||id==='Agents')variant=id
+else if(id==='show')open=!open
+else mode=id==='add'?'added':id
+send('local',e.target.textContent);draw()
+}
+window.addEventListener('message',e=>{if(e.source!==parent||e.data.kind!=='data')return;data=e.data.value;mode='';draw()})
+new ResizeObserver(()=>send('size',Math.ceil(ui.getBoundingClientRect().height)+5)).observe(ui)
+send('ready')
+</script></template>
+<script>
+const $=id=>document.getElementById(id),frame=$('card'),buttons=[...document.querySelectorAll('[data-key]')]
+let key='review',ready=false,statusText='確認待ち',reason=''
+function trace(a,b,c){$('action').textContent=a;$('detail').textContent=b;$('event').textContent=c;$('state').textContent='模擬DB　／　PBI 01　v2　'+statusText}
+function push(){frame.contentWindow.postMessage({kind:'data',value:{key,status:statusText,reason}},'*')}
+function select(k){key=k;let q=k==='review';buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===k));$('question').textContent=buttons[q?0:1].textContent;$('answer').textContent=q?(statusText==='確認待ち'?'確認待ちは1件です。再購入の動きと変更点をまとめました。':'確認待ちはありません。直近の判断を表示します。'):'複数のPBIで同じ指摘がありました。原因の候補を比べられます。';$('tool').textContent=q?'relay_inbox':'relay_quality';$('uri').textContent='ui://relay/'+(q?'inbox':'quality');trace('ツールの結果を表示',q?'「再購入を試す」か「PRと検証結果」を押してみましょう。':'Skills と Agents を切り替えて、調整の仮説を比べてください。','ui/notifications/tool-result');if(ready)push()}
+buttons.forEach(b=>b.onclick=()=>select(b.dataset.key))
+window.addEventListener('message',e=>{if(e.source!==frame.contentWindow)return
+const {kind,value:v}=e.data
+if(kind==='ready'){ready=true;push()}
+if(kind==='size'&&Number.isFinite(v))frame.style.height=Math.min(1500,Math.max(90,v))+'px'
+if(kind==='local')trace('「'+v+'」はカード内の操作','表示だけが変わりました。AIの再呼び出しも共有データの更新もありません。','JavaScript　／　ツール呼び出しなし')
+if(kind==='decision'&&key==='review'&&v.id==='PBI-01'&&v.rev===2&&statusText==='確認待ち'&&typeof v.ok==='boolean'&&typeof v.reason==='string'&&(v.ok||v.reason.trim())){
+statusText=v.ok?'品質承認済み':'差し戻し済み';reason=v.reason;select(key);trace('チャットを経由して判断を記録','模擬サーバーが対象の版と状態を確認し、このページのメモリだけに記録しました。','tools/call → relay_decide')}
+})
+select(key);frame.srcdoc='<!doctype html><html lang="ja"><meta charset="utf-8"><style>'+$('style').textContent+'</style><body class="widget">'+$('view').innerHTML+'</body></html>'
+</script></body></html>
