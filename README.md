@@ -4,9 +4,9 @@
 
 2026年12月14日版。ZIPを展開し **index.html** を開くと、日本語のガイド、図版、デモ、原資料を順に閲覧できます。資料はローカルで読めます。外部の一次資料を開く場合だけインターネット接続が必要です。
 
-## 第3.1版の一枚絵（全6枚）
+## 第3.1版の一枚絵（全7枚）
 
-[全体像](02-Concept/v3/01-Product.png) ／ [システム構成](02-Concept/v3/02-Architecture.png) ／ [美咲さんの一日](02-Concept/v3/03-Misaki.png) ／ [蓮さんの一日](02-Concept/v3/04-Ren.png) ／ [杏さんの一日](02-Concept/v3/05-An.png) ／ [AWS構成案](02-Concept/v3/06-AWS.png)
+[全体像](02-Concept/v3/01-Product.png) ／ [システム構成](02-Concept/v3/02-Architecture.png) ／ [美咲さんの一日](02-Concept/v3/03-Misaki.png) ／ [蓮さんの一日](02-Concept/v3/04-Ren.png) ／ [杏さんの一日](02-Concept/v3/05-An.png) ／ [AWS構成案](02-Concept/v3/06-AWS.png) ／ [スプリントの一週間](02-Concept/v3/07-Sprint-Week.png)
 
 AIが提案したPBI候補を美咲さんが試し、蓮さんが今週の成果物を確認する間に、杏さんは複数のPBIで繰り返す手直しの原因を探ります。図は構想で、数値は架空です。PDFと操作デモは従来版です。
 
