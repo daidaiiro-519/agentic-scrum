@@ -2,9 +2,11 @@
 
 ## 2枚で見る Agentic Scrum
 
-美咲さんがChatGPTで試した「再購入」の案を、蓮さんがClaudeで実装後に確認する。チームで同じPBIと成果物を共有し、それぞれが使い慣れたチャットで作業する構想です。両アプリでの一連の操作はまだ実機で確認できていません。
+美咲さんはChatGPTで再購入の試作を触り、杏さんはClaudeで価格差の表示を確認し、蓮さんはGitHub.comのCopilot Chatで成果物を確認する。各PCのコーディネータが共有基盤からPBIを取得し、ローカルで開発する構想です。
 
-![ChatGPTとClaudeの会話内でMCP Appsを使う構想図](02-Concept/v3/08-Chat-Apps.png)
+GitHub.comのチャット内でMCP Appsを表示・操作できるかは未確認です。 [調査結果と実機での確認手順](08-Copilot/README.md)
+
+![3つのチャットで同じPBIを共有し、各PCが作業を取得する構想図](02-Concept/v3/09-Copilot-Chat.png)
 
 一週間の例では、「再購入」は次のスプリントに向けてお客さまと試す候補です。同じ週にチームは「お気に入り」を完成させ、金曜の振り返りでSkillsとAgentsを見直します。
 
@@ -16,9 +18,9 @@
 
 2026年12月14日版。ZIPを展開し **index.html** を開くと、日本語のガイド、図版、デモ、原資料を順に閲覧できます。資料はローカルで読めます。外部の一次資料を開く場合だけインターネット接続が必要です。
 
-## 第3.1版の一枚絵（全8枚）
+## 第3.1版の一枚絵（全9枚）
 
-[いつものチャットで、チームが動く](02-Concept/v3/08-Chat-Apps.png) ／ [全体像](02-Concept/v3/01-Product.png) ／ [システム構成](02-Concept/v3/02-Architecture.png) ／ [美咲さんの一日](02-Concept/v3/03-Misaki.png) ／ [蓮さんの一日](02-Concept/v3/04-Ren.png) ／ [杏さんの一日](02-Concept/v3/05-An.png) ／ [AWS構成案](02-Concept/v3/06-AWS.png) ／ [スプリントの一週間](02-Concept/v3/07-Sprint-Week.png)
+[GitHub.comのCopilot Chatを含む構想図](02-Concept/v3/09-Copilot-Chat.png) ／ [ChatGPT・Claude版](02-Concept/v3/08-Chat-Apps.png) ／ [全体像](02-Concept/v3/01-Product.png) ／ [システム構成](02-Concept/v3/02-Architecture.png) ／ [美咲さんの一日](02-Concept/v3/03-Misaki.png) ／ [蓮さんの一日](02-Concept/v3/04-Ren.png) ／ [杏さんの一日](02-Concept/v3/05-An.png) ／ [AWS構成案](02-Concept/v3/06-AWS.png) ／ [スプリントの一週間](02-Concept/v3/07-Sprint-Week.png)
 
 AIが提案したPBI候補を美咲さんが試し、蓮さんが今週の成果物を確認する間に、杏さんは複数のPBIで繰り返す手直しの原因を探ります。図は構想で、数値は架空です。PDFと操作デモは従来版です。
 
