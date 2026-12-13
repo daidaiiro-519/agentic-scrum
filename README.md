@@ -1,12 +1,24 @@
 # Agentic Scrum ｜ いつものチャットで、プロダクトを育てる
 
+## 2枚で見る Agentic Scrum
+
+美咲さんがChatGPTで試した「再購入」の案を、蓮さんがClaudeで実装後に確認する。チームで同じPBIと成果物を共有し、それぞれが使い慣れたチャットで作業する構想です。両アプリでの一連の操作はまだ実機で確認できていません。
+
+![ChatGPTとClaudeの会話内でMCP Appsを使う構想図](02-Concept/v3/08-Chat-Apps.png)
+
+一週間の例では、「再購入」は次のスプリントに向けてお客さまと試す候補です。同じ週にチームは「お気に入り」を完成させ、金曜の振り返りでSkillsとAgentsを見直します。
+
+![次の候補を育てながら、今週の成果と開発ハーネスを改善する一週間](02-Concept/v3/07-Sprint-Week.png)
+
+## この資料について
+
 **Agentic Scrum** は開発中の仮称です。旧称は Relay です。実用化が進んだ段階で、親しみやすい名前を改めて検討します。過去の議論、旧版PDF、検証記録は当時の表記を残しています。
 
 2026年12月14日版。ZIPを展開し **index.html** を開くと、日本語のガイド、図版、デモ、原資料を順に閲覧できます。資料はローカルで読めます。外部の一次資料を開く場合だけインターネット接続が必要です。
 
-## 第3.1版の一枚絵（全7枚）
+## 第3.1版の一枚絵（全8枚）
 
-[全体像](02-Concept/v3/01-Product.png) ／ [システム構成](02-Concept/v3/02-Architecture.png) ／ [美咲さんの一日](02-Concept/v3/03-Misaki.png) ／ [蓮さんの一日](02-Concept/v3/04-Ren.png) ／ [杏さんの一日](02-Concept/v3/05-An.png) ／ [AWS構成案](02-Concept/v3/06-AWS.png) ／ [スプリントの一週間](02-Concept/v3/07-Sprint-Week.png)
+[いつものチャットで、チームが動く](02-Concept/v3/08-Chat-Apps.png) ／ [全体像](02-Concept/v3/01-Product.png) ／ [システム構成](02-Concept/v3/02-Architecture.png) ／ [美咲さんの一日](02-Concept/v3/03-Misaki.png) ／ [蓮さんの一日](02-Concept/v3/04-Ren.png) ／ [杏さんの一日](02-Concept/v3/05-An.png) ／ [AWS構成案](02-Concept/v3/06-AWS.png) ／ [スプリントの一週間](02-Concept/v3/07-Sprint-Week.png)
 
 AIが提案したPBI候補を美咲さんが試し、蓮さんが今週の成果物を確認する間に、杏さんは複数のPBIで繰り返す手直しの原因を探ります。図は構想で、数値は架空です。PDFと操作デモは従来版です。
 
