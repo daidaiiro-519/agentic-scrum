@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Relay ｜ チャットの中で試す MCP Apps</title>
+<title>Agentic Scrum ｜ チャットの中で試す MCP Apps</title>
 <style id="style">
 :root{color-scheme:light dark;--bg:#f6f5f0;--surface:#fff;--text:#16283e;--muted:#516277;--line:#dadfe2;--primary:#174ac1;--secondary:#19447b;--success:#11604c;--caution:#aa420b;--risk:#a33437;--surface-muted:#edf3ff;--radius:19px;--shadow:0 10px 30px #233d6010}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1823;--surface:#172535;--text:#f2f5ff;--muted:#b9c7d5;--line:#415467;--primary:#a0c4ff;--surface-muted:#223a56;--success:#8cdfc0;--caution:#ffac78;--risk:#ffb5bd}}
@@ -12,14 +12,14 @@ body.widget{background:var(--surface);padding:0}.inside{padding:16px}.inside h2{
 @media print{body{background:white;color:black}button{display:none}.grid{display:block}.chat,aside,.bottom{box-shadow:none;break-inside:avoid}iframe{border:0}}
 </style></head>
 <body><main>
-<header><strong class="brand">Relay</strong><span class="sub">MCP Apps の仕組み ｜ オフライン体験版</span><button type="button" onclick="location.reload()">最初に戻す</button></header>
+<header><strong class="brand">Agentic Scrum</strong><span class="sub">MCP Apps の仕組み ｜ オフライン体験版</span><button type="button" onclick="location.reload()">最初に戻す</button></header>
 <h1>チャットの返事を、その場で操作する。</h1>
 <p>質問を選んで、返事の中にあるカードを触ってみてください。架空のデータを使い、通信や保存はこのページ内で再現します。</p>
 <div class="grid">
 <section class="chat" id="conversation"><h2>いつものチャット <small>／ 質問を選択</small></h2>
 <nav class="tabs" aria-label="質問例"><button type="button" data-key="review">今日の確認事項は？</button><button type="button" data-key="quality">最近の品質は？</button></nav>
 <div class="me" id="question"></div><p id="answer" aria-live="polite"></p>
-<iframe id="card" title="Relay の操作カード" sandbox="allow-scripts"></iframe>
+<iframe id="card" title="Agentic Scrum の操作カード" sandbox="allow-scripts"></iframe>
 <noscript>操作にはJavaScriptが必要です。下の説明はそのまま読めます。</noscript>
 </section>
 <aside id="trace"><h2>裏側で何が起きた？</h2>
@@ -39,7 +39,7 @@ const ui=document.getElementById('ui'),send=(kind,value)=>parent.postMessage({ki
 let data,open=false,mode='',variant='Skills'
 function btn(id,label,main=false){return '<button type="button" id="'+id+'" class="'+(main?'primary':'')+'">'+label+'</button>'}
 function draw(){
-const head='<div class="row"><b class="tag">Relay　/　MCP UI</b><small>'+ (data.key==='review'?'Inbox　·　PBI 01　·　v2':'品質の傾向　·　架空の集計')+'</small></div>'
+const head='<div class="row"><b class="tag">Agentic Scrum　/　MCP UI</b><small>'+ (data.key==='review'?'Inbox　·　PBI 01　·　v2':'品質の傾向　·　架空の集計')+'</small></div>'
 if(data.key==='quality'){
 ui.innerHTML=head+'<h2>例外時の考慮漏れが続いています</h2><small>直前の10件と直近10件のPBIを比較</small><div class="field row">レビュー指摘 <b>11件 → 18件</b></div><div class="field row">不具合 <b>2件 → 4件</b></div><div class="field row">手直しがあったPBI <b>3件 → 6件</b></div><p>どこから調べますか？</p><div class="tabs">'+['Skills','Agents'].map(v=>'<button type="button" aria-pressed="'+(variant===v)+'" id="'+v+'">'+v+'</button>').join('')+'</div><p>'+(variant==='Skills'?'手順を確認。実装前に例外ケースを列挙する手順を加え、過去の同じ課題で新旧の出力を比較します。':'判断基準を確認。レビュー担当のAgentが、異常時の挙動を根拠付きで確認するようにした場合を比較します。')+'</p><small>数値は仮説の手がかりです。変更は適用していません。</small>'
 return}

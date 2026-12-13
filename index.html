@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Relay ｜ 構想と資料のアーカイブ</title>
+<title>Agentic Scrum ｜ 構想と資料のアーカイブ</title>
 <style id="style">
 :root{color-scheme:light dark;--bg:#f6f5f0;--surface:#fff;--text:#16283e;--muted:#516277;--line:#dadfe2;--primary:#174ac1;--secondary:#19447b;--success:#11604c;--caution:#aa420b;--risk:#a33437;--surface-muted:#edf3ff;--radius:19px;--shadow:0 10px 30px #233d6010}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1823;--surface:#172535;--text:#f2f5ff;--muted:#b9c7d5;--line:#415467;--primary:#a0c4ff;--surface-muted:#223a56;--success:#8cdfc0;--caution:#ffac78;--risk:#ffb5bd}}
@@ -17,15 +17,15 @@ a{overflow-wrap:anywhere;text-underline-offset:4px}.cta{background:#194fc0;color
 @media(max-width:740px){.cover{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.cover h1{margin-top:0}}
 @media print{.cta{color:black;background:none}details{break-inside:auto}}
 </style></head><body><main id="top">
-<header><strong class="brand">Relay</strong><nav aria-label="資料の目次"><a href="#local">個人版</a><a href="#aws">AWS構成</a><a href="#book">一枚絵</a><a href="#read">読み物</a><a href="#archive">原資料と旧版</a></nav><small>2026.12.13</small></header>
+<header><strong class="brand">Agentic Scrum</strong><nav aria-label="資料の目次"><a href="#local">個人版</a><a href="#aws">AWS構成</a><a href="#book">一枚絵</a><a href="#read">読み物</a><a href="#archive">原資料と旧版</a></nav><small>2026.12.13</small></header>
 <div class="cover"><div><div class="tag">AGENTIC SCRUM　/　構想と試作</div><h1>いつものチャットで、<br>プロダクトを育てる。</h1>
 <p class="lead">要求を伝え、動く試作を触り、届いた成果を確かめる。チームが同じPBIを、それぞれの会話から見られるようにする構想です。</p>
-<a class="cta" href="03-Demo/Relay-Inbox.html">Inbox の画面遷移を試す →</a>　<a href="03-Demo/Relay-MCP.html">MCP Apps の仕組み</a>　<a href="02-Concept/Relay-v2.pdf">第2版 PDF</a><p class="sub">「いつもの豆を再購入」から、実物の比較や拡大、承認・差し戻しを試せます。どちらのデモもオフラインで動きます。</p></div>
+<a class="cta" href="03-Demo/Agentic-Scrum-Inbox.html">Inbox の画面遷移を試す →</a>　<a href="03-Demo/Agentic-Scrum-MCP.html">MCP Apps の仕組み</a>　<a href="02-Concept/Relay-v2.pdf">旧称時の第2版 PDF</a><p class="sub">「いつもの豆を再購入」から、実物の比較や拡大、承認・差し戻しを試せます。どちらのデモもオフラインで動きます。</p></div>
 <a href="02-Concept/v3/01-Product.png"><img src="02-Concept/v3/01-Product.png" alt="第3.1版。InboxでAIの提案と今週完成した機能を確認する"></a></div>
-<section id="local"><h2>個人版　ローカルMCPとSQLite</h2><p>1台でInboxを開くための読み取り専用試作です。Pythonと対応するデスクトップアプリで動作します。AWSや公開URLは不要です。手順は 07-Local フォルダをご覧ください。</p><a href="07-Local/README.md">ローカル版の設定手順</a></section><section id="aws"><h2>AWS構成と2つの頼み方</h2><p><a href="06-AWS/relay.yaml" download>CloudFormation テンプレート</a>　／　<a href="06-AWS/README.md">導入手順</a>　／　<a href="06-AWS/test_local.py" download>ローカルテスト</a></p><details><summary>AWSに展開して読み取り専用Inboxを試す</summary><article style="overflow-wrap:anywhere"><style>pre{white-space:pre-wrap;overflow-wrap:anywhere}table{width:100%;table-layout:fixed;text-align:left}td,th{vertical-align:top;padding:4px}</style><h3 id="relay-をチームの-aws-で試す">Relay をチームの AWS で試す</h3>
+<section id="local"><h2>個人版　ローカルMCPとSQLite</h2><p>1台でInboxを開くための読み取り専用試作です。Pythonと対応するデスクトップアプリで動作します。AWSや公開URLは不要です。手順は 07-Local フォルダをご覧ください。</p><a href="07-Local/README.md">ローカル版の設定手順</a></section><section id="aws"><h2>AWS構成と2つの頼み方</h2><p><a href="06-AWS/agentic-scrum.yaml" download>CloudFormation テンプレート</a>　／　<a href="06-AWS/README.md">導入手順</a>　／　<a href="06-AWS/test_local.py" download>ローカルテスト</a></p><details><summary>AWSに展開して読み取り専用Inboxを試す</summary><article style="overflow-wrap:anywhere"><style>pre{white-space:pre-wrap;overflow-wrap:anywhere}table{width:100%;table-layout:fixed;text-align:left}td,th{vertical-align:top;padding:4px}</style><h3 id="relay-をチームの-aws-で試す">Agentic Scrum をチームの AWS で試す</h3>
 <p>同じテンプレートをチームごとに使い、各メンバーは同じスタックの接続先を利用します。個々のPCにスタックを作る必要はありません。</p>
 <p><strong>これは読み取り専用の接続検証版です。</strong> Lambda
-のコードと簡易な Inbox の HTML を relay.yaml
+のコードと簡易な Inbox の HTML を agentic-scrum.yaml
 に同梱しました。S3への事前アップロードや npm
 ビルドは不要です。以前の操作デモで見せた承認・差し戻し、PBI登録、agent-coordinator
 への委譲は未実装です。SQS、常駐サーバー、生成AIのAPIは使いません。</p>
@@ -60,10 +60,10 @@ a{overflow-wrap:anywhere;text-underline-offset:4px}.cta{background:#194fc0;color
 エンドポイントです。呼び出し、ログ、DB等は課金対象になり得ます。Sampleに実データを入れないでください。モードごとに異なるスタック名を使い、既存TeamをSampleへ変更しないでください。既存の認証設定が削除されます。</p>
 <h4
 id="2-チームの管理者が一度だけ行うこと">2　チームの管理者が一度だけ行うこと</h4>
-<p>AWS CloudFormation の「スタックの作成」で <strong>relay.yaml</strong>
+<p>AWS CloudFormation の「スタックの作成」で <strong>agentic-scrum.yaml</strong>
 を直接アップロードします。例は東京リージョンです。モードとスタック名を選び、IAMロールの作成内容を確認してから展開します。CLIを使う場合はこのフォルダで次のコマンドを実行します。どちらか一方で十分です。</p>
-<pre class="sh"><code>aws cloudformation deploy --region ap-northeast-1 --stack-name relay-team --template-file relay.yaml --capabilities CAPABILITY_IAM --parameter-overrides AccessMode=Team
-aws cloudformation describe-stacks --region ap-northeast-1 --stack-name relay-team --query &#39;Stacks[0].Outputs&#39; --output table</code></pre>
+<pre class="sh"><code>aws cloudformation deploy --region ap-northeast-1 --stack-name agentic-scrum-team --template-file agentic-scrum.yaml --capabilities CAPABILITY_IAM --parameter-overrides AccessMode=Team
+aws cloudformation describe-stacks --region ap-northeast-1 --stack-name agentic-scrum-team --query &#39;Stacks[0].Outputs&#39; --output table</code></pre>
 <p>出力の <strong>McpUrl</strong> が両ホストで使う接続先です。末尾の
 /mcp
 までそのまま使います。ブラウザのアドレス欄から開くとGETは405です。MCPの通信にはPOSTを使います。Teamで認証前のPOSTが401になるのは想定どおりです。</p>
@@ -73,7 +73,7 @@ aws cloudformation describe-stacks --region ap-northeast-1 --stack-name relay-te
 Apps表示が許可されていることを先に確認します。</p>
 <ol type="1">
 <li>ChatGPTのアプリ／コネクタ作成画面、またはClaudeのカスタムコネクタ追加画面で、表示名
-Relay、URLに McpUrl
+Agentic Scrum、URLに McpUrl
 を設定します。画面名や登録の単位はホストごとに変わります。</li>
 <li><strong>Sample</strong>
 は認証なしを選び、手順5へ進みます。<strong>Team</strong>
@@ -85,7 +85,7 @@ SecondCallbackURL
 と、Cognito管理画面の対応するクライアントシークレットをホストの事前登録設定に入力します。シークレットはZIP・会話・ソースに書き込みません。認可コードフロー、スコープ
 relay/inbox.read、リソースは McpUrl
 です。許可したメンバー全員が同じInboxを読めます。</li>
-<li>各自が接続し「RelayでチームのInboxを開いて」と依頼します。ツール名は
+<li>各自が接続し「Agentic ScrumでチームのInboxを開いて」と依頼します。ツール名は
 relay_inbox
 です。対応した画面では項目を開いて詳細を読めます。テキストだけでも一覧の取得を確認できます。</li>
 </ol>
@@ -109,7 +109,7 @@ aud が McpUrl
 <li>Python 3.10以上で <code>python test_local.py</code>
 を実行できます。AWS接続なしでLambdaの通知、ツール、UIリソース、権限不足の拒否、模擬DB取得を確認します。実際のJWT署名検証はAPI
 Gateway側で行います。</li>
-<li><code>cfn-lint -r ap-northeast-1 -t relay.yaml</code>
+<li><code>cfn-lint -r ap-northeast-1 -t agentic-scrum.yaml</code>
 で静的に検査できます。実環境での展開、ホストの認証やUI表示の保証はありません。ステートレスなJSON応答のみで、SSEは提供しません。</li>
 <li>検証終了後はホストの接続を解除し、不要になった検証スタックを確認して削除します。ユーザープールとロググループも削除されます。DynamoDBテーブルはデータ保護のため残り、料金がかかる場合があります。出力のテーブル名を控え、データが不要な場合に限って別途削除します。</li>
 </ul>
@@ -126,10 +126,10 @@ GatewayのJWTオーソライザー</a></li>
 href="https://modelcontextprotocol.io/extensions/apps/overview">MCP Apps
 の概要</a></li>
 </ul>
-</article></details><p>スプリントバックログから自分でPBIを選ぶか、優先順位と依存関係を踏まえた選択を各PCのコーディネータに任せます。どちらも、各PCがローカルMCP経由で認証し、必要なときに共有基盤から取得するPull型です。</p><figure><a href="02-Concept/v3/06-AWS.png"><img src="02-Concept/v3/06-AWS.png" alt="チャットで依頼し、各PCで目的別スレッドを実行。AWSでプロジェクトデータを共有する構成案"></a><figcaption>現行のAWSテンプレートはInboxの読み取り専用です。着手の確定、二重着手の防止、成果の登録は今後の実装です。</figcaption></figure></section><section id="book"><h2>第3.1版　構成と3人の体験</h2><div class="gallery"><figure><a href="02-Concept/v3/02-Architecture.png"><img src="02-Concept/v3/02-Architecture.png" alt="システム構成案の一枚絵"><figcaption>02　システム構成案</figcaption></a></figure><figure><a href="02-Concept/v3/03-Misaki.png"><img src="02-Concept/v3/03-Misaki.png" alt="美咲さんと試作の一枚絵"><figcaption>03　美咲さんと試作</figcaption></a></figure><figure><a href="02-Concept/v3/04-Ren.png"><img src="02-Concept/v3/04-Ren.png" alt="蓮さんと品質確認の一枚絵"><figcaption>04　蓮さんと品質確認</figcaption></a></figure><figure><a href="02-Concept/v3/05-An.png"><img src="02-Concept/v3/05-An.png" alt="杏さんとハーネス改善の一枚絵"><figcaption>05　杏さんとハーネス改善</figcaption></a></figure></div></section><section id="read"><h2>話し合ってきたこと</h2><p>見出しを選ぶと本文を読めます。編集用のMarkdownも同梱しています。</p><details id="guide1"><summary>01　構想と一週間　何を誰が判断するか</summary><article><a href="01-Guide/01-Relay.md">Markdown 原文</a>
+</article></details><p>スプリントバックログから自分でPBIを選ぶか、優先順位と依存関係を踏まえた選択を各PCのコーディネータに任せます。どちらも、各PCがローカルMCP経由で認証し、必要なときに共有基盤から取得するPull型です。</p><figure><a href="02-Concept/v3/06-AWS.png"><img src="02-Concept/v3/06-AWS.png" alt="チャットで依頼し、各PCで目的別スレッドを実行。AWSでプロジェクトデータを共有する構成案"></a><figcaption>現行のAWSテンプレートはInboxの読み取り専用です。着手の確定、二重着手の防止、成果の登録は今後の実装です。</figcaption></figure></section><section id="book"><h2>第3.1版　構成と3人の体験</h2><div class="gallery"><figure><a href="02-Concept/v3/02-Architecture.png"><img src="02-Concept/v3/02-Architecture.png" alt="システム構成案の一枚絵"><figcaption>02　システム構成案</figcaption></a></figure><figure><a href="02-Concept/v3/03-Misaki.png"><img src="02-Concept/v3/03-Misaki.png" alt="美咲さんと試作の一枚絵"><figcaption>03　美咲さんと試作</figcaption></a></figure><figure><a href="02-Concept/v3/04-Ren.png"><img src="02-Concept/v3/04-Ren.png" alt="蓮さんと品質確認の一枚絵"><figcaption>04　蓮さんと品質確認</figcaption></a></figure><figure><a href="02-Concept/v3/05-An.png"><img src="02-Concept/v3/05-An.png" alt="杏さんとハーネス改善の一枚絵"><figcaption>05　杏さんとハーネス改善</figcaption></a></figure></div></section><section id="read"><h2>話し合ってきたこと</h2><p>見出しを選ぶと本文を読めます。編集用のMarkdownも同梱しています。</p><details id="guide1"><summary>01　構想と一週間　何を誰が判断するか</summary><article><a href="01-Guide/01-Agentic-Scrum.md">Markdown 原文</a>
 <p><strong>いつものチャットで、プロダクトを育てる。</strong> ChatGPT や
 Claude
-に話しかけると、今判断したいことと、判断に必要な実物が同じ会話に出てくる。開発ツールを巡回しなくても、誰のために何が変わり、次に何を決めればいいかが分かる。Relay
+に話しかけると、今判断したいことと、判断に必要な実物が同じ会話に出てくる。開発ツールを巡回しなくても、誰のために何が変わり、次に何を決めればいいかが分かる。Agentic Scrum
 は仮称で、現在は構想と体験試作の段階。</p>
 <h3>出発点</h3>
 <p>Claude と ChatGPT
@@ -137,10 +137,10 @@ Claude
 Claude Projects のように目的と文脈がまとまる場所。T3 Code、Orca、Agent
 Teams
 について話したときに欲しかったのは、チームメンバーが同じ目的と成果をたどれる軽さだった。エンジニアが常に主役である必要はない。要求を持つ人も、コードを読まずに試作や実物を使って判断できるようにする。</p>
-<p>Relay
+<p>Agentic Scrum
 が担うのは、要求、目的、成果物、判断を結び付け、会話内の操作画面として見せること。各PCの
 agent-coordinator
-がコーディネータと目的別のスレッドを担う。利用者が別途ログインして常用する管理サイトや、Relay
+がコーディネータと目的別のスレッドを担う。利用者が別途ログインして常用する管理サイトや、Agentic Scrum
 独自のクラウドAI実行基盤は構想に含めていない。</p>
 <h3>入口は二つ</h3>
 <ul>
@@ -196,11 +196,11 @@ id="プロダクトと開発ハーネスを並行して育てる">プロダク�
 は、ツールと操作用の画面を結び、対応するチャットの中で表示・操作する仕組み。両者を組み合わせることもできる。</p>
 <h3>会話に何が出るか</h3>
 <p>「今日の確認事項は？」と聞く。短い返答に続いて、PBIのタイトル、前回との差、試せる画面、承認と差し戻しのボタンが並ぶ。下にはいつものチャット入力欄がある。そのまま押してもよいし「変更点をもう少し教えて」と続けてもよい。会話に必要な情報を渡す設計は必要で、画面内の動きすべてが自動でAIに伝わるわけではない。</p>
-<p>チャットの外枠と入力欄はホストが提供する。カードの内部だけをRelayが用意する。画面を毎回AIに生成させる必要はない。専用サイトへの移動は省けるが、カードを作り、配信し、更新する仕事は残る。</p>
+<p>チャットの外枠と入力欄はホストが提供する。カードの内部だけをAgentic Scrumが用意する。画面を毎回AIに生成させる必要はない。専用サイトへの移動は省けるが、カードを作り、配信し、更新する仕事は残る。</p>
 <h3>ひな型とデータを分ける例</h3>
-<p>以下のツール名とURIはRelayの設計例。実在の公開ツールではない。</p>
+<p>以下のツール名とURIはAgentic Scrumの設計例。実在の公開ツールではない。</p>
 <ol type="1">
-<li>Relay MCPサーバーがツール一覧で、一覧取得ツール
+<li>Agentic Scrum MCPサーバーがツール一覧で、一覧取得ツール
 <code>relay_inbox</code> の <code>_meta.ui.resourceUri</code> に
 <code>ui://relay/inbox</code>
 を指定する。これは通常のブラウザで開くURLではなく、クライアントがリソースを取得するための識別子。</li>
@@ -223,28 +223,28 @@ iframe）でHTMLを開く。画面とホストが初期化を行い、ホスト�
 Claude</strong>　会話の外枠、ツール呼び出しの仲介、表示の隔離。MCP接続ができることとMCP
 AppsのUI表示に対応することは別。ChatGPTとClaudeの対応画面が候補で、CodexやClaude
 Codeの全画面で同じUIを前提にしない。</li>
-<li><strong>Relay
+<li><strong>Agentic Scrum
 のカード</strong>　Inbox、Outbox、試作、PRと検証の表示、判断の入力。利用者ごとに描画し、選択中のタブなどは手元に置ける。表示できない環境向けに短いテキスト結果も返す案。</li>
-<li><strong>Relay MCP
+<li><strong>Agentic Scrum MCP
 サーバー</strong>　UIリソースを配信し、データ取得・更新ツールを提供する。同じUIコードを配布しても画面状態や会話を丸ごと共有する必要はない。ツール側で本人とチームを確認し、権限を検査する。</li>
 <li><strong>共有DB</strong>　要求、PBI、進捗、成果物の参照と版、判断の記録など必要なデータを共有する。各PCのソースコードや個人のチャット全体を集約する想定はない。</li>
 <li><strong>各PCの
 agent-coordinator</strong>　目的を引き受け、ローカルの作業スレッドを動かす構想。既存のClaude
-CodeやCodexとの具体的な連携方法は未検証。Relayがクラウドで別途モデルAPIを呼び出すことは前提にしない。契約済みサービスの推論処理が端末内に限定される意味でもない。</li>
+CodeやCodexとの具体的な連携方法は未検証。Agentic Scrumがクラウドで別途モデルAPIを呼び出すことは前提にしない。契約済みサービスの推論処理が端末内に限定される意味でもない。</li>
 </ul>
 <h3>先に切り分ける技術課題</h3>
 <p>MCP Apps
-はローカルPCを操作する権限や常駐実行を自動で提供しない。特にクラウドのチャットから利用者のPC上のプロセスへ届く経路は別途必要。構成図の「端末連携」は検証対象。</p>
+はローカルPCを操作する権限や常駐実行を自動で提供しない。特にクラウドのチャットから利用者のPC上のプロセスへ届く経路は別途必要。各PCから必要時に取得するPull型を想定し、ホストごとの起動経路は検証対象。</p>
 <ol type="1">
 <li><strong>表示だけを検証する</strong>　ダミーのPBIを一つ返し、対象のホストでカードが出るか、結果が届くか、操作でツールを呼べるかを確かめる。導入可能なプラン、組織の設定、接続方式も実環境で確認する。</li>
 <li><strong>二人で同じデータを読む</strong>　権限を分けた二人で一件を開く。片方の判断をもう一人が再取得でき、古い版への承認と二重処理を防げるか。カードを閉じてもサーバーに記録が残るか。</li>
-<li><strong>一台のPCへ目的を渡す</strong>　候補は既存の端末連携、またはローカル側から許可済みの依頼を取得する方式。任意コマンドの直接実行を避け、対象リポジトリと許可する作業を絞る。PC休止、再試行、重複着手、認証、利用枠を検証する。</li>
+<li><strong>一台のPCへ目的を渡す</strong>　各PCが許可された作業を取得し、人またはコーディネータがPBIを選ぶ。任意コマンドの直接実行を避け、対象リポジトリと許可する作業を絞る。PC休止、再試行、重複着手、認証、利用枠を検証する。</li>
 <li><strong>実物の見せ方を確かめる</strong>　ひな型を使った試作と、本物のPRが動く環境は別。別PCの
 localhost
 はそのまま共有できない。既存の認証付きプレビューを使えるか、ホストの埋め込み制約やCSPで何が表示できるか調べる。必要なら差分や動画、許可済みリンクを用いる。</li>
 </ol>
 <h3>同梱デモが再現する範囲</h3>
-<p><a href="03-Demo/Relay-MCP.html">操作デモ</a> は iframe と
+<p><a href="03-Demo/Agentic-Scrum-MCP.html">操作デモ</a> は iframe と
 postMessage
 で画面を分離する。模擬ホストは質問に応じた固定データを渡し、承認や差し戻しをメモリに記録する。サーバー通信、認証、実際のJSON-RPCの初期化、永続化、エージェント実行は省略している。右側に出るAPI名は本番の仕組みとの対応を示す説明。デモの数値は架空。</p>
 <h3>一次資料</h3>
@@ -265,7 +265,7 @@ href="https://developers.openai.com/plugins/build/app-quickstart">OpenAI
 href="https://claude.com/resources/articles/interactive-tools-in-claude">Anthropic
 による Claude での利用例</a></li>
 </ul>
-<p>これらは共通の表示方式やホストの事例を裏付ける資料。Relay固有の端末連携や契約条件を保証するものではない。</p>
+<p>これらは共通の表示方式やホストの事例を裏付ける資料。Agentic Scrum固有の端末連携や契約条件を保証するものではない。</p>
 <a href="#read">読み物の先頭に戻る</a></article></details><details id="guide3"><summary>03　対話の経緯　どこで考えが変わったか</summary><article><a href="01-Guide/03-Discussion.md">Markdown 原文</a>
 <p>ここまでの対話を論点順に再構成した記録。発言の抜粋と要約を区別した。過去のアシスタント応答を含む逐語ログではない。初期の図やデモと現行案が食い違う場合は、以下の変更を優先する。</p>
 <h3
@@ -346,24 +346,24 @@ id="10-コンセプトブックの初版から第2版へ">10　コンセプト�
 Appsの仕組みを確認した。標準の解説は「02-MCP-Apps」、実感するための例は「03-Demo」に収録。実装例に選んだツール名、データ、認証や競合処理の案は未確定。Relay自体の開発や外部公開は行っていない。</p>
 <a href="#read">読み物の先頭に戻る</a></article></details><details id="guide4"><summary>04　別のチャットに引き継ぐためのメモ</summary><article><a href="01-Guide/04-Handoff.md">Markdown 原文</a>
 <p>下の内容をコピーするか、このファイルと
-01-Relay.md、02-MCP-Apps.md、Relay-v2.pdf
+01-Agentic-Scrum.md、02-MCP-Apps.md、Relay-v2.pdf
 を一緒に渡すと続きから検討しやすい。</p>
 <h3>共有したい文脈</h3>
-<p>日本語で「Relay」という仮称のプロダクトをブレスト中です。議論の整理役になってください。特に、決めた方向、提案、未検証の技術仮説を混ぜないでください。具体的なUIの話は触れる例があると助かります。</p>
+<p>日本語で「Agentic Scrum」という仮称のプロダクトをブレスト中です。議論の整理役になってください。特に、決めた方向、提案、未検証の技術仮説を混ぜないでください。具体的なUIの話は触れる例があると助かります。</p>
 <p>目的は、普段使うChatGPTやClaudeの会話で、要求から完成イメージの試作、PBI化、成果物とPRの確認、承認や差し戻しまで進めることです。専用の管理Webアプリを増やさず、MCP
 AppsのUIを会話に出すのが中核です。Inboxは判断待ち、OutboxはAIに任せた目的です。</p>
 <p>各PCの agent-coordinator
 がコーディネータと目的別スレッドを担います。共有するのはMCPサーバーとDBを介したプロジェクトデータです。クラウドから追加のモデルAPIを一括実行する想定はありません。既存の契約やクライアントを使いたい希望があり、端末への接続、権限、費用、PCが休止した時の挙動は未検証です。MCP
 Appsが端末操作まで提供するとは仮定しないでください。</p>
 <p>POはスクラムチームの一員です。価値と品質は異なる判断で、役職ごとの画面に固定しません。手が空いた人が一件のPBIを選び、目的・実物・差分・検証結果をまとめて確認します。工程ごとの担当割りは不要です。複数のPBIの指摘、不具合、手直しから原因を調べ、SkillsやAgentsを改善し、同じ課題で変更前後の出力を比較することもチームの仕事です。</p>
-<p>初版や昔のデモと食い違う場合は第2版とこの説明を優先してください。例はコーヒー豆の再購入で、前回1,600円から今回1,800円への変化です。</p>
+<p>現行の構想は02-Concept/v3の第3.1版とREADMEを優先してください。例はコーヒー豆の再購入で、前回1,600円から今回1,800円への変化です。</p>
 <h3>次に検討できる問い</h3>
 <ul>
 <li>価値判断や品質確認が一件ずつ届いた時、最初のカードに何が見えれば、追加説明なしで判断できるか。</li>
 <li>美咲さんのChatGPTと蓮さんのClaudeで同じPBIを見た時、どこまでが共有され、どこからが自分の手元の状態か。</li>
 <li>既存の <a
 href="https://github.com/daidaiiro-519/agent-coordinator">agent-coordinator</a>
-とRelayで、目的と成果の受け渡しに必要な最小データは何か。リポジトリの現行実装は実装前に確認する。</li>
+とAgentic Scrumで、目的と成果の受け渡しに必要な最小データは何か。リポジトリの現行実装は実装前に確認する。</li>
 <li>ハーネスの変更によって、同じ見逃しが本当に減ったかを何で確かめるか。</li>
 </ul>
 <p>最小の技術検証案は、1件のPBIを別々のホストのチャット内で開き、片方の判断がもう一方の再取得に反映されること。これは次の提案で、ユーザーが決めた実施計画ではありません。</p>

@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: Relay - read-only MCP Apps Inbox starter for a single team (not production).
+Description: Agentic Scrum - read-only MCP Apps Inbox starter for a single team (not production).
 Parameters:
   AccessMode:
     Type: String
@@ -173,7 +173,7 @@ Resources:
           SCOPE = 'relay/inbox.read'
           URI = 'ui://relay/inbox-v1.html'
           MIME = 'text/html;profile=mcp-app'
-          TOOL = {'name':'relay_inbox','title':'Relay Inbox',
+          TOOL = {'name':'relay_inbox','title':'Agentic Scrum Inbox',
                   'description':'List up to 20 items awaiting team review. Read only.',
                   'inputSchema':{'type':'object','properties':{},'additionalProperties':False},
                   'annotations':{'readOnlyHint':True,'destructiveHint':False,'openWorldHint':False},
@@ -185,7 +185,7 @@ Resources:
           header{font-weight:700;border-left:4px solid #ef722d;padding-left:9px}
           summary{cursor:pointer;font-weight:600}details{padding:12px 0;border-top:1px solid #8885}
           p{margin:8px 0;overflow-wrap:anywhere}summary{overflow-wrap:anywhere}
-          </style><header>Relay　/　Inbox</header><p id="state">読み込み中…</p><main></main>
+          </style><header>Agentic Scrum　/　Inbox</header><p id="state">読み込み中…</p><main></main>
           <script>
           const post=o=>parent.postMessage({jsonrpc:'2.0',...o},'*');
           const state=document.getElementById('state'),main=document.querySelector('main');
@@ -212,7 +212,7 @@ Resources:
               }
             }
           });
-          post({id:1,method:'ui/initialize',params:{appInfo:{name:'Relay',version:'0.1.0'},appCapabilities:{},protocolVersion:'2026-01-26'}});
+          post({id:1,method:'ui/initialize',params:{appInfo:{name:'Agentic Scrum',version:'0.1.0'},appCapabilities:{},protocolVersion:'2026-01-26'}});
           </script></html>"""
           def response(code,body=None,**headers):
               return {'statusCode':code,'headers':{'content-type':'application/json','cache-control':'no-store',**headers},
@@ -264,10 +264,10 @@ Resources:
               if method=='initialize':
                   version=args.get('protocolVersion')
                   result={'protocolVersion':version if version in ('2025-03-26','2025-06-18','2025-11-25') else '2025-11-25',
-                          'capabilities':{'tools':{},'resources':{}},'serverInfo':{'name':'relay','version':'0.1.0'}}
+                          'capabilities':{'tools':{},'resources':{}},'serverInfo':{'name':'agentic-scrum-mcp','version':'0.1.0'}}
               elif method=='ping':result={}
               elif method=='tools/list':result={'tools':[TOOL]}
-              elif method=='resources/list':result={'resources':[{'uri':URI,'name':'Relay Inbox','mimeType':MIME}]}
+              elif method=='resources/list':result={'resources':[{'uri':URI,'name':'Agentic Scrum Inbox','mimeType':MIME}]}
               elif method=='resources/templates/list':result={'resourceTemplates':[]}
               elif method=='resources/read':
                   if args.get('uri')!=URI:return err(-32002,'Resource not found')

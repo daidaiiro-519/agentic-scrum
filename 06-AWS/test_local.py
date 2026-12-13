@@ -6,7 +6,7 @@ import textwrap
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-source = Path(__file__).with_name('relay.yaml').read_text(encoding='utf-8')
+source = Path(__file__).with_name('agentic-scrum.yaml').read_text(encoding='utf-8')
 code = textwrap.dedent(source.split('ZipFile: |\n',1)[1].split('\n  Integration:',1)[0])
 url = 'https://example.invalid/mcp'
 claims = dict(client_id='first',token_use='access',aud=url,scope='openid relay/inbox.read')

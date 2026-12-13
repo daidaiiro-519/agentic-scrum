@@ -1,4 +1,6 @@
-# Relay ｜ いつものチャットで、プロダクトを育てる
+# Agentic Scrum ｜ いつものチャットで、プロダクトを育てる
+
+**Agentic Scrum** は開発中の仮称です。旧称は Relay です。実用化が進んだ段階で、親しみやすい名前を改めて検討します。過去の議論、旧版PDF、検証記録は当時の表記を残しています。
 
 2026年12月14日版。ZIPを展開し **index.html** を開くと、日本語のガイド、図版、デモ、原資料を順に閲覧できます。資料はローカルで読めます。外部の一次資料を開く場合だけインターネット接続が必要です。
 
@@ -10,10 +12,10 @@ AIが提案したPBI候補を美咲さんが試し、蓮さんが今週の成果
 
 ## 最初に見るもの
 
-1. [第2版コンセプトブック](02-Concept/Relay-v2.pdf)　5枚で全体を把握できます。
-2. [Inboxの画面遷移デモ](03-Demo/Relay-Inbox.html)　「いつもの豆を再購入」で変更前後の比較・拡大・PRの確認・承認や差し戻しを試せます。「ギフト」で候補からPBIに登録できます。下の「画面遷移をまとめて見る」で全体の流れを確認できます。操作状態はブラウザ内に保存される場合があります。実際の依頼や登録は行いません。
-3. [MCP Apps体験デモ](03-Demo/Relay-MCP.html)　再購入の試作、差し戻し、ハーネス調整の仮説を試せます。JavaScript対応ブラウザで開いてください。
-4. [構想と一週間](01-Guide/01-Relay.md) ／ [MCP AppsとSSR](01-Guide/02-MCP-Apps.md) ／ [対話の経緯](01-Guide/03-Discussion.md) ／ [引き継ぎ](01-Guide/04-Handoff.md)
+1. [旧称時の第2版コンセプトブック](02-Concept/Relay-v2.pdf)　5枚で全体を把握できます。
+2. [Inboxの画面遷移デモ](03-Demo/Agentic-Scrum-Inbox.html)　「いつもの豆を再購入」で変更前後の比較・拡大・PRの確認・承認や差し戻しを試せます。「ギフト」で候補からPBIに登録できます。下の「画面遷移をまとめて見る」で全体の流れを確認できます。操作状態はブラウザ内に保存される場合があります。実際の依頼や登録は行いません。
+3. [MCP Apps体験デモ](03-Demo/Agentic-Scrum-MCP.html)　再購入の試作、差し戻し、ハーネス調整の仮説を試せます。JavaScript対応ブラウザで開いてください。
+4. [構想と一週間](01-Guide/01-Agentic-Scrum.md) ／ [MCP AppsとSSR](01-Guide/02-MCP-Apps.md) ／ [対話の経緯](01-Guide/03-Discussion.md) ／ [引き継ぎ](01-Guide/04-Handoff.md)
 5. [ご相談の言葉を時系列で読む](01-Guide/05-Voice.md)
 
 ## 収録方針
@@ -32,7 +34,7 @@ AIが提案したPBI候補を美咲さんが試し、蓮さんが今週の成果
 
 ## AWSの接続検証版
 
-[展開・接続手順](06-AWS/README.md)　／　[CloudFormationテンプレート](06-AWS/relay.yaml)
+[展開・接続手順](06-AWS/README.md)　／　[CloudFormationテンプレート](06-AWS/agentic-scrum.yaml)
 
 同梱のオフライン操作デモとは別の、読み取り専用Inboxです。実際のスタック作成にはAWS環境とネットワークが必要です。
 
@@ -48,5 +50,9 @@ Python 3.10 以上でリポジトリ直下から実行します。AWS への接�
 
 ```sh
 python3 06-AWS/test_local.py
-python3 07-Local/relay_local.py --check
+python3 07-Local/agentic_scrum_local.py --check
 ```
+
+## 旧版からの移行
+
+ローカルMCPの起動ファイルは `07-Local/agentic_scrum_local.py` に変更しました。既存の設定向けに旧名の起動ファイルも残しています。SQLiteの保存先、MCPツール名 `relay_inbox`、UIのURI、Cognitoスコープ `relay/inbox.read` は互換性のため維持しています。AWSの既存スタックを更新する場合は従来のスタック名を指定してください。
