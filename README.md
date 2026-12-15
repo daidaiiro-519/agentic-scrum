@@ -1,6 +1,8 @@
 # Agentic Scrum ｜ いつものチャットで、プロダクトを育てる
 
-[構想から試作までの対話記録（発言と応答要約）](04-History/Dialogue/README.md) ・ [一週間の漫画を読む](04-History/Dialogue/Agentic-Scrum.pdf) ・ [操作デモのHTML](03-Demo/Agentic-Scrum-Week.html)
+[構想から試作までの対話記録（発言と応答要約）](04-History/Dialogue/README.md) ・ [一週間の漫画を読む](04-History/Dialogue/Agentic-Scrum.pdf) ・ [最新の操作デモ「みんなのテーブル」](03-Demo/Playground/README.md)
+
+[ユーザーごとの表示とチーム共有の設計](01-Guide/06-Team-and-Personal.md)では、全員で同じ成果物を見ながら、下書きや既読を本人ごとに分ける方法を整理しています。現在のデモはブラウザ内の模擬体験です。
 
 ## 2枚で見る Agentic Scrum
 
@@ -36,7 +38,7 @@ AIが提案したPBI候補を美咲さんが試し、蓮さんが今週の成果
 
 ## 収録方針
 
-- 01-Guide と 02-Concept が現在の構想です。03-Demo は画面遷移とMCP Appsの仕組みをそれぞれ試せる2本のデモです。
+- 01-Guide と 02-Concept が現在の構想です。03-Demo には初期デモのほか、[スプリント初版](03-Demo/Agentic-Scrum-Week.html)、[改善版と振り返り](03-Demo/Team-Review.md)、[みんなのテーブル](03-Demo/Playground/README.md)があります。
 - 04-History は過去のメモ、試作HTML 2本、初期スケッチ2枚、修正途中の構成図、初版のPDFとPNGです。役割別UIや担当の指名、テスト単体の改善は旧案です。03-superseded.png は矢印に誤読の余地があり、現行の構成図を優先してください。
 - 05-Source は提供された Agentic Scrum.html 原本です。そこでの役割表現と本対話で調整した表現には違いがあります。
 - PDFと元のPNGを両方収録し、重複する旧ZIPや同一画像の別名コピーは省きました。画面キャプチャに含まれる個人のアカウント情報は収録していません。

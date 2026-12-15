@@ -1,0 +1,1212 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>みんなのテーブル｜Agentic Scrum</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #faf9f5;
+      color: #242e2a;
+      font:
+        14px/1.65 system-ui,
+        "Noto Sans JP",
+        sans-serif;
+      --g: #155d50;
+      --warm: #a74a1d;
+      --m: #696e67;
+      --l: #e7e6dd;
+    }
+    main {
+      max-width: 1010px;
+      margin: auto;
+      padding: 20px 22px 48px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font:
+        700 28px/1.5 "Yu Mincho",
+        "Noto Serif CJK JP",
+        serif;
+      letter-spacing: 0.015em;
+    }
+    h2 {
+      font-size: 19px;
+      line-height: 1.55;
+    }
+    h3 {
+      font-size: 15px;
+    }
+    small,
+    .sub {
+      font-size: 12px;
+      color: var(--m);
+    }
+    .row,
+    .bar,
+    nav,
+    button,
+    .people,
+    header,
+    form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bar,
+    header {
+      justify-content: space-between;
+    }
+    .wrap {
+      flex-wrap: wrap;
+    }
+    .fill,
+    input {
+      flex: 1;
+      min-width: 0;
+    }
+    .stack {
+      display: grid;
+      align-content: start;
+      gap: 14px;
+      min-width: 0;
+    }
+    .brand {
+      font:
+        bold 22px Georgia,
+        serif;
+      letter-spacing: -0.6px;
+      color: #16483d;
+    }
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      background: var(--g);
+      color: white;
+      border-radius: 12px;
+    }
+    .crumb {
+      border-left: 1px solid #d9dbd1;
+      padding-left: 16px;
+      margin-left: 6px;
+      font-size: 12px;
+      letter-spacing: 0.09em;
+      color: #655b4a;
+      font-weight: 650;
+    }
+    svg {
+      flex: none;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+      border-radius: 11px;
+      border: 1px solid #dddfd7;
+      background: #fff;
+      padding: 10px 13px;
+      color: inherit;
+    }
+    button {
+      font-size: 13px;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: 650;
+      gap: 6px;
+      transition: background 0.14s;
+    }
+    button:hover {
+      background: #f0f4ee;
+      border-color: #aac3b9;
+    }
+    button:active {
+      transform: translateY(1px);
+    }
+    :focus-visible {
+      outline: 3px solid #de8c51;
+      outline-offset: 2px;
+    }
+    .primary {
+      background: var(--g);
+      color: white;
+      border-color: transparent;
+    }
+    .primary:hover {
+      background: #134338;
+    }
+    .plain {
+      border: none;
+      padding: 5px;
+      background: none;
+      color: var(--g);
+    }
+    .face {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      flex: none;
+      border-radius: 50%;
+      background-image: url(table.png);
+      background-size: 495% auto;
+      background-position: 43% 32%;
+      box-shadow: 0 0 0 2px white;
+    }
+    .f1 {
+      background-position: 61% 20%;
+    }
+    .f2 {
+      background-position: 82% 39%;
+    }
+    .f3 {
+      background-size: 690% auto;
+      background-position: 56% 74%;
+    }
+    .people {
+      gap: 0;
+    }
+    .people .face {
+      width: 30px;
+      height: 30px;
+      margin-left: -4px;
+    }
+    .hero {
+      border-radius: 20px;
+      background: #fff3da;
+      position: relative;
+      overflow: hidden;
+      margin-top: 18px;
+      padding: 25px 30px;
+      isolation: isolate;
+      box-shadow: inset 0 0 0 1px #6634000a;
+    }
+    .hero:before {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 38%;
+      z-index: -1;
+      background: url(table.png) right center/cover;
+      mask-image: linear-gradient(90deg, transparent, #000 21%);
+    }
+    .kicker {
+      font-weight: bold;
+      color: var(--warm);
+      font-size: 12px;
+      letter-spacing: 0.09em;
+    }
+    .hero h1 {
+      margin: 10px 0 14px;
+      color: #3d3327;
+    }
+    .days {
+      display: flex;
+      gap: 5px;
+    }
+    .days i {
+      height: 6px;
+      width: 26px;
+      border-radius: 6px;
+      background: #efdcb8;
+    }
+    .days .past {
+      background: #c8672e;
+    }
+    .days .now {
+      background: #f1a357;
+    }
+    .hero small {
+      color: #745633;
+    }
+    .surface {
+      background: white;
+      box-shadow: 0 3px 12px #4b351404;
+      border: 1px solid var(--l);
+      border-radius: 18px;
+      padding: 21px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    nav {
+      border-bottom: 1px solid #dedfd8;
+      gap: 25px;
+      margin: 4px 0 18px;
+    }
+    nav button {
+      border: 0;
+      background: none;
+      color: var(--m);
+      padding: 17px 4px 13px;
+      border-radius: 0;
+      border-bottom: 3px solid transparent;
+      font-size: 14px;
+    }
+    nav button[aria-pressed="true"] {
+      color: var(--g);
+      border-color: var(--g);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.47fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .label {
+      background: #fff0d9;
+      color: #924419;
+      font-weight: 650;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 18px;
+      display: inline-block;
+    }
+    .green {
+      color: var(--g);
+      background: #e6f4ed;
+    }
+    .intro {
+      margin: 14px 0 17px;
+    }
+    .intro p {
+      margin-top: 6px;
+      color: #61655d;
+    }
+    .space {
+      margin: 16px 0;
+    }
+    .switch {
+      display: flex;
+      background: #eeefe9;
+      border-radius: 11px;
+      padding: 4px;
+    }
+    .switch button {
+      background: none;
+      flex: 1;
+      padding: 7px;
+      color: #61655d;
+      border: none;
+      border-radius: 8px;
+    }
+    .switch button[aria-pressed="true"] {
+      background: white;
+      box-shadow: 0 1px 4px #14291b18;
+      color: var(--g);
+    }
+    .store {
+      background: #faf6ef;
+      border: 1px solid #efe5d6;
+      border-radius: 14px;
+      padding: 16px;
+      color: #4b3425;
+    }
+    .store .primary {
+      background: #633e2a;
+    }
+    .store .primary:hover {
+      background: #472913;
+    }
+    .store select {
+      padding: 7px 12px;
+    }
+    .store small {
+      color: #775f4e;
+    }
+    .store .product {
+      gap: 17px;
+    }
+    .wide {
+      width: 100%;
+    }
+    .item {
+      padding: 15px 0;
+      display: flex;
+      gap: 12px;
+      align-items: start;
+      border-bottom: 1px solid var(--l);
+    }
+    .item:last-child {
+      padding-bottom: 0;
+      border: 0;
+    }
+    .item p {
+      margin-top: 6px;
+    }
+    .item button {
+      margin-top: 6px;
+      padding: 0;
+    }
+    .item .face {
+      width: 34px;
+      height: 34px;
+      margin-top: 4px;
+    }
+    .coach {
+      background: #ecf4ef;
+      border: 1px solid #d9e9df;
+      border-radius: 16px;
+      padding: 16px;
+      color: #204c41;
+    }
+    .coach p {
+      margin: 7px 0 9px;
+    }
+    .coach button {
+      font-size: 12px;
+      padding: 6px 10px;
+      color: var(--g);
+      border-color: #c8ded3;
+    }
+    .coach .face {
+      width: 30px;
+      height: 30px;
+    }
+    .note {
+      border-left: 3px solid #d58047;
+      padding: 6px 12px;
+      background: #fff8eb;
+      margin: 10px 0;
+    }
+    .data {
+      border-top: 1px solid var(--l);
+      margin: 14px 0;
+      padding-top: 13px;
+    }
+    details {
+      margin-top: 10px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--g);
+      font-size: 13px;
+    }
+    summary + p {
+      margin-top: 8px;
+    }
+    .foot {
+      margin: 18px 0;
+      color: var(--m);
+      text-align: center;
+      font-size: 12px;
+    }
+    .notice {
+      color: var(--g);
+      font-size: 13px;
+      padding: 12px 16px;
+      background: #e1f2e8;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .metrics button {
+      display: grid;
+      justify-items: start;
+      justify-content: start;
+      padding: 10px;
+      gap: 1px;
+      font-size: 12px;
+    }
+    .metrics b {
+      font-size: 19px;
+    }
+    .metrics button[aria-pressed="true"] {
+      color: var(--g);
+      background: #f1faf6;
+      border-color: var(--g);
+    }
+    .plot {
+      display: flex;
+      gap: 10%;
+      align-items: end;
+      height: 122px;
+      padding: 0 7%;
+      border-bottom: 1px solid #ddd;
+      margin-bottom: 9px;
+    }
+    .plot div {
+      flex: 1;
+      text-align: center;
+      background: #d8ece1;
+      border-radius: 8px 8px 0 0;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .plot div:last-child {
+      background: var(--g);
+      color: white;
+    }
+    textarea {
+      resize: vertical;
+      width: 100%;
+    }
+    input,
+    select {
+      max-width: 100%;
+    }
+    .tiny {
+      font-size: 12px;
+    }
+    .off {
+      color: var(--m);
+    }
+    .turn {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      border: 0;
+      padding: 11px 0;
+      text-align: left;
+      background: none;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+      font-weight: 500;
+    }
+    .turn + .turn {
+      border-top: 1px solid var(--l);
+      border-radius: 0;
+    }
+    .turn small {
+      flex: none;
+    }
+    .soft {
+      background: #fcfaf6;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .back {
+      margin-left: auto;
+    }
+    .record {
+      font-size: 12px;
+      line-height: 1.75;
+    }
+    .talk {
+      align-items: start;
+    }
+    .talk .face {
+      width: 32px;
+      height: 32px;
+    }
+    .talk p {
+      margin: 5px 0 0;
+    }
+    .dot {
+      color: var(--warm);
+    }
+    .gap {
+      margin-top: 10px;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+    @media (max-width: 780px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 18px;
+      }
+      .hero h1 {
+        font-size: 21px;
+      }
+      .hero:before {
+        left: 42%;
+      }
+      .crumb {
+        display: none;
+      }
+      nav {
+        gap: 10px;
+      }
+      main {
+        max-width: 660px;
+      }
+      .surface {
+        padding: 16px;
+      }
+      .hero h1 {
+        font-size: 20px;
+      }
+      nav button {
+        font-size: 13px;
+      }
+      .stack {
+        gap: 12px;
+      }
+    }
+    @media (max-width: 560px) {
+      main {
+        padding: 13px 10px 32px;
+      }
+      .brand {
+        font-size: 18px;
+      }
+      .hero {
+        padding: 15px 14px 0;
+        margin-top: 12px;
+        background: #fff3da;
+      }
+      .hero:before {
+        position: relative;
+        display: block;
+        inset: auto;
+        background-size: 100% auto;
+        background-position: 100% 40%;
+        mask-image: linear-gradient(180deg, transparent, black 24%);
+        height: clamp(110px, 36vw, 170px);
+        margin: -5px -14px 0;
+        order: 4;
+      }
+      .hero {
+        display: flex;
+        flex-direction: column;
+      }
+      .hero h1 {
+        margin: 5px 0;
+        font-size: 19px;
+      }
+      .hero h1 br {
+        display: none;
+      }
+      .hero .kicker {
+        font-size: 11px;
+      }
+      .days i {
+        width: 17px;
+      }
+      .people .face {
+        width: 26px;
+        height: 26px;
+      }
+      .people .face:first-child {
+        margin-left: 0;
+      }
+      .surface {
+        padding: 14px;
+      }
+      .store {
+        padding: 11px;
+      }
+      .store .product {
+        gap: 9px;
+      }
+      nav {
+        justify-content: space-between;
+        gap: 2px;
+        margin-bottom: 12px;
+      }
+      nav button {
+        font-size: 12px;
+        gap: 4px;
+        padding: 12px 2px;
+      }
+      nav svg {
+        width: 15px;
+      }
+      h2 {
+        font-size: 17px;
+      }
+      .desktop {
+        display: none;
+      }
+      input,
+      textarea,
+      select {
+        font-size: 16px;
+      }
+      button {
+        font-size: 12px;
+        padding: 9px;
+      }
+      .row,
+      .bar {
+        gap: 7px;
+      }
+      .metrics button {
+        padding: 6px;
+        font-size: 11px;
+      }
+      .metrics b {
+        font-size: 16px;
+      }
+      .product .bag {
+        width: 64px;
+      }
+      .day {
+        display: none;
+      }
+      .wrap input {
+        flex-basis: 100%;
+      }
+    }
+    @media (max-width: 560px) {
+      .hero h1 {
+        font-size: clamp(14px, 4.35vw, 19px);
+      }
+      .hero:before {
+        margin-top: 0;
+      }
+      .bar .lead {
+        min-width: 0;
+      }
+      .hero h1 br {
+        display: none;
+      }
+    }
+    .coach input {
+      width: 100%;
+      padding: 8px 10px;
+      background: #ffffffd4;
+    }
+    .coach form button {
+      background: var(--g);
+      color: white;
+      padding: 9px 12px;
+    }
+    .coach form button:hover {
+      background: #16362d;
+    }
+    .coach .answer {
+      border-top: 1px solid #c4ddd2;
+      padding-top: 8px;
+    }
+    .switch {
+      scroll-margin-top: 12px;
+    }
+  </style>
+  <main>
+    <header>
+      <div class="row brand">
+        <span class="mark"
+          ><svg
+            width="23"
+            height="23"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path
+              d="M4 19C4 9 8 4 20 4C20 15 15 20 4 19ZM4 20L14 10"
+            /></svg></span
+        >Agentic Scrum<span class="crumb">KINOME COFFEE</span>
+      </div>
+      <div class="row">
+        <div class="people">
+          <i class="face"></i><i class="face f1"></i><i class="face f2"></i>
+        </div>
+        <small class="desktop">美咲・蓮・杏とあなた</small
+        ><button
+          class="plain"
+          id="reset"
+          aria-label="体験を最初から"
+          title="体験を最初から"
+        >
+          ↺
+        </button>
+      </div>
+    </header>
+    <div class="hero">
+      <div class="kicker">SPRINT 12　 /　 今週のゴール</div>
+      <h1>あの一杯に、<br />迷わずもう一度出会える。</h1>
+      <div class="row" id="progress"></div>
+    </div>
+    <nav aria-label="チームのテーブル"></nav>
+    <div role="status" id="msg"></div>
+    <div id="scene"></div>
+    <div class="foot" id="foot"></div>
+  </main>
+  <template id="beans"
+    ><svg
+      class="bag"
+      width="85"
+      height="94"
+      viewBox="0 0 96 104"
+      aria-hidden="true"
+    >
+      <ellipse cx="44" cy="95" rx="41" ry="5" fill="#e3d7c0" />
+      <g transform="rotate(-6 44 52)">
+        <path d="M17 10h49l8 16v64H9l1-64Z" fill="#ba7237" />
+        <path d="M17 9h48l-2 12 2 68H9l2-64Z" fill="#e4ac67" />
+        <path d="M14 6h54v12H14Z" fill="#c58543" />
+        <path d="M11 28h53v48H11Z" fill="#fff2d7" />
+        <circle cx="38" cy="51" r="17" fill="#eaa655" />
+        <path d="M11 63l19-15 12 10 12-12 10 12v16H11" fill="#7b9b73" />
+        <path d="M11 70l12-7 9 3 18-11 14 7v13H11" fill="#326253" />
+      </g>
+      <g fill="#703f27" stroke="#e0ae79">
+        <ellipse cx="78" cy="87" rx="12" ry="7" transform="rotate(-25 78 87)" />
+        <path d="M68 92Q72 85 78 87T88 82" fill="none" />
+        <ellipse cx="59" cy="95" rx="11" ry="6" />
+        <path d="M48 95Q54 91 59 95T70 95" fill="none" />
+      </g></svg
+  ></template>
+  <script>
+    const $ = (q) => document.querySelector(q),
+      e = (s) =>
+        String(s)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+    const key = "table-1",
+      empty = () => ({
+        tab: 0,
+        version: 0,
+        grinds: ["豆のまま", "中挽き"],
+        carts: [false, false],
+        draft: {},
+        comments: [],
+        decision: "",
+        ideas: [
+          {
+            name: "前回の挽き方を引き継ぐ",
+            why: "以前と同じ味にしたい人が、挽き方の名前を覚えていない。",
+            goal: "前回の設定を見返さずに同じ豆と挽き方を選べる",
+            stage: 1,
+          },
+          {
+            name: "価格が変わったことを伝える",
+            why: "前回と同じ注文でも合計が違うと不安。",
+            goal: "カート追加前に価格差に気づける",
+            stage: 1,
+          },
+        ],
+        active: 0,
+        metric: 0,
+        experiments: [],
+      });
+    let s = empty(),
+      local = true,
+      chat = "",
+      message = "";
+    try {
+      s = JSON.parse(localStorage.getItem(key)) || s;
+    } catch {
+      local = false;
+    }
+    function save() {
+      try {
+        localStorage.setItem(key, JSON.stringify(s));
+      } catch {
+        local = false;
+      }
+    }
+    const b = (t, action, cl = "", pressed) =>
+      '<button type=button class="' +
+      cl +
+      '" onclick="' +
+      action +
+      '" ' +
+      (pressed === undefined ? "" : 'aria-pressed="' + pressed + '"') +
+      ">" +
+      t +
+      "</button>";
+    const face = (i) => '<i aria-hidden="true" class="face f' + i + '"></i>';
+    const lead = (i, name, when) =>
+      "<div class=row>" +
+      face(i) +
+      "<div><b>" +
+      name +
+      "</b><br><small>" +
+      when +
+      "</small></div></div>";
+    const label = (x, on = false) =>
+      '<span class="label ' + (on ? "green" : "") + '">' + x + "</span>";
+    const paths = [
+      "M3 4h18v16H3zM3 10h18M10 10v10",
+      "M6 3h14v15H6zM3 6v15h14M10 8h6M10 12h4",
+      "M3 19h18M6 15v-4M12 15V4M18 15V8",
+    ];
+    const icon = (i) =>
+      '<svg height=18 width=18 viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.7 stroke-linecap=round stroke-linejoin=round><path d="' +
+      paths[i] +
+      '"/></svg>';
+    const field = (id, hint) =>
+      '<input required maxlength=200 data-key="' +
+      id +
+      '" aria-label="' +
+      hint +
+      '" placeholder="' +
+      hint +
+      '" value="' +
+      e(s.draft[id] || "") +
+      '">';
+    function act(note = "", top = false) {
+      save();
+      message = note;
+      render();
+      if (top) window.scrollTo(0, 0);
+    }
+    function go(tab) {
+      s.tab = tab;
+      chat = "";
+      act("", true);
+    }
+    function idea(i) {
+      s.active = i;
+      go(1);
+    }
+    function reveal(selector) {
+      const target = $(selector);
+      if (!target) return;
+      const bounds = target.getBoundingClientRect();
+      if (bounds.top < 0 || bounds.bottom > innerHeight)
+        target.scrollIntoView({ block: "center" });
+    }
+    function version(i) {
+      s.version = i;
+      chat = "";
+      act();
+      reveal(".store");
+    }
+
+    const grinds = ["豆のまま", "中挽き", "細挽き"];
+    function coffee() {
+      const v = s.version,
+        g = s.grinds[v],
+        added = s.carts[v];
+      return `<div class=switch>${["今週の実装", "次の案"].map((x, i) => b(x, "version(" + i + ")", "", v === i)).join("")}</div>
+<div class="store gap"><div class="bar"><span class=kicker>KINOME COFFEE</span><small>${v ? "試作 ・ 前回の設定を使用" : "PR #42 ・ 再注文"}</small></div>
+<div class="row product"><div>${$("#beans").innerHTML}</div><div class=fill><h2>エチオピア</h2><small>200g　¥1,200</small><div class="bar wrap"><span>前回は <b>中挽き</b></span><select aria-label="今回の挽き方" onchange="s.grinds[s.version]=this.value;s.carts[s.version]=false;chat='';act()">${grinds.map((t) => "<option " + (t === g ? "selected" : "") + ">" + t + "</option>").join("")}</select></div></div></div>
+${b(added ? "カートから戻す" : "もう一度買う", "toggleCart()", "wide primary")}
+${added ? '<p class="note" role=status>カートに1点 ・ ' + g + "　¥1,200<br>" + (g === "中挽き" ? "前回と同じ挽き方です。" : "前回の中挽きとは異なります。") + "</p>" : ""}</div>`;
+    }
+    function toggleCart() {
+      s.carts[s.version] = !s.carts[s.version];
+      chat = "";
+      act();
+    }
+    function coach() {
+      const v = s.version;
+      const tips = [
+        [
+          "前回は中挽きです。今のまま買うと、前と同じ一杯になりますか？",
+          "挽き方は今「" +
+            s.grinds[v] +
+            "」です。設定を選び直す必要があったか、覚えておきましょう。",
+        ],
+        [
+          "この要求が叶ったとき、お客様のどんな行動が変わりますか？",
+          "誰がどこで迷ったのか、目の前の人が使う様子から確かめましょう。",
+        ],
+        [
+          "確認が遅れたのは、作業が集中した日ですか？ それとも判断が難しい日ですか？",
+          "同じPBIを二通りの方法で試すと、手戻りや確認時間を比べられます。",
+        ],
+      ];
+      const choices = [
+        ["前回と比べて", "今週の範囲は？"],
+        ["お客さんに何を聞く？", "候補と要求の違いは？"],
+        ["根拠を見せて", "どう比較する？"],
+      ][s.tab];
+      return (
+        '<div class=coach><div class="row">' +
+        face(3) +
+        "<b>AIと壁打ち</b><small>会話デモ</small></div><p aria-live=polite>" +
+        e(
+          tips[s.tab][
+            s.tab === 0
+              ? Number(s.carts[v])
+              : Number(s.tab === 2 && s.metric !== 0)
+          ],
+        ) +
+        "</p>" +
+        (chat ? "<p class=answer>" + e(chat) + "</p>" : "") +
+        '<div class="row wrap">' +
+        choices.map((t, i) => b(t, "answer(" + i + ")")).join("") +
+        '</div><form class=gap onsubmit="event.preventDefault();ask(this)"><input maxlength="160" required aria-label="会話デモ" placeholder="' +
+        [
+          "例　次の案を見せて",
+          "例　要求：ギフトを贈りたい",
+          "例　例外の指摘を見せて",
+        ][s.tab] +
+        '"><button aria-label="送信">↑</button></form></div>'
+      );
+    }
+    function ask(f) {
+      const q = f.elements[0].value.trim();
+      if (!q) return;
+      if (/^要求[：:]/.test(q) && q.slice(3).trim()) {
+        s.draft.new = q.slice(3).trim();
+        return add();
+      }
+      if (/確認待ち|例外|通過率|振り返/.test(q)) {
+        s.metric = /例外/.test(q) ? 2 : /通過率/.test(q) ? 1 : 0;
+        go(2);
+        return answer(0);
+      }
+      if (/価格|値上げ/.test(q)) {
+        s.version = 1;
+        idea(1);
+        return reveal(".store");
+      }
+      if (/次の案|改善案|今週の実装|元の案/.test(q)) {
+        s.tab = 0;
+        return version(/次の案|改善案/.test(q) ? 1 : 0);
+      }
+      if (/バックログ|候補を見/.test(q)) return go(1);
+      if (/範囲|条件|どう比較|違い/.test(q)) return answer(1);
+      if (/前回|挽き|根拠|何を聞/.test(q)) return answer(0);
+      chat =
+        "このデモは例文に対応しています。「次の案を見せて」「確認待ち」「要求：〇〇」を試せます。";
+      render();
+      reveal(".answer");
+    }
+    function answer(i) {
+      let v = s.version,
+        g = s.grinds[v];
+      chat = [
+        [
+          (v ? "次の案" : "今週の実装") +
+            "で" +
+            (s.carts[v] ? "カートに入れた" : "選択中の") +
+            "のは「" +
+            g +
+            "」。" +
+            (g === "中挽き" ? "前回と同じです。" : "前回は「中挽き」です。") +
+            " 初期値は" +
+            (v ? "前回の挽き方です。" : "「豆のまま」です。"),
+          "今週は購入履歴から同じ商品を追加できること。挽き方の引き継ぎを今後どう扱うかは、チームで決められます。",
+        ],
+        [
+          s.active === 0
+            ? "「前回と同じ味にしたいとき、何を見て選びましたか？」と聞いてみては？"
+            : s.active === 1
+              ? "「注文の金額は、いつ確認しましたか？」と聞いてみては？"
+              : "「" +
+                s.ideas[s.active].name +
+                "」について、直近で困った場面を聞くのはどうでしょう？",
+          "要求には聞いた言葉をそのまま残せます。価値の確かめ方をチームで考えたら、候補にできます。",
+        ],
+        [
+          [
+            "実装は6時間から1.5時間へ。一方、確認待ちは2時間から8時間へ。誰に問題があるかは、この数字では分かりません。",
+            "初回通過率は82%から58%。レビュー指摘の内訳と照らし合わせてみましょう。",
+            "直近の指摘50件のうち、21件が例外ケースでした。価格変更と販売終了がその例です。",
+          ][s.metric],
+          "同じ過去のPBIと同じ完成条件を使い、Skillだけを変えた場合とレビューAgentを加えた場合の結果を並べましょう。",
+        ],
+      ][s.tab][i];
+      render();
+      reveal(".answer");
+    }
+    function today() {
+      const v = s.version,
+        decision = s.decision,
+        notes = s.comments
+          .map(
+            (c, i) =>
+              `<div class=item><div class=fill><b>あなた</b>　<small>${e(c.context)}</small><p>${e(c.text)}</p>${b(c.id ? "要求を見る →" : "要求として残す ＋", "capture(" + i + ")", "plain")}</div></div>`,
+          )
+          .join("");
+      return `<div class=grid><div class=surface><div class=bar>${lead(0, "美咲", "お客様との会話から　・　9:12")}${label(decision || "みんなで確認", !!decision)}</div>
+<div class=intro><h2>「挽き方、前は何にしたっけ？」</h2><p>いつもの豆は見つかったのに、ここで手が止まったんです。ちょっと一緒に試してみませんか？</p></div>
+${coffee()}<div class=gap><small>${v ? "この試作は今週の承認対象外です。" : "今週の条件　購入履歴から同じ商品をカートに追加できる。"}</small></div>
+<div class=data><h3>触って気づいたこと</h3><form class=gap onsubmit="event.preventDefault();observe()">${field("thought" + v, "どこで迷った？")}<button>残す</button></form>${notes}</div>
+${v ? b("今週の実装に戻る", "version(0)", "plain") : decision ? "<p class=note>" + e(decision) + "　" + e(s.reason) + "</p>" + b("判断を見直す", 's.decision="";act()', "plain") : `<details ${s.draft.why ? "open" : ""}><summary>今週の実装を確認する　 /　 PR #42</summary><p>購入履歴からカートへの追加、在庫切れ、価格変更のテストを通過。画面の外で実際の注文や変更は行いません。</p><div class="row wrap gap">${field("why", "判断メモ（差し戻し時は必須）")}${b("差し戻す", "decide(0)")}${b("承認する", "decide(1)", "primary")}</div></details>`}
+</div>
+<div class=stack><div class=surface><h3>みんなの声</h3>
+<div class=item>${face(1)}<div><b>蓮</b>　<small>9:28</small><p>再注文、触れるようになったよ。前の設定を引き継ぐ案も置いてみた。</p>${b(v ? "実装をもう一度見る →" : "次の案を試す →", "version(" + (1 - v) + ")", "plain")}</div></div>
+<div class=item>${face(2)}<div><b>杏</b>　<small>10:06</small><p>実装は早くなったのに、確認待ちが2時間から8時間に。何があったんだろう？</p>${b("数字を一緒に見る →", "s.metric=0;go(2)", "plain")}</div></div>
+</div>${coach()}
+<div class=surface><div class=bar><h3>今週の作業</h3><small>${decision === "承認済み" ? 2 : 1} / 3 完了</small></div>
+<details><summary>購入履歴の表示　・　完了</summary><p>直近3件の注文から商品を探せます。</p></details>
+<details><summary>再注文　・　${decision || "確認待ち"}</summary><p>${e(s.reason || "実物を触ってチームで判断してください。")}</p></details><details><summary>販売終了の案内　・　実装中</summary><p>注文を止めて理由を伝える方針です。代替商品の提案は次回以降に検討します。</p></details></div>
+${s.experiments.some((x) => !x.result) ? b("前回の実験を振り返る →", "go(2)") : ""}</div></div>`;
+    }
+    function observe() {
+      let v = s.version,
+        t = (s.draft["thought" + v] || "").trim();
+      if (!t) return;
+      s.comments.push({
+        text: t,
+        context: [
+          v ? "次の案" : "今週の実装",
+          s.grinds[v],
+          s.carts[v] ? "カート追加後" : "選択中",
+        ].join(" ・ "),
+      });
+      delete s.draft["thought" + v];
+      act();
+    }
+    function capture(i) {
+      let c = s.comments[i];
+      if (!c.id)
+        c.id =
+          s.ideas.push({
+            name: c.text,
+            why: "再注文を試したときの気づき　/　" + c.context,
+            stage: 0,
+          }) - 1;
+      idea(c.id);
+    }
+    function decide(ok) {
+      let reason = (s.draft.why || "").trim();
+      if (!ok && !reason) {
+        alert("次に直したい点を残してください。");
+        return;
+      }
+      s.decision = ok ? "承認済み" : "差し戻し";
+      s.reason = reason;
+      act("今週の実装について「" + s.decision + "」を記録しました。", true);
+    }
+    const stages = ["要求", "PBI候補", "PBI"];
+    function backlog() {
+      const i = s.active,
+        a = s.ideas[i],
+        v = s.version;
+      return `<div class=grid><div class=stack><div class=surface>
+<div class=bar><span class=kicker>BACKLOG　/　${i + 1}</span>${label(stages[a.stage], a.stage === 2)}</div><h2 class=gap>${e(a.name)}</h2><p class=note>${e(a.why)}</p>
+${i === 0 ? coffee() : i === 1 ? `<div class=switch>${["今週の実装", "次の案"].map((x, j) => b(x, "version(" + j + ")", "", v === j)).join("")}</div><div class="store gap"><h3>エチオピア　200g</h3><p class=space>${v ? "前回 ¥1,100 → 今回 ¥1,200（+¥100）" : "¥1,200"}</p>${b(s["priceCart" + v] ? "カートから戻す" : "カートに入れる", "s[&quot;priceCart&quot;+s.version]=!s[&quot;priceCart&quot;+s.version];act()", "primary")}</div>` : ""}
+<form class="stack gap" onsubmit="event.preventDefault();advance()"><label for=goal><b>どうなったら、価値があったと分かる？</b></label><textarea maxlength=260 required id=goal rows=2 data-key="goal${i}" placeholder="試す場面と、観察したい行動">${e(s.draft["goal" + i] ?? a.goal ?? "")}</textarea><button class=primary>${["PBI候補にする", "PBIに登録", "確認方法を保存"][a.stage]}</button></form><small>スプリントへの追加はプランニングで決めます。</small></div></div>
+<div class=stack><div class=surface><h3>お客様の声と候補</h3><form class=space onsubmit="event.preventDefault();add()">${field("new", "要求をひとこと")}<button>＋ 追加</button></form>${s.ideas.map((x, j) => `<button class=turn onclick="idea(${j})"><span>${i === j ? "●　" : ""}${e(x.name)}</span><small>${stages[x.stage]} ›</small></button>`).join("")}</div>${coach()}${b("← 再注文の確認に戻る", "go(0)", "plain")}</div></div>`;
+    }
+    function add() {
+      let t = s.draft.new.trim();
+      if (!t) return;
+      s.ideas.push({
+        name: t,
+        why: "まだ仮説です。誰が、何に困っていましたか？",
+        stage: 0,
+      });
+      delete s.draft.new;
+      idea(s.ideas.length - 1);
+    }
+    function advance() {
+      let a = s.ideas[s.active],
+        g = $("#goal").value.trim();
+      if (!g) return;
+      a.goal = g;
+      a.stage = Math.min(2, a.stage + 1);
+      act(stages[a.stage] + "として保存しました。", true);
+    }
+    const metrics = ["確認待ち", "初回通過率", "例外の指摘率"],
+      data = [
+        [2, 3, 5, 8],
+        [82, 78, 65, 58],
+        [21, 28, 32, 42],
+      ],
+      unit = ["h", "%", "%"];
+    function retro() {
+      let m = s.metric;
+      return `<div class=grid><div class=stack><div class=surface>
+${lead(2, "杏", "レトロスペクティブ　・　金曜の場面")}
+<h2 class=space>${["実装は速い。確認はなぜ待つ？", "どこで手戻りが起きてる？", "どんな例外を見落とした？"][m]}</h2>
+<div class=metrics>${metrics.map((x, i) => b(x + "<b>" + data[i][3] + unit[i] + "</b>", "s.metric=" + i + ';chat="";act()', "", i === m)).join("")}</div>
+<div class=plot>${data[m].map((n) => '<div style="height:' + Math.round((n / Math.max(...data[m])) * 90) + '%">' + n + unit[m] + "</div>").join("")}</div><div class=bar><small>Sprint 09</small><small>Sprint 12 ・ 架空データ</small></div>
+<div class="item talk">${face(1)}<div><b>蓮</b><p>${["火曜の午後に3件まとめて確認待ちにしたよ。僕らが一度に進めすぎたのかな？", "価格が変わったときの伝え方で手直しになった。最初に話せていたらどうだったかな。", "50件のうち21件が例外の指摘だったよ。販売終了と値上げのケースを一緒に見よう。"][m]}</p>${b(m === 0 ? "別の観点から見る →" : "価格が変わる例を試す →", m === 0 ? 's.metric=1;chat="";act()' : "idea(1)", "plain")}</div></div>
+</div>${coach()}</div>
+<div class=stack><div class=surface><h3>次のスプリントで試すこと</h3><p class="sub gap">話し合いのたたき台。選んで書き換えられます。</p>
+<div class="row wrap gap">${["同時進行を2件に", "Skillで例外を確認", "レビューAgentを追加"].map((x, i) => b(x, "suggest(" + i + ")", "tiny")).join("")}</div>
+<form class="stack space" onsubmit="event.preventDefault();record()">${field("test", "試したいこと")}${field("measure", "何を観察する？")}<button class=primary>実験を残す</button></form>
+${s.experiments.length ? "" : "<small>次に集まったとき、ここに結果を追記できます。</small>"}
+${s.experiments.map((x, i) => `<div class=data>${label(x.choice || "次回確認", !!x.choice)}<h3 class=gap>${e(x.title)}</h3><p>${e(x.metric)}</p>${x.result ? "<p class=note>" + e(x.result) + "</p>" : `<details><summary>結果を持ち寄る</summary><form class="stack gap" onsubmit="event.preventDefault();closeTest(${i},this)">${field("result" + i, "何が変わった？")}<select data-key="choice${i}" required aria-label="チームの判断"><option value="">みんなで決める</option><option>続ける</option><option>見直す</option><option>やめる</option></select><button>結果を記録</button></form></details>`}</div>`).join("")}</div></div></div>`;
+    }
+    function suggest(i) {
+      s.draft.test = [
+        "同時進行を2件までに絞る",
+        "実装前にSkillで例外を確認する",
+        "別のAgentで例外をレビューする",
+      ][i];
+      s.draft.measure = [
+        "確認待ち時間（今週8h）",
+        "初回通過率（今週58%）",
+        "レビュー指摘に占める例外の割合（今週42%）",
+      ][i];
+      act();
+      $("[data-key=test]").focus();
+    }
+    function record() {
+      if (!s.draft.test?.trim() || !s.draft.measure?.trim()) return;
+      s.experiments.unshift({ title: s.draft.test, metric: s.draft.measure });
+      delete s.draft.test;
+      delete s.draft.measure;
+      act();
+    }
+    function closeTest(i, f) {
+      let result = f.elements[0].value.trim();
+      if (!result) return;
+      Object.assign(s.experiments[i], { result, choice: f.elements[1].value });
+      delete s.draft["choice" + i];
+      delete s.draft["result" + i];
+      act();
+    }
+    function render() {
+      const oldFocus = document.activeElement;
+      const visibleDetails = [...document.querySelectorAll("details")].map(
+        (x, i) => (x.open ? x.querySelector("summary").textContent + i : null),
+      );
+
+      const day = s.tab === 2 ? 4 : 2;
+      $("#progress").innerHTML =
+        "<div class=days>" +
+        Array.from(
+          { length: 5 },
+          (_, i) =>
+            '<i class="' +
+            (i < day ? "past" : i === day ? "now" : "") +
+            '"></i>',
+        ).join("") +
+        "</div><small>" +
+        ["水曜日 ・ 3日目", "水曜日 ・ 3日目", "金曜日 ・ 5日目"][s.tab] +
+        "</small>";
+      $("nav").innerHTML =
+        ["今日のテーブル", "バックログ", "振り返り"]
+          .map((t, i) => b(icon(i) + t, "go(" + i + ")", "", i === s.tab))
+          .join("") +
+        '<small class="back desktop">MCP Apps　 /　 体験版</small>';
+      $("#scene").innerHTML = [today, backlog, retro][s.tab]();
+      for (const [i, d] of [
+        ...document.querySelectorAll("details"),
+      ].entries()) {
+        if (visibleDetails.includes(d.querySelector("summary").textContent + i))
+          d.open = true;
+      }
+      if (
+        oldFocus?.matches("select") &&
+        oldFocus.getAttribute("aria-label") === "今回の挽き方"
+      )
+        $('[aria-label="今回の挽き方"]')?.focus({ preventScroll: true });
+      for (const select of document.querySelectorAll("select[data-key]"))
+        select.value = s.draft[select.dataset.key] || "";
+      $("#msg").className = message ? "notice" : "";
+      $("#msg").textContent = message;
+      $("#foot").textContent =
+        "Agentic Scrum　・　模擬会話とサンプルデータ　・　" +
+        (local ? "このブラウザにのみ保存" : "この画面のみで保持");
+    }
+    document.addEventListener("input", (ev) => {
+      const key = ev.target.dataset.key;
+      if (key) {
+        s.draft[key] = ev.target.value;
+        save();
+      }
+    });
+    $("#reset").onclick = () => {
+      if (confirm("この体験版の記録を消し、最初に戻りますか？")) {
+        s = empty();
+        go(0);
+      }
+    };
+    render();
+  </script>
+</html>
