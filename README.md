@@ -1,5 +1,7 @@
 # Agentic Scrum ｜ いつものチャットで、プロダクトを育てる
 
+[構想から試作までの対話記録（発言と応答要約）](04-History/Dialogue/README.md) ・ [一週間の漫画を読む](04-History/Dialogue/Agentic-Scrum.pdf) ・ [操作デモのHTML](03-Demo/Agentic-Scrum-Week.html)
+
 ## 2枚で見る Agentic Scrum
 
 美咲さんはChatGPTで再購入の試作を触り、杏さんはClaudeで価格差の表示を確認し、蓮さんはGitHub.comのCopilot Chatで成果物を確認する。各PCのコーディネータが共有基盤からPBIを取得し、ローカルで開発する構想です。
