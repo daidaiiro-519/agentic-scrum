@@ -1,0 +1,1737 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Relay ｜ 再注文の相談</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f6f5ef;
+      color: #203c36;
+      font:
+        15px/1.65 system-ui,
+        "Hiragino Sans",
+        sans-serif;
+      margin: 0;
+      padding: 4vh 12px;
+      overflow-wrap: anywhere;
+    }
+    main,
+    footer {
+      max-width: 680px;
+      margin: auto;
+    }
+    main {
+      background: #fffefa;
+      box-shadow: 0 10px 40px #4534190d;
+      border: 1px solid #dedfd5;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    header,
+    nav,
+    .row,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header,
+    footer {
+      padding: 14px 22px;
+    }
+    header b {
+      font: bold 25px Georgia;
+      color: #17493e;
+    }
+    small,
+    footer,
+    summary {
+      color: #66746b;
+      font-size: 13px;
+    }
+    header small,
+    footer button,
+    .row .end {
+      margin-left: auto;
+    }
+    button {
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: #196550;
+      padding: 10px;
+      border-radius: 12px;
+      transition: background 0.15s;
+    }
+    button:hover {
+      background: #edf2e9;
+    }
+    button:active {
+      transform: translateY(1px);
+    }
+    nav {
+      border-bottom: 1px solid #e2e6dc;
+      padding: 0 18px;
+      gap: 0;
+    }
+    nav button {
+      flex: 1;
+      border-radius: 0;
+      border-bottom: 3px solid transparent;
+      color: #64726c;
+      padding: 9px 1px;
+    }
+    nav .on {
+      border-color: #206855;
+      color: #145845;
+    }
+    nav small {
+      margin-left: 5px;
+      font-size: 11px;
+    }
+    article {
+      padding: 24px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0 0 12px;
+    }
+    h1 {
+      font-size: 23px;
+      letter-spacing: -0.04em;
+      line-height: 1.45;
+    }
+    h2 {
+      font-size: 18px;
+    }
+    p {
+      color: #4d5f57;
+    }
+
+    .primary,
+    .primary:hover {
+      background: #17624e;
+      color: white;
+      padding: 13px 20px;
+      width: 100%;
+      margin-top: 12px;
+    }
+    .primary:hover {
+      background: #104737;
+    }
+    .light,
+    .selected {
+      background: #e6f1e8;
+    }
+    .box,
+    .item {
+      display: block;
+      border: 1px solid #dedfd4;
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      margin: 12px 0;
+      width: 100%;
+      text-align: left;
+    }
+    .item:after {
+      content: "›";
+      float: right;
+      font-size: 22px;
+      line-height: 1;
+    }
+    .item small {
+      display: block;
+      font-weight: 400;
+      margin-bottom: 3px;
+    }
+    .note {
+      background: #f5f3e9;
+      padding: 14px;
+      border-radius: 14px;
+      margin: 12px 0;
+    }
+    .note p:last-child {
+      margin-bottom: 0;
+    }
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .choices button {
+      border: 1px solid #d7ded2;
+      text-align: left;
+      padding: 14px;
+    }
+    .choices b {
+      display: block;
+      font-size: 16px;
+    }
+    .choices small {
+      display: block;
+      font-weight: 400;
+      margin: 5px 0;
+    }
+    .choices .selected {
+      border: 2px solid #236650;
+    }
+    .wrap {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .wrap button {
+      font-size: 14px;
+    }
+    .shop {
+      background: #fff9ee;
+      color: #543927;
+      border: 1px solid #e6d8c7;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 16px 0;
+    }
+    .shop button {
+      background: #704229;
+      color: white;
+      padding: 10px 14px;
+    }
+    .shop button.alt {
+      background: white;
+      color: #704229;
+      border: 1px solid #dbccbb;
+    }
+    .shop strong {
+      font-size: 22px;
+    }
+    .shop em {
+      font: 600 14px system-ui;
+      color: #b14118;
+      background: #ffe5cd;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+    .shop .row {
+      gap: 15px;
+    }
+    .shop .row + div {
+      margin-top: 14px;
+    }
+    .shop small {
+      color: #85593e;
+    }
+    .shop button:disabled {
+      opacity: 0.45;
+    }
+    summary {
+      cursor: pointer;
+      padding: 8px 0;
+    }
+    footer {
+      font-size: 12px;
+    }
+    footer button {
+      padding: 5px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #e8e6de;
+      margin: 18px 0;
+    }
+    @media (max-width: 540px) {
+      body {
+        padding: 10px 6px;
+        font-size: 14px;
+      }
+      article {
+        padding: 16px;
+      }
+      header,
+      footer {
+        padding: 10px 14px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+      nav {
+        padding: 0 6px;
+      }
+      .choices button,
+      .shop {
+        padding: 11px;
+      }
+      .choices b {
+        font-size: 14px;
+      }
+      .shop .row {
+        gap: 7px;
+      }
+      .shop button {
+        padding: 9px;
+      }
+      .shop svg {
+        width: 68px;
+      }
+      nav small {
+        margin-left: 3px;
+      }
+      .row {
+        gap: 5px;
+      }
+    }
+    .banner {
+      background: #fff3de;
+      position: relative;
+      isolation: isolate;
+      padding: 19px clamp(15px, 4vw, 25px);
+      min-height: 110px;
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .banner:after {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 49%;
+      background: url(table.png) center center/cover;
+      z-index: -1;
+      mask-image: linear-gradient(90deg, transparent, #000 33%);
+    }
+    .banner b {
+      color: #493224;
+      font:
+        700 21px/1.5 "Yu Mincho",
+        "Noto Serif CJK JP",
+        serif;
+      max-width: 57%;
+    }
+    .banner small {
+      color: #83502e;
+      margin-bottom: 6px;
+    }
+    .pairChoices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0 10px;
+    }
+    .option {
+      align-items: stretch;
+      flex-direction: column;
+      justify-content: start;
+      gap: 9px;
+      text-align: left;
+      padding: 12px;
+      border-radius: 15px;
+      min-width: 0;
+    }
+    .option:hover {
+      border-color: #17624e;
+    }
+    .option .name {
+      font-size: 15px;
+    }
+    .mini {
+      background: #fbf5eb;
+      border-radius: 10px;
+      padding: 14px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 118px;
+      color: #573926;
+    }
+    .mini .bag {
+      width: 64px;
+      height: 76px;
+    }
+    .price {
+      font: bold 21px/1.25 system-ui;
+    }
+    .mini small {
+      display: block;
+      font-size: 11px;
+      color: #765c44;
+      font-weight: 500;
+    }
+    .mock {
+      background: white;
+      padding: 11px;
+      border-radius: 9px;
+      box-shadow: 0 3px 10px #53311217;
+      text-align: center;
+    }
+    .mock div {
+      margin-top: 7px;
+      border-radius: 6px;
+      padding: 3px 12px;
+      background: #72452c;
+      color: white;
+      font-size: 11px;
+    }
+    @media (max-width: 510px) {
+      .pairChoices {
+        gap: 8px;
+      }
+      .option {
+        padding: 8px;
+        gap: 6px;
+      }
+      .option .name {
+        font-size: 13px;
+      }
+      .mini {
+        padding: 5px 3px;
+        gap: 2px;
+        height: 103px;
+        font-size: 12px;
+      }
+      .mini .bag {
+        width: 35px;
+      }
+      .price {
+        font-size: 16px;
+      }
+      .mock {
+        padding: 9px 4px;
+      }
+      .banner b {
+        font-size: 16px;
+      }
+      .banner:after {
+        left: 51%;
+        background-position: 54% center;
+      }
+      .banner {
+        min-height: 96px;
+      }
+    }
+    body {
+      background: #f7f7f3;
+      padding: clamp(10px, 3vw, 26px) 12px;
+      color: #253a31;
+    }
+    header,
+    main,
+    footer {
+      max-width: 668px;
+      margin: auto;
+    }
+    header {
+      padding: 0 4px 12px;
+      font-size: 14px;
+      font-weight: bold;
+      gap: 7px;
+    }
+    header b {
+      font: inherit;
+      color: inherit;
+    }
+    header small {
+      margin: 0;
+      font-size: 12px;
+    }
+    .face {
+      background: url(table.png) 56% 74% / 690% auto;
+      height: 32px;
+      width: 32px;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px white;
+    }
+    main {
+      border-radius: 21px;
+      background: white;
+      border-color: #e8e5db;
+      box-shadow: 0 6px 26px #624a2310;
+    }
+    article {
+      --pad: clamp(15px, 4vw, 25px);
+      padding: var(--pad);
+    }
+    .banner {
+      margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) var(--pad);
+    }
+    .banner small {
+      font-size: 12px;
+    }
+    h1 {
+      font-size: clamp(17px, 3.5vw, 21px);
+      margin-bottom: 6px;
+    }
+    h1 + p {
+      font-size: 13px;
+    }
+    .option {
+      display: flex;
+      border: 1px solid #dce0d6;
+      background: white;
+      font-size: 13px;
+    }
+    .name {
+      color: #253a31;
+    }
+    .mini {
+      width: 100%;
+    }
+    .mini small {
+      margin: 0;
+    }
+    .dot {
+      color: #bc4317;
+      font-size: 12px;
+    }
+    .under {
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .under button {
+      padding: 6px 3px;
+    }
+    .under button:last-child {
+      color: #687267;
+    }
+    nav {
+      border-top: 1px solid #e8e5db;
+      border-bottom: 0;
+      padding: 3px 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.35fr 0.95fr;
+      font-size: 13px;
+    }
+    nav button {
+      border: 0;
+      border-radius: 10px;
+    }
+    nav .on {
+      color: #136b56;
+      background: #eef5ef;
+    }
+    footer {
+      justify-content: center;
+      padding: 9px 0;
+      gap: 12px;
+    }
+    footer button {
+      margin: 0;
+    }
+    @media (max-width: 360px) {
+      .mini .bag {
+        width: 22px;
+      }
+      .mock div {
+        padding: 3px;
+      }
+      .banner b {
+        font-size: 14px;
+      }
+      .banner small,
+      nav small {
+        font-size: 10px;
+      }
+      .name,
+      .under,
+      nav {
+        font-size: 12px !important;
+      }
+      .option {
+        padding: 5px;
+      }
+      .mini {
+        font-size: 11px;
+      }
+      .price {
+        font-size: 14px;
+      }
+    }
+
+    input,
+    textarea,
+    select {
+      font: inherit;
+      color: inherit;
+      display: block;
+      width: 100%;
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px solid #ced8d1;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+    details {
+      padding: 3px 0;
+      border-bottom: 1px solid #eee9df;
+    }
+    summary {
+      font-size: 14px;
+      font-weight: 600;
+      color: #17624e;
+    }
+    details p {
+      font-size: 14px;
+      padding: 5px;
+    }
+    .filters button {
+      padding: 7px;
+      font-size: 13px;
+    }
+    .filters {
+      margin: 8px 0;
+    }
+    #matches .item {
+      margin: 7px auto;
+      padding: 10px 14px;
+    }
+    #matches .row {
+      min-height: 40px;
+    }
+    .note p {
+      white-space: pre-wrap;
+    }
+    .visualRow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+      padding: 9px;
+      margin: 9px 0;
+      border: 1px solid #e1e2d8;
+      border-radius: 16px;
+      color: #233b32;
+      background: #fff;
+    }
+    .visualRow:hover,
+    .option:hover {
+      background: #fffdf7;
+      border-color: #69937b;
+    }
+    .visualRow small,
+    .peek {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .visualRow b {
+      display: block;
+      margin: 2px 0;
+      line-height: 1.45;
+    }
+    .peek {
+      color: #12614c;
+      font-weight: 700;
+    }
+    .thumb {
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 78px;
+      align-items: center;
+      background: #fcf4e6;
+      border-radius: 10px;
+      padding: 3px;
+      color: #844824;
+      font-size: 11px;
+    }
+    .thumb svg {
+      width: 44px;
+      height: 50px;
+    }
+    .demoTitle {
+      display: flex;
+      gap: 10px;
+      font-weight: bold;
+      align-items: center;
+      margin: 12px 0 6px;
+    }
+    .demoTitle small {
+      font-weight: 500;
+      font-size: 12px;
+      color: #547462;
+    }
+    #demo {
+      border: 1px solid #eadecb;
+      padding: 16px;
+      background: linear-gradient(125deg, #fffaf1, #fbefdc);
+      color: #623d24;
+      border-radius: 17px;
+      margin-bottom: 16px;
+    }
+    .scene,
+    .switches {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .scene {
+      margin: 10px 0 14px;
+    }
+    .scene strong {
+      font-size: clamp(16px, 4vw, 22px);
+    }
+    .scene svg {
+      width: 23%;
+      max-width: 86px;
+    }
+    .scene > div {
+      flex: 1;
+      font-size: 13px;
+    }
+    .switches {
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .switches button {
+      font-size: 14px;
+      flex: auto;
+      background: white;
+      color: #774425;
+      border: 1px solid #dfcbb5;
+    }
+    .switches button[aria-pressed="true"],
+    .switches button.light {
+      background: #75432a;
+      color: white;
+    }
+    @media (max-width: 360px) {
+      .visualRow {
+        gap: 8px;
+        padding: 6px;
+      }
+      .thumb {
+        flex-basis: 60px;
+      }
+      .switches button {
+        font-size: 12px;
+      }
+    }
+    .voice,
+    .desk {
+      background: #faf2e3;
+      padding: 16px;
+      border-radius: 16px;
+      margin: 14px 0;
+    }
+    .voice {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      color: #734227;
+    }
+    .voice svg {
+      width: 22%;
+      flex: none;
+    }
+    .voice p {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 4px 0;
+    }
+    .desk {
+      background:
+        repeating-linear-gradient(93deg, #f4e6cf55 0 2px, transparent 2px 16px),
+        linear-gradient(125deg, #f3e6d2, #e5c49a);
+      padding: clamp(10px, 3vw, 26px);
+    }
+    .paper {
+      background: #fffdf5;
+      color: #194b40;
+      padding: 5%;
+      font-size: clamp(13px, 2.4vw, 17px);
+      box-shadow: 0 4px 13px #77491e30;
+    }
+    .imprint {
+      font-size: 0.76em;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #ccc4a9;
+      padding-bottom: 0.6em;
+    }
+    .printTitle {
+      display: flex;
+      align-items: center;
+      gap: 6%;
+      font-family: serif;
+      padding: 0.6em 0;
+    }
+    .printTitle svg {
+      width: 23%;
+    }
+    .printTitle b {
+      font-size: 1.15em;
+    }
+    .printTitle div div {
+      font-size: 1.4em;
+      color: #964623;
+      font-weight: bold;
+    }
+    .instructions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75em;
+      border-top: 1px solid #ccc4a9;
+      padding-top: 0.8em;
+    }
+    .instructions b,
+    .instructions span {
+      display: block;
+      font-size: 0.88em;
+    }
+    .instructions i {
+      font: italic bold 1.15em Georgia;
+      color: #b65d29;
+      margin-right: 0.3em;
+    }
+    .steps .instructions {
+      display: block;
+      border: none;
+      padding: 0;
+    }
+    .steps .instructions > div {
+      padding: 0.6em 0;
+      border-top: 1px solid #ccc4a9;
+      display: flex;
+      gap: 5%;
+    }
+    .steps .instructions b {
+      width: 35%;
+      flex: none;
+      font-size: 1.05em;
+    }
+    .steps .printTitle svg {
+      width: 16%;
+    }
+    .steps .printTitle div div {
+      font: inherit;
+      color: #754728;
+    }
+    @media screen and (max-width: 480px) {
+      .instructions {
+        grid-template-columns: 1fr;
+        gap: 0.4em;
+      }
+      .printTitle div div {
+        font-size: 1.07em;
+      }
+      .steps .instructions > div {
+        display: block;
+      }
+      .steps .instructions b {
+        width: auto;
+      }
+      .steps .printTitle b {
+        font-size: 1em;
+      }
+    }
+    @page {
+      size: 148mm 105mm;
+      margin: 0;
+    }
+    @media print {
+      body:has(.paper) :is(header, footer, nav, article > :not(.desk)) {
+        display: none !important;
+      }
+      body:has(.paper),
+      body:has(.paper) :is(main, article, .desk) {
+        overflow: visible;
+        background: white;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+        border: 0;
+        max-width: none;
+      }
+      .paper {
+        box-shadow: none;
+        width: 148mm;
+        height: 105mm;
+        padding: 8mm;
+        font-size: 12pt;
+        print-color-adjust: exact;
+      }
+    }
+    .thumb {
+      padding: 9px 4px;
+    }
+    .thumb svg {
+      width: 62px;
+      height: 73px;
+    }
+    .visualRow:nth-of-type(2) .thumb {
+      background: #eef3df;
+    }
+    .visualRow:nth-of-type(3) .thumb {
+      background: #f9e5d6;
+    }
+    .visualRow {
+      margin: 12px 0;
+    }
+    .back {
+      padding: 0 0 12px;
+    }
+    .say {
+      margin: 16px 0;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .say .face {
+      flex: none;
+    }
+    .say .human {
+      background-position: 43% 32%;
+      background-size: 495% auto;
+    }
+    .say > div {
+      padding: 8px 14px 12px;
+      background: #f4f5ed;
+      border-radius: 0 15px 15px 15px;
+    }
+    .pick {
+      display: flex;
+      align-items: center;
+      text-align: left;
+      gap: 9px;
+      border: 1px solid #e3e3dc;
+      width: 100%;
+      margin: 8px 0;
+      padding: 13px;
+    }
+    .pick[aria-pressed="true"] {
+      background: #eff6ee;
+      border-color: #83ae95;
+    }
+    .pick small,
+    .line small {
+      margin-left: auto;
+      flex: none;
+    }
+    .pick span {
+      border-radius: 50%;
+      background: #eee;
+      color: #52675b;
+      min-width: 24px;
+      text-align: center;
+    }
+    .pick[aria-pressed="true"] span {
+      background: #24634e;
+      color: white;
+    }
+    .meter {
+      margin: 18px 0 10px;
+    }
+    .track {
+      height: 9px;
+      background: #ebece3;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .track div {
+      height: 100%;
+    }
+    .box p {
+      margin: 6px 0;
+    }
+    .switches button {
+      font-size: 13px;
+    }
+    .line {
+      display: flex;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid #e4e6dd;
+    }
+    .label {
+      display: block;
+      margin: 5px 0;
+    }
+    .primary {
+      margin-bottom: 9px;
+    }
+    @media (max-width: 360px) {
+      .thumb svg {
+        width: 48px;
+        height: 58px;
+      }
+      .thumb {
+        flex-basis: 54px;
+      }
+      .visualRow {
+        font-size: 13px;
+      }
+      .banner small {
+        font-size: 10px;
+      }
+      .banner b {
+        font-size: 15px;
+      }
+    }
+
+    #phase {
+      padding: 14px clamp(15px, 4vw, 25px);
+      background: #f6f9f3;
+      border-bottom: 1px solid #dfe6d9;
+    }
+    #phase .row {
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 14px;
+      color: #235847;
+    }
+    #phase details {
+      border: 0;
+      padding: 0;
+    }
+    #phase summary {
+      font-size: 12px;
+      padding: 5px 0;
+    }
+    #phase p {
+      font-size: 13px;
+      padding: 4px;
+      margin: 4px 0;
+    }
+    #phase .tag {
+      color: #805421;
+      background: #fcebcf;
+      border-radius: 20px;
+      padding: 3px 9px;
+      font-size: 12px;
+    }
+    #phase .topics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-top: 9px;
+    }
+    .topics span {
+      font-size: 13px;
+      text-align: center;
+      color: #617168;
+      border-radius: 9px;
+      padding: 7px 0;
+      background: #e8ede5;
+    }
+    .topics [aria-current] {
+      background: #20614d;
+      color: white;
+      font-weight: bold;
+    }
+    #phase .complete {
+      background: #dfefe2;
+      color: #235847;
+    }
+    .draftGoal {
+      display: flex;
+      gap: 9px;
+      background: #fbf5e9;
+      color: #5c4226;
+      border-radius: 14px;
+      padding: 12px;
+      align-items: center;
+      margin: 12px 0 18px;
+    }
+    .draftGoal svg {
+      width: 47px;
+      height: 55px;
+      flex: none;
+    }
+    .draftGoal small {
+      display: block;
+      color: #83562f;
+      font-size: 12px;
+    }
+    .draftGoal b {
+      font-size: 15px;
+    }
+    .pick small {
+      font-size: 12px;
+    }
+    .muted {
+      color: #5a6961;
+      font-size: 13px;
+    }
+    .back {
+      font-size: 13px;
+    }
+    @media (max-width: 360px) {
+      #phase .row {
+        font-size: 12px;
+      }
+      .topics span {
+        font-size: 12px;
+      }
+    }
+    .ticket {
+      border: 1px solid #dedfd4;
+      border-radius: 15px;
+      padding: 12px 14px;
+      margin: 10px 0;
+    }
+    .ticket .row {
+      justify-content: space-between;
+    }
+    .ticket .end {
+      white-space: nowrap;
+      font-weight: 600;
+      color: #22644e;
+    }
+    .ticket details {
+      border: none;
+      padding: 0;
+    }
+    .ticket summary {
+      font-weight: 500;
+      font-size: 13px;
+    }
+    .ticket p {
+      margin: 2px 0 8px;
+    }
+    .ticket .light {
+      padding: 7px 12px;
+      width: 100%;
+    }
+    .local {
+      font-size: 12px;
+      color: #236950;
+    }
+    .returnBtn {
+      font-size: 12px;
+      padding: 7px;
+    }
+    .event {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      border: 1px solid #e3e4dc;
+      background: white;
+      margin: 7px 0;
+      padding: 11px;
+      color: #253d34;
+    }
+    .event small {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      margin-top: 2px;
+    }
+    .event .end {
+      margin-left: auto;
+      color: #217258;
+    }
+    .day {
+      font-size: 12px;
+      background: #fdf1df;
+      color: #8c502a;
+      border-radius: 12px;
+      padding: 10px 6px;
+      white-space: nowrap;
+    }
+    .group {
+      color: #507264;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 17px 0 6px;
+    }
+    .where {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin: 6px 0;
+    }
+    .where small {
+      font-size: 11px;
+      flex: none;
+    }
+    #phase button {
+      padding: 0;
+      font-size: 13px;
+    }
+    #phase {
+      padding: 12px 16px 6px;
+    }
+    .chosen {
+      outline: 2px solid #286d56;
+    }
+    .metrics {
+      padding: 16px;
+      background: #fbf3e7;
+      border-radius: 16px;
+    }
+    .metrics div {
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .metrics div span {
+      display: inline-block;
+      height: 12px;
+      background: #ae612f;
+      border-radius: 5px;
+    }
+    .metrics div:first-of-type span {
+      background: #5b8a76;
+    }
+    h2 {
+      margin-top: 12px;
+      font-size: 16px;
+    }
+    h1 {
+      font-size: clamp(17px, 4vw, 21px);
+    }
+    .shop {
+      margin: 12px 0;
+    }
+    .shop button {
+      font-size: 13px;
+    }
+    .say {
+      font-size: 14px;
+    }
+    .mini .bag {
+      height: 64px;
+    }
+    .note div {
+      margin-top: 3px;
+    }
+    .pick {
+      font-size: 14px;
+    }
+    @media (max-width: 390px) {
+      .event b {
+        font-size: 13px;
+      }
+      .event {
+        padding: 9px;
+        gap: 7px;
+      }
+      .where {
+        flex-wrap: wrap;
+      }
+      .shop button {
+        padding: 9px 6px;
+      }
+    }
+    #reply,
+    #composer {
+      max-width: 668px;
+      margin: 12px auto;
+    }
+    #tips {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+    #tips button {
+      font-size: 13px;
+      padding: 6px 12px;
+      background: #fff;
+      border: 1px solid #dedfd5;
+      border-radius: 24px;
+    }
+    #tips button:hover {
+      background: #edf2e7;
+    }
+    form {
+      display: flex;
+      align-items: center;
+      border: 1px solid #d8ddd4;
+      border-radius: 26px;
+      background: white;
+      padding: 6px 8px 6px 16px;
+      box-shadow: 0 3px 14px #49331a08;
+    }
+    form:focus-within {
+      border-color: #4a8876;
+    }
+    form input {
+      border: 0;
+      padding: 4px;
+      margin: 0;
+      outline: none;
+      min-width: 0;
+      font-size: 16px;
+    }
+    form button {
+      background: #205e50;
+      color: white;
+      padding: 0;
+      width: 36px;
+      flex: none;
+      height: 36px;
+      line-height: 34px;
+      font-size: 22px;
+      border-radius: 50%;
+    }
+    form button:hover {
+      background: #173e32;
+    }
+    #reply:empty {
+      display: none;
+    }
+    .mine {
+      background: #e2ede6;
+      padding: 8px 14px;
+      margin-left: auto;
+      width: fit-content;
+      max-width: 88%;
+      border-radius: 18px 18px 3px 18px;
+      font-size: 14px;
+    }
+    .answer {
+      margin: 12px 0;
+      padding: 14px 16px;
+      border-radius: 4px 18px 18px;
+      background: white;
+      border: 1px solid #e1e2d8;
+    }
+    .answer p {
+      margin: 8px 0;
+    }
+    .answer .row,
+    .under {
+      justify-content: space-between;
+    }
+    .under {
+      display: flex;
+      align-items: center;
+    }
+    .answer button {
+      font-size: 13px;
+      padding: 7px;
+    }
+    .answer .close {
+      color: #60695e;
+    }
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 8px 0;
+    }
+    .compare div {
+      background: #fbf3e8;
+      border-radius: 10px;
+      padding: 10px;
+      color: #603b25;
+    }
+    .compare small {
+      display: block;
+    }
+    .shop {
+      margin: 10px 0;
+    }
+    .shop svg {
+      max-height: 85px;
+    }
+    .shop .scene {
+      margin: 0 0 10px;
+    }
+    .shop button {
+      font-size: 13px;
+    }
+    .option .mini .bag {
+      height: 64px;
+    }
+    .chosen {
+      border-color: #23654b;
+      background: #f4faf4;
+    }
+    .sub {
+      color: #677467;
+      font-size: 13px;
+    }
+    .note {
+      font-size: 14px;
+    }
+    .note p {
+      margin: 0;
+    }
+    .mini {
+      font-size: 13px;
+    }
+    .primary {
+      margin: 5px 0;
+    }
+    .compact {
+      font-size: 13px;
+      padding: 6px;
+    }
+    .rule {
+      margin: 10px 0;
+    }
+
+    #ask {
+      display: block;
+      margin: 8px auto 0;
+      font-size: 13px;
+      color: #356658;
+    }
+    .buy {
+      width: 100%;
+    }
+    .under .compact {
+      color: #547063;
+    }
+    .option .name {
+      font-size: clamp(12px, 3.3vw, 15px);
+    }
+    .option {
+      gap: 6px;
+    }
+    footer {
+      padding-top: 2px;
+    }
+  </style>
+  <header>
+    <span class="face"></span><b>Agentic Scrum</b
+    ><small>再注文のリファインメント</small>
+  </header>
+  <main><article aria-live="polite"></article></main>
+  <section id="reply" aria-live="polite"></section>
+  <button id="ask" onclick="toggleChat()"></button>
+  <section id="composer">
+    <div id="tips"></div>
+    <form>
+      <input
+        aria-label="質問"
+        maxlength="180"
+        autocomplete="off"
+        placeholder="気になったことを聞く"
+      /><button aria-label="送信する">↑</button>
+    </form>
+  </section>
+  <footer>チャット体験版 ・ 回答はサンプル</footer>
+  <script>
+    const b = (label, act, cls = "") =>
+      '<button class="' +
+      cls +
+      '" onclick="' +
+      act +
+      '">' +
+      label +
+      "</button>";
+    const bag =
+      '<svg width="91" height="108" viewBox="0 0 90 110"><ellipse cx="45" cy="100" rx="40" ry="6" fill="#dfc8aa"/><path fill="#bb8352" d="M17 7H75L84 98H6Z"/><path fill="#e1b784" d="M17 10H72L66 24L69 95H8L17 25Z"/><path fill="#cc9967" d="M14 6L76 4L74 17L14 19Z"/><rect x="19" y="33" width="43" height="48" rx="2" fill="#fff5db"/><path fill="#316351" d="M19 72L33 54L39 62L47 51L62 70V81H19Z"/><circle cx="34" cy="45" r="6" fill="#ed9750"/></svg>';
+    const esc = (x) =>
+      String(x ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    const $ = (sel) => document.querySelector(sel),
+      names = ["先に差額を見せる", "追加時に確認する"];
+    const key = "relay.quiet.demo2";
+    let mode = -1,
+      qty = 1,
+      cart = 0,
+      held = false,
+      result = null,
+      question = "",
+      pending = "",
+      persistent = true;
+    try {
+      result = JSON.parse(localStorage.getItem(key));
+    } catch {
+      persistent = false;
+    }
+    const banner =
+      '<div class="banner"><small>美咲が聞いたお客様の声</small><b>「同じ豆なら、<br>同じ値段だと…」</b></div>';
+    function save() {
+      try {
+        if (result) localStorage.setItem(key, JSON.stringify(result));
+        else localStorage.removeItem(key);
+      } catch {
+        persistent = false;
+      }
+    }
+    function rule(n) {
+      return n === 0
+        ? "カートに入れる前に、前回価格と今回価格の差を表示する。"
+        : "値上げ時だけ差額を表示し、追加を取り消せるようにする。";
+    }
+    const yen = (n) => "¥" + n.toLocaleString("ja-JP");
+    let stage = "start",
+      chosen = -1,
+      tried = [false, false],
+      chat = false;
+    function move(view) {
+      stage = view;
+      question = "";
+      chat = false;
+      render();
+      window.scrollTo(0, 0);
+    }
+    function change(n) {
+      mode = n;
+      cart = 0;
+      move("trial");
+    }
+    function toggleChat() {
+      chat = !chat;
+      question = "";
+      render();
+      if (chat) $("#composer").scrollIntoView({ block: "nearest" });
+      else window.scrollTo(0, 0);
+    }
+    function finish(hold) {
+      result = { hold, mode: chosen, qty, pending };
+      save();
+      move("done");
+    }
+    function undo() {
+      chosen = result.mode;
+      qty = result.qty;
+      pending = result.pending;
+      result = null;
+      save();
+      move(chosen < 0 ? "start" : "choose");
+    }
+    function testCart() {
+      cart = mode && cart === 0 ? 1 : 2;
+      tried[mode] = true;
+      render();
+    }
+    const primary = (t, fn) => b(t, fn, "primary");
+    const small = (t, fn) => b(t, fn, "compact");
+    function shop() {
+      const a = yen(qty * 1200),
+        diff = yen(qty * 100);
+      return (
+        '<div class="shop"><small>珈琲便り　/　注文デモ</small><div class="scene">' +
+        bag +
+        "<div>朝のブレンド　" +
+        qty +
+        "袋<br><strong>" +
+        a +
+        "</strong><br>" +
+        (mode
+          ? ""
+          : "<small>前回 " +
+            yen(qty * 1100) +
+            "</small> <em>＋" +
+            diff +
+            "</em>") +
+        "</div></div>" +
+        (cart === 2
+          ? "✓ カートに追加しました　" + b("やり直す", "cart=0;render()", "alt")
+          : cart === 1
+            ? "<p>前回より合計＋" +
+              diff +
+              "です。追加しますか？</p>" +
+              b("やめる", "cart=3;render()", "alt") +
+              " " +
+              b("追加する", "testCart()")
+            : cart === 3
+              ? "カートは空です。" + b("やり直す", "cart=0;render()", "alt")
+              : b("カートに追加してみる", "testCart()", "buy")) +
+        "</div>"
+      );
+    }
+    function render() {
+      let h = banner;
+      if (result) {
+        h +=
+          "<h1>" +
+          (result.hold ? "保留にしました" : "PBI #126 に反映しました") +
+          '</h1><div class="note">' +
+          (result.hold ? "条件は変えていません。" : rule(result.mode)) +
+          (result.pending ? "<p>未解決　" + esc(result.pending) + "</p>" : "") +
+          "</div>" +
+          b("元に戻す", "undo()");
+      } else if (stage === "trial") {
+        const next = tried[1 - mode]
+          ? primary("2案を比べて選ぶ →", "move('choose')")
+          : primary("もう一方の案を試す →", "change(1-mode)");
+        h +=
+          "<small>見本を試す　/　" +
+          (mode ? "B案" : "A案") +
+          "</small><h1>" +
+          names[mode] +
+          "</h1>" +
+          shop() +
+          (cart >= 2
+            ? "<p>" +
+              (mode
+                ? "値上げしたときだけ、追加の前に立ち止まれます。"
+                : "差額を見て、そのまま1回で追加できます。") +
+              "</p>" +
+              next
+            : "") +
+          '<div class="under">' +
+          small("← 2案に戻る", "move('start')") +
+          small("選ぶ画面へ", "move('choose')") +
+          "</div>";
+      } else {
+        const choose = stage === "choose";
+        h +=
+          "<h1>" +
+          (choose
+            ? "どちらをPBIに残しますか？"
+            : "100円の値上げ、いつ伝える？") +
+          "</h1><p>" +
+          (choose
+            ? "案を選ぶと、反映する条件を確認できます。"
+            : "見本を試すだけでは、PBIは変わりません。") +
+          '</p><div class="pairChoices">' +
+          names
+            .map((n, j) =>
+              b(
+                '<span class="mini">' +
+                  (j
+                    ? '<span class="mock">前回より＋¥100<div>追加しますか？</div></span>'
+                    : bag.replace("<svg", '<svg class="bag"') +
+                      '<span><small>前回 ¥1,100</small><span class="price">¥1,200</span><br><span class="dot">＋¥100</span></span>') +
+                  '</span><span class="name">' +
+                  (j ? "B" : "A") +
+                  "　" +
+                  n +
+                  "</span>" +
+                  (choose
+                    ? chosen === j
+                      ? "✓ 選択中"
+                      : "この案を選ぶ"
+                    : tried[j]
+                      ? "試しました ✓"
+                      : ""),
+                choose ? "chosen=" + j + ";render()" : "change(" + j + ")",
+                "option " + (choose && chosen === j ? "chosen" : ""),
+              ),
+            )
+            .join("") +
+          "</div>";
+        if (choose && chosen >= 0)
+          h +=
+            '<div class="note"><small>受け入れ条件の案</small><div>' +
+            rule(chosen) +
+            "</div></div>" +
+            primary("この条件をPBIに反映", "finish(false)");
+        if (!choose)
+          h += tried.every(Boolean)
+            ? primary("2案を比べて選ぶ →", "move('choose')")
+            : primary(
+                tried[0]
+                  ? "B案を試す →"
+                  : tried[1]
+                    ? "A案を試す →"
+                    : "2案を順に試す →",
+                "change(" + (tried[0] ? 1 : 0) + ")",
+              );
+        h +=
+          '<div class="under">' +
+          (choose
+            ? small("← 見本に戻る", "move('start')")
+            : small("試さずに選ぶ", "move('choose')")) +
+          small("今は保留", "finish(true)") +
+          "</div>";
+      }
+      if (pending && !result)
+        h +=
+          '<div class="note">次に相談　' +
+          esc(pending) +
+          b("外す", "pending='';render()") +
+          "</div>";
+      $("article").innerHTML = h;
+      $("#tips").innerHTML = ["2袋なら？", "違いは？", "値下げは？"]
+        .map((q) => b(q, "ask('" + q + "')"))
+        .join("");
+      $("#reply").innerHTML = question ? answer() : "";
+      $("#composer").hidden = !chat;
+      $("#ask").textContent = chat
+        ? "相談を閉じる　×"
+        : "気になることをチャットで聞く　↗";
+    }
+    function stageChoice() {
+      return stage === "choose" ? chosen : mode;
+    }
+    function globalMode() {
+      return mode;
+    }
+    function ask(q) {
+      question = q.trim();
+      if (!question) return;
+      render();
+      $("#reply").scrollIntoView({ block: "nearest" });
+    }
+    function dismiss() {
+      question = "";
+      chat = false;
+      render();
+      $("main").scrollIntoView({ block: "nearest" });
+    }
+    function answer() {
+      const mode = result
+        ? result.mode
+        : stage === "trial"
+          ? globalMode()
+          : stage === "choose"
+            ? chosen
+            : -1;
+      let q = question.normalize("NFKC"),
+        text = "",
+        act = "";
+      if (/2袋|二袋|複数|まとめ|合計|2つ/.test(q)) {
+        text =
+          '<div class="compare"><div><small>前回 × 2袋</small>¥2,200</div><div><small>今回 × 2袋</small>¥2,400</div></div>合計で200円の値上げです。';
+        if (!result)
+          act = b(
+            "2袋で試す",
+            "tried=[false,false];qty=2;change(Math.max(0,stageChoice()));window.scrollTo(0,0)",
+            "light",
+          );
+      } else if (/違い|比較|どっち|どちら|おすすめ/.test(q)) {
+        text =
+          '<div class="compare"><div><small>先に表示</small>操作は1回<br>見落とすかも</div><div><small>追加時に確認</small>値上げ時は2回<br>立ち止まれる</div></div>';
+      } else if (/値下|下が|安く/.test(q)) {
+        text =
+          mode === 1
+            ? "今の案では、値下げ時の確認は出ません。差額だけ見せる案も考えられます。"
+            : "値下げなら、前回との差額を「−¥100」と見せる案があります。条件にはまだ含めていません。";
+      } else if (/なぜ|なんで|理由|背景/.test(q)) {
+        text =
+          "同じ商品を注文するとき、値段も同じだと思い込んだお客様がいたからです。";
+      } else {
+        text =
+          "この質問への回答はデモにありません。" +
+          (result ? "" : "次にチームで相談する問いとして残せます。");
+      }
+      return (
+        '<div class="mine">' +
+        esc(question) +
+        '</div><div class="answer"><small>Relay　・　' +
+        (mode < 0 ? "2案を比較中" : names[mode]) +
+        "</small><div>" +
+        text +
+        '</div><div class="row wrap">' +
+        act +
+        (!result && !act
+          ? b("問いに残す", "pending=question;dismiss()", "light")
+          : "") +
+        b("閉じる", "dismiss()", "close") +
+        "</div></div>"
+      );
+    }
+    $("form").onsubmit = (e) => {
+      e.preventDefault();
+      const el = $("input");
+      const q = el.value;
+      el.value = "";
+      el.blur();
+      ask(q);
+    };
+    render();
+  </script>
+</html>

@@ -1,0 +1,1711 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Relay ｜ 一週間のスクラム</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f6f5ef;
+      color: #203c36;
+      font:
+        15px/1.65 system-ui,
+        "Hiragino Sans",
+        sans-serif;
+      margin: 0;
+      padding: 4vh 12px;
+      overflow-wrap: anywhere;
+    }
+    main,
+    footer {
+      max-width: 680px;
+      margin: auto;
+    }
+    main {
+      background: #fffefa;
+      box-shadow: 0 10px 40px #4534190d;
+      border: 1px solid #dedfd5;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    header,
+    nav,
+    .row,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header,
+    footer {
+      padding: 14px 22px;
+    }
+    header b {
+      font: bold 25px Georgia;
+      color: #17493e;
+    }
+    small,
+    footer,
+    summary {
+      color: #66746b;
+      font-size: 13px;
+    }
+    header small,
+    footer button,
+    .row .end {
+      margin-left: auto;
+    }
+    button {
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: #196550;
+      padding: 10px;
+      border-radius: 12px;
+      transition: background 0.15s;
+    }
+    button:hover {
+      background: #edf2e9;
+    }
+    button:active {
+      transform: translateY(1px);
+    }
+    nav {
+      border-bottom: 1px solid #e2e6dc;
+      padding: 0 18px;
+      gap: 0;
+    }
+    nav button {
+      flex: 1;
+      border-radius: 0;
+      border-bottom: 3px solid transparent;
+      color: #64726c;
+      padding: 9px 1px;
+    }
+    nav .on {
+      border-color: #206855;
+      color: #145845;
+    }
+    nav small {
+      margin-left: 5px;
+      font-size: 11px;
+    }
+    article {
+      padding: 24px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0 0 12px;
+    }
+    h1 {
+      font-size: 23px;
+      letter-spacing: -0.04em;
+      line-height: 1.45;
+    }
+    h2 {
+      font-size: 18px;
+    }
+    p {
+      color: #4d5f57;
+    }
+
+    .primary,
+    .primary:hover {
+      background: #17624e;
+      color: white;
+      padding: 13px 20px;
+      width: 100%;
+      margin-top: 12px;
+    }
+    .primary:hover {
+      background: #104737;
+    }
+    .light,
+    .selected {
+      background: #e6f1e8;
+    }
+    .box,
+    .item {
+      display: block;
+      border: 1px solid #dedfd4;
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      margin: 12px 0;
+      width: 100%;
+      text-align: left;
+    }
+    .item:after {
+      content: "›";
+      float: right;
+      font-size: 22px;
+      line-height: 1;
+    }
+    .item small {
+      display: block;
+      font-weight: 400;
+      margin-bottom: 3px;
+    }
+    .note {
+      background: #f5f3e9;
+      padding: 14px;
+      border-radius: 14px;
+      margin: 12px 0;
+    }
+    .note p:last-child {
+      margin-bottom: 0;
+    }
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .choices button {
+      border: 1px solid #d7ded2;
+      text-align: left;
+      padding: 14px;
+    }
+    .choices b {
+      display: block;
+      font-size: 16px;
+    }
+    .choices small {
+      display: block;
+      font-weight: 400;
+      margin: 5px 0;
+    }
+    .choices .selected {
+      border: 2px solid #236650;
+    }
+    .wrap {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .wrap button {
+      font-size: 14px;
+    }
+    .shop {
+      background: #fff9ee;
+      color: #543927;
+      border: 1px solid #e6d8c7;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 16px 0;
+    }
+    .shop button {
+      background: #704229;
+      color: white;
+      padding: 10px 14px;
+    }
+    .shop button.alt {
+      background: white;
+      color: #704229;
+      border: 1px solid #dbccbb;
+    }
+    .shop strong {
+      font-size: 22px;
+    }
+    .shop em {
+      font: 600 14px system-ui;
+      color: #b14118;
+      background: #ffe5cd;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+    .shop .row {
+      gap: 15px;
+    }
+    .shop .row + div {
+      margin-top: 14px;
+    }
+    .shop small {
+      color: #85593e;
+    }
+    .shop button:disabled {
+      opacity: 0.45;
+    }
+    summary {
+      cursor: pointer;
+      padding: 8px 0;
+    }
+    footer {
+      font-size: 12px;
+    }
+    footer button {
+      padding: 5px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #e8e6de;
+      margin: 18px 0;
+    }
+    @media (max-width: 540px) {
+      body {
+        padding: 10px 6px;
+        font-size: 14px;
+      }
+      article {
+        padding: 16px;
+      }
+      header,
+      footer {
+        padding: 10px 14px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+      nav {
+        padding: 0 6px;
+      }
+      .choices button,
+      .shop {
+        padding: 11px;
+      }
+      .choices b {
+        font-size: 14px;
+      }
+      .shop .row {
+        gap: 7px;
+      }
+      .shop button {
+        padding: 9px;
+      }
+      .shop svg {
+        width: 68px;
+      }
+      nav small {
+        margin-left: 3px;
+      }
+      .row {
+        gap: 5px;
+      }
+    }
+    .banner {
+      background: #fff3de;
+      position: relative;
+      isolation: isolate;
+      padding: 19px clamp(15px, 4vw, 25px);
+      min-height: 110px;
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .banner:after {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 49%;
+      background: url(table.png) center center/cover;
+      z-index: -1;
+      mask-image: linear-gradient(90deg, transparent, #000 33%);
+    }
+    .banner b {
+      color: #493224;
+      font:
+        700 21px/1.5 "Yu Mincho",
+        "Noto Serif CJK JP",
+        serif;
+      max-width: 57%;
+    }
+    .banner small {
+      color: #83502e;
+      margin-bottom: 6px;
+    }
+    .pairChoices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0 10px;
+    }
+    .option {
+      align-items: stretch;
+      flex-direction: column;
+      justify-content: start;
+      gap: 9px;
+      text-align: left;
+      padding: 12px;
+      border-radius: 15px;
+      min-width: 0;
+    }
+    .option:hover {
+      border-color: #17624e;
+    }
+    .option .name {
+      font-size: 15px;
+    }
+    .mini {
+      background: #fbf5eb;
+      border-radius: 10px;
+      padding: 14px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 118px;
+      color: #573926;
+    }
+    .mini .bag {
+      width: 64px;
+      height: 76px;
+    }
+    .price {
+      font: bold 21px/1.25 system-ui;
+    }
+    .mini small {
+      display: block;
+      font-size: 11px;
+      color: #765c44;
+      font-weight: 500;
+    }
+    .mock {
+      background: white;
+      padding: 11px;
+      border-radius: 9px;
+      box-shadow: 0 3px 10px #53311217;
+      text-align: center;
+    }
+    .mock div {
+      margin-top: 7px;
+      border-radius: 6px;
+      padding: 3px 12px;
+      background: #72452c;
+      color: white;
+      font-size: 11px;
+    }
+    @media (max-width: 510px) {
+      .pairChoices {
+        gap: 8px;
+      }
+      .option {
+        padding: 8px;
+        gap: 6px;
+      }
+      .option .name {
+        font-size: 13px;
+      }
+      .mini {
+        padding: 5px 3px;
+        gap: 2px;
+        height: 103px;
+        font-size: 12px;
+      }
+      .mini .bag {
+        width: 35px;
+      }
+      .price {
+        font-size: 16px;
+      }
+      .mock {
+        padding: 9px 4px;
+      }
+      .banner b {
+        font-size: 16px;
+      }
+      .banner:after {
+        left: 51%;
+        background-position: 54% center;
+      }
+      .banner {
+        min-height: 96px;
+      }
+    }
+    body {
+      background: #f7f7f3;
+      padding: clamp(10px, 3vw, 26px) 12px;
+      color: #253a31;
+    }
+    header,
+    main,
+    footer {
+      max-width: 668px;
+      margin: auto;
+    }
+    header {
+      padding: 0 4px 12px;
+      font-size: 14px;
+      font-weight: bold;
+      gap: 7px;
+    }
+    header b {
+      font: inherit;
+      color: inherit;
+    }
+    header small {
+      margin: 0;
+      font-size: 12px;
+    }
+    .face {
+      background: url(table.png) 56% 74% / 690% auto;
+      height: 32px;
+      width: 32px;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px white;
+    }
+    main {
+      border-radius: 21px;
+      background: white;
+      border-color: #e8e5db;
+      box-shadow: 0 6px 26px #624a2310;
+    }
+    article {
+      --pad: clamp(15px, 4vw, 25px);
+      padding: var(--pad);
+    }
+    .banner {
+      margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) var(--pad);
+    }
+    .banner small {
+      font-size: 12px;
+    }
+    h1 {
+      font-size: clamp(17px, 3.5vw, 21px);
+      margin-bottom: 6px;
+    }
+    h1 + p {
+      font-size: 13px;
+    }
+    .option {
+      display: flex;
+      border: 1px solid #dce0d6;
+      background: white;
+      font-size: 13px;
+    }
+    .name {
+      color: #253a31;
+    }
+    .mini {
+      width: 100%;
+    }
+    .mini small {
+      margin: 0;
+    }
+    .dot {
+      color: #bc4317;
+      font-size: 12px;
+    }
+    .under {
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .under button {
+      padding: 6px 3px;
+    }
+    .under button:last-child {
+      color: #687267;
+    }
+    nav {
+      border-top: 1px solid #e8e5db;
+      border-bottom: 0;
+      padding: 3px 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.35fr 0.95fr;
+      font-size: 13px;
+    }
+    nav button {
+      border: 0;
+      border-radius: 10px;
+    }
+    nav .on {
+      color: #136b56;
+      background: #eef5ef;
+    }
+    footer {
+      justify-content: center;
+      padding: 9px 0;
+      gap: 12px;
+    }
+    footer button {
+      margin: 0;
+    }
+    @media (max-width: 360px) {
+      .mini .bag {
+        width: 22px;
+      }
+      .mock div {
+        padding: 3px;
+      }
+      .banner b {
+        font-size: 14px;
+      }
+      .banner small,
+      nav small {
+        font-size: 10px;
+      }
+      .name,
+      .under,
+      nav {
+        font-size: 12px !important;
+      }
+      .option {
+        padding: 5px;
+      }
+      .mini {
+        font-size: 11px;
+      }
+      .price {
+        font-size: 14px;
+      }
+    }
+
+    input,
+    textarea,
+    select {
+      font: inherit;
+      color: inherit;
+      display: block;
+      width: 100%;
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px solid #ced8d1;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+    details {
+      padding: 3px 0;
+      border-bottom: 1px solid #eee9df;
+    }
+    summary {
+      font-size: 14px;
+      font-weight: 600;
+      color: #17624e;
+    }
+    details p {
+      font-size: 14px;
+      padding: 5px;
+    }
+    .filters button {
+      padding: 7px;
+      font-size: 13px;
+    }
+    .filters {
+      margin: 8px 0;
+    }
+    #matches .item {
+      margin: 7px auto;
+      padding: 10px 14px;
+    }
+    #matches .row {
+      min-height: 40px;
+    }
+    .note p {
+      white-space: pre-wrap;
+    }
+    .visualRow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+      padding: 9px;
+      margin: 9px 0;
+      border: 1px solid #e1e2d8;
+      border-radius: 16px;
+      color: #233b32;
+      background: #fff;
+    }
+    .visualRow:hover,
+    .option:hover {
+      background: #fffdf7;
+      border-color: #69937b;
+    }
+    .visualRow small,
+    .peek {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .visualRow b {
+      display: block;
+      margin: 2px 0;
+      line-height: 1.45;
+    }
+    .peek {
+      color: #12614c;
+      font-weight: 700;
+    }
+    .thumb {
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 78px;
+      align-items: center;
+      background: #fcf4e6;
+      border-radius: 10px;
+      padding: 3px;
+      color: #844824;
+      font-size: 11px;
+    }
+    .thumb svg {
+      width: 44px;
+      height: 50px;
+    }
+    .demoTitle {
+      display: flex;
+      gap: 10px;
+      font-weight: bold;
+      align-items: center;
+      margin: 12px 0 6px;
+    }
+    .demoTitle small {
+      font-weight: 500;
+      font-size: 12px;
+      color: #547462;
+    }
+    #demo {
+      border: 1px solid #eadecb;
+      padding: 16px;
+      background: linear-gradient(125deg, #fffaf1, #fbefdc);
+      color: #623d24;
+      border-radius: 17px;
+      margin-bottom: 16px;
+    }
+    .scene,
+    .switches {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .scene {
+      margin: 10px 0 14px;
+    }
+    .scene strong {
+      font-size: clamp(16px, 4vw, 22px);
+    }
+    .scene svg {
+      width: 23%;
+      max-width: 86px;
+    }
+    .scene > div {
+      flex: 1;
+      font-size: 13px;
+    }
+    .switches {
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .switches button {
+      font-size: 14px;
+      flex: auto;
+      background: white;
+      color: #774425;
+      border: 1px solid #dfcbb5;
+    }
+    .switches button[aria-pressed="true"],
+    .switches button.light {
+      background: #75432a;
+      color: white;
+    }
+    @media (max-width: 360px) {
+      .visualRow {
+        gap: 8px;
+        padding: 6px;
+      }
+      .thumb {
+        flex-basis: 60px;
+      }
+      .switches button {
+        font-size: 12px;
+      }
+    }
+    .voice,
+    .desk {
+      background: #faf2e3;
+      padding: 16px;
+      border-radius: 16px;
+      margin: 14px 0;
+    }
+    .voice {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      color: #734227;
+    }
+    .voice svg {
+      width: 22%;
+      flex: none;
+    }
+    .voice p {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 4px 0;
+    }
+    .desk {
+      background:
+        repeating-linear-gradient(93deg, #f4e6cf55 0 2px, transparent 2px 16px),
+        linear-gradient(125deg, #f3e6d2, #e5c49a);
+      padding: clamp(10px, 3vw, 26px);
+    }
+    .paper {
+      background: #fffdf5;
+      color: #194b40;
+      padding: 5%;
+      font-size: clamp(13px, 2.4vw, 17px);
+      box-shadow: 0 4px 13px #77491e30;
+    }
+    .imprint {
+      font-size: 0.76em;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #ccc4a9;
+      padding-bottom: 0.6em;
+    }
+    .printTitle {
+      display: flex;
+      align-items: center;
+      gap: 6%;
+      font-family: serif;
+      padding: 0.6em 0;
+    }
+    .printTitle svg {
+      width: 23%;
+    }
+    .printTitle b {
+      font-size: 1.15em;
+    }
+    .printTitle div div {
+      font-size: 1.4em;
+      color: #964623;
+      font-weight: bold;
+    }
+    .instructions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75em;
+      border-top: 1px solid #ccc4a9;
+      padding-top: 0.8em;
+    }
+    .instructions b,
+    .instructions span {
+      display: block;
+      font-size: 0.88em;
+    }
+    .instructions i {
+      font: italic bold 1.15em Georgia;
+      color: #b65d29;
+      margin-right: 0.3em;
+    }
+    .steps .instructions {
+      display: block;
+      border: none;
+      padding: 0;
+    }
+    .steps .instructions > div {
+      padding: 0.6em 0;
+      border-top: 1px solid #ccc4a9;
+      display: flex;
+      gap: 5%;
+    }
+    .steps .instructions b {
+      width: 35%;
+      flex: none;
+      font-size: 1.05em;
+    }
+    .steps .printTitle svg {
+      width: 16%;
+    }
+    .steps .printTitle div div {
+      font: inherit;
+      color: #754728;
+    }
+    @media screen and (max-width: 480px) {
+      .instructions {
+        grid-template-columns: 1fr;
+        gap: 0.4em;
+      }
+      .printTitle div div {
+        font-size: 1.07em;
+      }
+      .steps .instructions > div {
+        display: block;
+      }
+      .steps .instructions b {
+        width: auto;
+      }
+      .steps .printTitle b {
+        font-size: 1em;
+      }
+    }
+    @page {
+      size: 148mm 105mm;
+      margin: 0;
+    }
+    @media print {
+      body:has(.paper) :is(header, footer, nav, article > :not(.desk)) {
+        display: none !important;
+      }
+      body:has(.paper),
+      body:has(.paper) :is(main, article, .desk) {
+        overflow: visible;
+        background: white;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+        border: 0;
+        max-width: none;
+      }
+      .paper {
+        box-shadow: none;
+        width: 148mm;
+        height: 105mm;
+        padding: 8mm;
+        font-size: 12pt;
+        print-color-adjust: exact;
+      }
+    }
+    .thumb {
+      padding: 9px 4px;
+    }
+    .thumb svg {
+      width: 62px;
+      height: 73px;
+    }
+    .visualRow:nth-of-type(2) .thumb {
+      background: #eef3df;
+    }
+    .visualRow:nth-of-type(3) .thumb {
+      background: #f9e5d6;
+    }
+    .visualRow {
+      margin: 12px 0;
+    }
+    .back {
+      padding: 0 0 12px;
+    }
+    .say {
+      margin: 16px 0;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .say .face {
+      flex: none;
+    }
+    .say .human {
+      background-position: 43% 32%;
+      background-size: 495% auto;
+    }
+    .say > div {
+      padding: 8px 14px 12px;
+      background: #f4f5ed;
+      border-radius: 0 15px 15px 15px;
+    }
+    .pick {
+      display: flex;
+      align-items: center;
+      text-align: left;
+      gap: 9px;
+      border: 1px solid #e3e3dc;
+      width: 100%;
+      margin: 8px 0;
+      padding: 13px;
+    }
+    .pick[aria-pressed="true"] {
+      background: #eff6ee;
+      border-color: #83ae95;
+    }
+    .pick small,
+    .line small {
+      margin-left: auto;
+      flex: none;
+    }
+    .pick span {
+      border-radius: 50%;
+      background: #eee;
+      color: #52675b;
+      min-width: 24px;
+      text-align: center;
+    }
+    .pick[aria-pressed="true"] span {
+      background: #24634e;
+      color: white;
+    }
+    .meter {
+      margin: 18px 0 10px;
+    }
+    .track {
+      height: 9px;
+      background: #ebece3;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .track div {
+      height: 100%;
+    }
+    .box p {
+      margin: 6px 0;
+    }
+    .switches button {
+      font-size: 13px;
+    }
+    .line {
+      display: flex;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid #e4e6dd;
+    }
+    .label {
+      display: block;
+      margin: 5px 0;
+    }
+    .primary {
+      margin-bottom: 9px;
+    }
+    @media (max-width: 360px) {
+      .thumb svg {
+        width: 48px;
+        height: 58px;
+      }
+      .thumb {
+        flex-basis: 54px;
+      }
+      .visualRow {
+        font-size: 13px;
+      }
+      .banner small {
+        font-size: 10px;
+      }
+      .banner b {
+        font-size: 15px;
+      }
+    }
+
+    #phase {
+      padding: 14px clamp(15px, 4vw, 25px);
+      background: #f6f9f3;
+      border-bottom: 1px solid #dfe6d9;
+    }
+    #phase .row {
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 14px;
+      color: #235847;
+    }
+    #phase details {
+      border: 0;
+      padding: 0;
+    }
+    #phase summary {
+      font-size: 12px;
+      padding: 5px 0;
+    }
+    #phase p {
+      font-size: 13px;
+      padding: 4px;
+      margin: 4px 0;
+    }
+    #phase .tag {
+      color: #805421;
+      background: #fcebcf;
+      border-radius: 20px;
+      padding: 3px 9px;
+      font-size: 12px;
+    }
+    #phase .topics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-top: 9px;
+    }
+    .topics span {
+      font-size: 13px;
+      text-align: center;
+      color: #617168;
+      border-radius: 9px;
+      padding: 7px 0;
+      background: #e8ede5;
+    }
+    .topics [aria-current] {
+      background: #20614d;
+      color: white;
+      font-weight: bold;
+    }
+    #phase .complete {
+      background: #dfefe2;
+      color: #235847;
+    }
+    .draftGoal {
+      display: flex;
+      gap: 9px;
+      background: #fbf5e9;
+      color: #5c4226;
+      border-radius: 14px;
+      padding: 12px;
+      align-items: center;
+      margin: 12px 0 18px;
+    }
+    .draftGoal svg {
+      width: 47px;
+      height: 55px;
+      flex: none;
+    }
+    .draftGoal small {
+      display: block;
+      color: #83562f;
+      font-size: 12px;
+    }
+    .draftGoal b {
+      font-size: 15px;
+    }
+    .pick small {
+      font-size: 12px;
+    }
+    .muted {
+      color: #5a6961;
+      font-size: 13px;
+    }
+    .back {
+      font-size: 13px;
+    }
+    @media (max-width: 360px) {
+      #phase .row {
+        font-size: 12px;
+      }
+      .topics span {
+        font-size: 12px;
+      }
+    }
+    .ticket {
+      border: 1px solid #dedfd4;
+      border-radius: 15px;
+      padding: 12px 14px;
+      margin: 10px 0;
+    }
+    .ticket .row {
+      justify-content: space-between;
+    }
+    .ticket .end {
+      white-space: nowrap;
+      font-weight: 600;
+      color: #22644e;
+    }
+    .ticket details {
+      border: none;
+      padding: 0;
+    }
+    .ticket summary {
+      font-weight: 500;
+      font-size: 13px;
+    }
+    .ticket p {
+      margin: 2px 0 8px;
+    }
+    .ticket .light {
+      padding: 7px 12px;
+      width: 100%;
+    }
+    .local {
+      font-size: 12px;
+      color: #236950;
+    }
+    .returnBtn {
+      font-size: 12px;
+      padding: 7px;
+    }
+    .event {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      border: 1px solid #e3e4dc;
+      background: white;
+      margin: 7px 0;
+      padding: 11px;
+      color: #253d34;
+    }
+    .event small {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      margin-top: 2px;
+    }
+    .event .end {
+      margin-left: auto;
+      color: #217258;
+    }
+    .day {
+      font-size: 12px;
+      background: #fdf1df;
+      color: #8c502a;
+      border-radius: 12px;
+      padding: 10px 6px;
+      white-space: nowrap;
+    }
+    .group {
+      color: #507264;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 17px 0 6px;
+    }
+    .where {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin: 6px 0;
+    }
+    .where small {
+      font-size: 11px;
+      flex: none;
+    }
+    #phase button {
+      padding: 0;
+      font-size: 13px;
+    }
+    #phase {
+      padding: 12px 16px 6px;
+    }
+    .chosen {
+      outline: 2px solid #286d56;
+    }
+    .metrics {
+      padding: 16px;
+      background: #fbf3e7;
+      border-radius: 16px;
+    }
+    .metrics div {
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .metrics div span {
+      display: inline-block;
+      height: 12px;
+      background: #ae612f;
+      border-radius: 5px;
+    }
+    .metrics div:first-of-type span {
+      background: #5b8a76;
+    }
+    h2 {
+      margin-top: 12px;
+      font-size: 16px;
+    }
+    h1 {
+      font-size: clamp(17px, 4vw, 21px);
+    }
+    .shop {
+      margin: 12px 0;
+    }
+    .shop button {
+      font-size: 13px;
+    }
+    .say {
+      font-size: 14px;
+    }
+    .mini .bag {
+      height: 64px;
+    }
+    .note div {
+      margin-top: 3px;
+    }
+    .pick {
+      font-size: 14px;
+    }
+    @media (max-width: 390px) {
+      .event b {
+        font-size: 13px;
+      }
+      .event {
+        padding: 9px;
+        gap: 7px;
+      }
+      .where {
+        flex-wrap: wrap;
+      }
+      .shop button {
+        padding: 9px 6px;
+      }
+    }
+  </style>
+  <header>
+    <span class="face"></span><b>Agentic Scrum</b
+    ><small>珈琲便り　/　一週間</small>
+  </header>
+  <main>
+    <section id="phase" aria-label="現在の活動"></section>
+    <article aria-live="polite"></article>
+  </main>
+  <footer>
+    <span id="status">MCP Apps 体験版 · この端末のみ</span
+    ><button onclick="resetDemo()">最初から</button>
+  </footer>
+  <script>
+    const b = (label, act, cls = "") =>
+      '<button class="' +
+      cls +
+      '" onclick="' +
+      act +
+      '">' +
+      label +
+      "</button>";
+    const bag =
+      '<svg width="91" height="108" viewBox="0 0 90 110"><ellipse cx="45" cy="100" rx="40" ry="6" fill="#dfc8aa"/><path fill="#bb8352" d="M17 7H75L84 98H6Z"/><path fill="#e1b784" d="M17 10H72L66 24L69 95H8L17 25Z"/><path fill="#cc9967" d="M14 6L76 4L74 17L14 19Z"/><rect x="19" y="33" width="43" height="48" rx="2" fill="#fff5db"/><path fill="#316351" d="M19 72L33 54L39 62L47 51L62 70V81H19Z"/><circle cx="34" cy="45" r="6" fill="#ed9750"/></svg>';
+    const esc = (x) =>
+      String(x ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    const chapters = [
+      ["随時", "リファインメント", "何に困っている？", "継続的な活動"],
+      [
+        "月曜",
+        "スプリントプランニング",
+        "今週、何を届ける？",
+        "スクラムイベント",
+      ],
+      ["月曜", "共有TODO", "自分のPCで仕事を取る", "日々の作業"],
+      [
+        "毎日",
+        "デイリースクラム",
+        "火曜の例　ゴールに向けて計画を調整",
+        "スクラムイベント",
+      ],
+      [
+        "木曜",
+        "チームの品質確認",
+        "実際に注文して完成の定義を確かめる",
+        "日々の作業",
+      ],
+      [
+        "金曜",
+        "スプリントレビュー",
+        "お客様と試して、次の価値を探る",
+        "スクラムイベント",
+      ],
+      [
+        "金曜",
+        "スプリントレトロスペクティブ",
+        "手戻りから次の改善を考える",
+        "スクラムイベント",
+      ],
+    ];
+    const titles = ["先に差額を見せる", "追加時に確認する"];
+    const rules = [
+      "前回と今回の価格、差額を注文前に並べて表示する",
+      "値上げした時だけ追加前に差額を知らせ、取り消せるようにする",
+    ];
+    const goals = [
+      "価格の変化に納得して再注文できる",
+      "いつもの豆を安心して買える",
+    ];
+    const daily = [
+      "過去の価格がない場合の表示を先に直す",
+      "チームで履歴のない注文を再現し、直し方を決める",
+    ];
+    const voices = [
+      "2袋だと、合計でいくら高くなるの？",
+      "値下がりしたときも教えてほしいな。",
+    ];
+    const nextReq = [
+      "複数買うときの合計差額を知りたい",
+      "値下がりにも気づきたい",
+    ];
+    const experiments = [
+      "Skills に「履歴なし」の具体例を加える",
+      "レビュー担当の Agent に前提条件の抜けを探してもらう",
+    ];
+    const blank = () => ({ results: [], notes: {} });
+    const starter = [0, 0, 1, 0, 1, 0, 0],
+      storeKey = "relay.event.week.1";
+    let state = blank(),
+      screen = -1,
+      pick = -1,
+      cart = 0,
+      quantity = 1,
+      unknown = false,
+      fix = false,
+      standalone = false,
+      saved = true;
+    const root = document.querySelector("article"),
+      phase = document.querySelector("#phase");
+    try {
+      state = JSON.parse(localStorage.getItem(storeKey)) || state;
+    } catch {
+      saved = false;
+    }
+    function save() {
+      if (!standalone)
+        try {
+          localStorage.setItem(storeKey, JSON.stringify(state));
+        } catch {
+          saved = false;
+        }
+    }
+    const button = (text, act) => b(text, act, "primary");
+    const fold = (text, body) =>
+      "<details><summary>" + text + "</summary>" + body + "</details>";
+    const say = (name, text) =>
+      '<div class="say"><span class="face ' +
+      (name === "Relay" ? "" : "human") +
+      '"></span><div><small>' +
+      name +
+      "</small><div>" +
+      text +
+      "</div></div></div>";
+    const card = (label, text) =>
+      '<div class="note"><small>' +
+      label +
+      "</small><div><b>" +
+      text +
+      "</b></div></div>";
+    function select(labels) {
+      return labels
+        .map(
+          (v, k) =>
+            '<button class="pick" aria-pressed="' +
+            (pick === k) +
+            '" onclick="pick=' +
+            k +
+            ';cart=0;render()"><span>' +
+            (pick === k ? "✓" : "＋") +
+            "</span>" +
+            v +
+            "</button>",
+        )
+        .join("");
+    }
+    function entry(k) {
+      const [day, name, question, kind] = chapters[k];
+      return (
+        '<button class="event" onclick="openScene(' +
+        k +
+        ')"><span class="day">' +
+        day +
+        "</span><span><b>" +
+        name +
+        "</b><small>" +
+        question +
+        '</small></span><span class="end">' +
+        (state.results.length > k ? "✓" : "→") +
+        "</span></button>"
+      );
+    }
+    let original;
+    function openScene(k) {
+      if (k >= 0 && state.results.length < k && !standalone) {
+        original = state;
+        standalone = true;
+        state = {
+          ...blank(),
+          results: state.results.concat(starter.slice(state.results.length, k)),
+        };
+      }
+      if (k === -1 && standalone) {
+        state = original;
+        standalone = false;
+      }
+      screen = k;
+      pick = state.results[k] ?? -1;
+      cart = 0;
+      quantity = 1;
+      unknown = false;
+      fix = false;
+      render();
+      window.scrollTo(0, 0);
+    }
+    function decide(value) {
+      if (
+        screen < state.results.length - 1 &&
+        state.results[screen] !== value &&
+        !confirm(
+          "この判断を変えると、それ以降の場面をやり直します。続けますか？",
+        )
+      )
+        return;
+      if (state.results[screen] !== value)
+        state.results.splice(screen, Infinity, value);
+      save();
+      openScene(screen + 1);
+    }
+    function resetDemo() {
+      if (confirm("この一週間のデモを最初からやり直しますか？")) {
+        standalone = false;
+        state = blank();
+        save();
+        openScene(-1);
+      }
+    }
+    function shop(mode, actual = false) {
+      const warn = mode === 1 && !unknown;
+      return (
+        '<div class="shop"><small>珈琲便り　/　' +
+        (actual ? "今週の成果物" : "完成イメージ") +
+        '</small><div class="scene">' +
+        bag +
+        "<div>朝のブレンド　200g<br><strong>¥1,200</strong><br>" +
+        (unknown
+          ? "<small>前回の価格は不明です</small>"
+          : mode === 0
+            ? "<small>前回 ¥1,100</small> <em>＋¥100</em>"
+            : "") +
+        "</div></div>" +
+        (cart === 2
+          ? "✓ " +
+            quantity +
+            "袋を追加しました　" +
+            b("やり直す", "cart=0;render()", "alt")
+          : cart === 1
+            ? "<p>1袋あたり前回より100円高くなりました。追加しますか？</p>" +
+              b("戻る", "cart=0;render()", "alt") +
+              " " +
+              b("追加する", "cart=2;render()")
+            : (actual
+                ? b(
+                    quantity === 1 ? "2袋にする" : "1袋に戻す",
+                    "quantity=3-quantity;render()",
+                    "alt",
+                  ) + "　"
+                : "") +
+              b(
+                "¥" + (1200 * quantity).toLocaleString("ja-JP") + " で再注文",
+                "cart=" + (warn ? 1 : 2) + ";render()",
+              )) +
+        "</div>"
+      );
+    }
+    function render() {
+      const r = state.results,
+        n = screen,
+        mode = r[0] ?? 0,
+        goal = goals[r[1] ?? 0];
+      const summary = [
+        titles[mode],
+        goal,
+        "PBI #126 をこのPCでプル",
+        daily[r[3]],
+        "完成の定義を確認済み",
+        nextReq[r[5]],
+        experiments[r[6]],
+      ];
+      document.querySelector("#status").textContent =
+        "架空のチーム ・ " +
+        (standalone
+          ? "単独体験／保存なし"
+          : saved
+            ? "ブラウザ内のみ"
+            : "保存なし");
+      phase.hidden = n < 0;
+      let h = "";
+      if (n < 0) {
+        h =
+          '<div class="banner"><small>珈琲便り　/　Sprint 13</small><b>一杯のコーヒーと<br>チームの一週間。</b></div><h1>「同じ豆なら、同じ値段だと思ってた」</h1><p>この声から生まれたPBIを、チームの一員として追ってみよう。</p>' +
+          button(
+            r.length === 7
+              ? "一週間の記録を見る"
+              : r.length
+                ? "続きから　" + chapters[r.length][1]
+                : "リファインメントから体験する　→",
+            "openScene(" + r.length + ")",
+          ) +
+          "<h2>場面を選んで体験する</h2><small>途中から開くと、前の場面には回答例が入ります。</small>" +
+          '<div class="group">随時　・　次の仕事を具体化</div>' +
+          entry(0) +
+          '<div class="group">スプリント　・　月曜から金曜のイベント</div>' +
+          [1, 3, 5, 6].map(entry).join("") +
+          '<div class="group">イベントの合間の作業</div>' +
+          entry(2) +
+          entry(4) +
+          fold(
+            "スプリントとリファインメントの関係",
+            "<p>スプリントは他の4つのイベントと日々の作業を含むイベントです。リファインメントは必要なときに続ける活動です。ここでは前週に始めて、レビューで見つかった次の要求に戻ります。</p>",
+          );
+      } else {
+        phase.innerHTML =
+          '<div class="row">' +
+          b("← 一週間", "openScene(-1)") +
+          "<small>" +
+          (standalone
+            ? "単独体験 ・ 回答例あり"
+            : n === 0
+              ? "前週の木曜 ・ 随時"
+              : n === 7
+                ? "一週間の記録"
+                : "Sprint 13 ・ " + (n === 3 ? "火曜の例" : chapters[n][0])) +
+          "</small></div>" +
+          (n < 7
+            ? '<div class="where"><b>' +
+              chapters[n][1] +
+              "</b><small>" +
+              chapters[n][3] +
+              "</small></div>"
+            : "");
+        const done = (label, v = pick) => button(label, "decide(" + v + ")");
+        if (n === 0) {
+          h =
+            '<div class="banner"><small>美咲が聞いたお客様の声</small><b>「同じ豆なら、<br>同じ値段だと…」</b></div><h1>100円の値上げ、いつ伝える？</h1><p>チームで2案を試して、PBIの受け入れ条件を具体化します。</p><div class="pairChoices">' +
+            titles
+              .map((title, k) =>
+                b(
+                  '<span class="mini">' +
+                    (k
+                      ? '<span class="mock">前回より＋¥100<div>追加しますか？</div></span>'
+                      : bag.replace("<svg", '<svg class="bag"') +
+                        "<span>¥1,200<br>＋¥100</span>") +
+                    '</span><span class="name">' +
+                    title +
+                    "</span>試してみる →",
+                  "pick=" + k + ";cart=0;render()",
+                  "option " + (pick === k ? "chosen" : ""),
+                ),
+              )
+              .join("") +
+            "</div>" +
+            (pick < 0
+              ? say(
+                  "Relay",
+                  "どちらが買い物の流れを邪魔せず、変化に気づけそうですか？",
+                )
+              : shop(pick) +
+                card("PBI #126　受け入れ条件の案", rules[pick]) +
+                done("条件を残してプランニングへ")) +
+            fold(
+              "なぜここで話すの？",
+              "<p>目的は、次に選べるくらいPBIを具体的にすること。いつ取り組むかはまだ決めません。スプリント中も随時戻れます。</p>",
+            );
+        } else if (n === 1) {
+          h =
+            "<h1>今週、どんな変化を届けたい？</h1><p>スクラムチームでゴールを相談し、開発者がPOと取り組む内容を選びます。</p>" +
+            select(goals) +
+            card("取り込むPBI案　#126　" + titles[mode], rules[mode]) +
+            fold(
+              "実現方法と確認ポイント",
+              "<p>購入履歴と現在価格を照合します。チームで値上げ時と価格据え置き時の動作を確認します。</p>",
+            ) +
+            (pick >= 0
+              ? done("合意して #126 を共有TODOへ")
+              : say("Relay", "まずゴール案を選んでみましょう。")) +
+            b("条件を練り直す", "openScene(0)");
+        } else if (n === 2) {
+          h =
+            "<h1>手が空いたら、1件プル。</h1>" +
+            card("スプリントゴール", goal) +
+            '<div class="ticket"><small>共有TODO　・　未着手</small><h2>#126　' +
+            titles[mode] +
+            "</h2><p>" +
+            rules[mode] +
+            "</p>" +
+            (pick < 0
+              ? button("このPCでプル", "pick=1;render()")
+              : "<b>進行中　・　このPCのスレッド #126</b>") +
+            "</div>" +
+            (pick < 0
+              ? ""
+              : say(
+                  "Relay",
+                  "履歴がない注文で、差額が正しく計算できません。明日のデイリーで相談しましょう。",
+                ) + done("火曜のデイリーへ"));
+        } else if (n === 3) {
+          h =
+            "<h1>今日、何を変えようか？</h1><p>開発者がゴールへの進み具合を確かめ、今日の計画を調整します。</p>" +
+            card("スプリントゴール", goal) +
+            say(
+              "蓮",
+              "移行前の注文に価格がなくて、差額が＋1,200円と出てしまう。これだと安心して買えないよね。",
+            ) +
+            select(daily) +
+            (pick < 0
+              ? ""
+              : card(
+                  "今日の計画",
+                  daily[pick] + "。価格不明時は差額を表示しない。",
+                ) + done("計画を更新して木曜へ")) +
+            fold(
+              "ほかの日のデイリーは？",
+              "<p>デイリースクラムはスプリント中の各稼働日に行う15分のイベントです。この物語では火曜日を代表例にしています。</p>",
+            );
+        } else if (n === 4) {
+          h =
+            "<h1>価格がない注文も試そう。</h1>" +
+            card("火曜に決めたこと", daily[r[3]]) +
+            '<div class="switches">' +
+            ["履歴あり", "価格不明"]
+              .map(
+                (x, j) =>
+                  '<button aria-pressed="' +
+                  (unknown === !!j) +
+                  '" onclick="unknown=' +
+                  !!j +
+                  ';cart=0;render()">' +
+                  x +
+                  "</button>",
+              )
+              .join("") +
+            "</div>" +
+            shop(mode, true) +
+            fold(
+              "チームの完成の定義と確認結果",
+              "<p>デモ上では、コードレビュー・回帰テスト・キーボード操作の確認が完了。個別条件は「" +
+                rules[mode] +
+                "」。履歴の価格が不明なら差額を出しません。</p>",
+            ) +
+            (unknown
+              ? done("動作と完成の定義を確認してレビューへ", 1)
+              : say(
+                  "Relay",
+                  "「価格不明」に切り替えて、誤った差額が消えたか確認してください。",
+                ));
+        } else if (n === 5) {
+          h =
+            "<h1>お客様と一緒に使ってみる。</h1><p>スクラムチームと関係者で成果を試し、次に必要な変化を探ります。</p>" +
+            card("スプリントゴール", goal) +
+            shop(mode, true) +
+            say("お客様", voices[quantity === 2 ? 0 : 1]) +
+            "<b>次に深掘りしたい声は？</b>" +
+            select(nextReq) +
+            (pick < 0 ? "" : done("要求として残し、振り返りへ"));
+        } else if (n === 6) {
+          h =
+            '<h1>手戻りを減らすには？</h1><p>スクラムチームで仕事の進め方を振り返り、次に試す改善を選びます。</p><div class="metrics"><small>レビュー後の手直し件数　/　架空の記録</small><div>前週　<span style="width:26%"></span> 2件</div><div>今週　<span style="width:65%"></span> 5件</div></div>' +
+            say(
+              "Relay",
+              "5件のうち3件はデータが欠けた場合の見落としでした。件数だけで原因は決められません。どこから試しますか？",
+            ) +
+            select(experiments) +
+            (pick < 0
+              ? ""
+              : card(
+                  "次のスプリントで確かめること",
+                  "履歴の欠損に関する手直しの割合を比較する。",
+                ) + done("改善を一つ残して一週間を振り返る"));
+        } else {
+          h =
+            '<div class="banner"><small>金曜日　/　今週の記録</small><b>次の問いが、<br>見つかりました。</b></div>' +
+            card("次の要求", nextReq[r[5]]) +
+            card("次の改善実験", experiments[r[6]]) +
+            r
+              .map((v, j) =>
+                b(
+                  "<small>" + chapters[j][1] + "</small>" + summary[j],
+                  "openScene(" + j + ")",
+                  "item",
+                ),
+              )
+              .join("") +
+            b("一週間の一覧へ", "openScene(-1)", "light");
+        }
+        if (n < 7)
+          h += fold(
+            "自分の考えを残す",
+            '<textarea maxlength="300" aria-label="自分の考え" placeholder="別の案やチームで話したいこと" oninput="state.notes[screen]=this.value;save()">' +
+              esc(state.notes[n]) +
+              "</textarea><small>" +
+              (standalone
+                ? "この単独体験の間のみ"
+                : "入力するとこのブラウザに保存") +
+              "</small>",
+          );
+      }
+      root.innerHTML = h;
+    }
+    render();
+  </script>
+</html>

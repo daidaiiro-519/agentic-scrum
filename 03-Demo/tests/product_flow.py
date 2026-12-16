@@ -1,0 +1,56 @@
+"""Exercise the product library, shared decisions and sprint handoff."""
+from playwright.sync_api import sync_playwright
+from playground_flow import ROOT, URL, which
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path=which('chromium'))
+    for w in (390, 320, 1050):
+        t = b.new_page(viewport={'width': w, 'height': 825})
+        t.set_default_timeout(8000)
+        errors = []
+        t.on('pageerror', lambda e: errors.append(e))
+        t.route(URL + '**', lambda route: route.fulfill(path=ROOT / ('table.png' if 'table.png' in route.request.url else 'planning.html')))
+        t.goto(URL + '?scene=home#product')
+
+        def c(text):
+            t.get_by_role('button', name=text).first.click()
+            assert t.evaluate('document.documentElement.scrollWidth<=innerWidth'), text
+        c('値上げに')
+        c('価格差')
+        assert '受け入れ条件' in t.locator('article').inner_text()
+        c('ホームで相談')
+        c('不明と添える')
+        c('合意を')
+        c('プロダクト')
+        t.locator('.views button').last.click()
+        c('#126')
+        c('価格不明を試す')
+        assert '前回価格は不明' in t.locator('article').inner_text()
+        c('スプリントで')
+        c('到着')
+        c('確認して完了')
+        c('PBIの詳細')
+        assert '完了' in t.locator('article').inner_text()
+        c('PBI一覧')
+        c('PBI候補')
+        c('まとめ買い')
+        c('単価も')
+        c('2袋に')
+        c('下書き')
+        c('登録する')
+        assert '#141' in t.locator('article').inner_text()
+        t.reload()
+        t.locator('.views button').last.click()
+        t.locator('input[type=search]').fill('141')
+        c('#141')
+        assert '単価も併記' in t.locator('article').inner_text()
+        c('PBI一覧')
+        c('PBI候補')
+        c('淹れ方')
+        c('手順から')
+        c('候補一覧')
+        c('送料')
+        c('北海道')
+        assert '¥800' in t.locator('article').inner_text()
+        assert not errors, errors
+        t.close()
+        print(w, 'OK')

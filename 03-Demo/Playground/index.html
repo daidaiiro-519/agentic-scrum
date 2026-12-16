@@ -690,6 +690,592 @@
     .switch {
       scroll-margin-top: 12px;
     }
+    #journey {
+      scroll-margin-top: 12px;
+    }
+    #journey .surface {
+      min-width: 0;
+    }
+    .path {
+      justify-content: space-between;
+      text-align: left;
+      font-size: 14px;
+      padding: 14px;
+    }
+    .path[aria-pressed="true"],
+    .variants button[aria-pressed="true"] {
+      color: var(--g);
+      background: #e7f2eb;
+      border-color: var(--g);
+    }
+    .fieldrow {
+      display: grid;
+      gap: 4px;
+      padding: 11px 0;
+      border-top: 1px solid var(--l);
+      white-space: pre-wrap;
+    }
+    .fieldrow small {
+      font-weight: bold;
+      color: var(--g);
+    }
+    #journey textarea {
+      margin-top: 5px;
+      font: inherit;
+    }
+    @media (min-width: 781px) {
+      #journey .grid > .stack {
+        position: sticky;
+        top: 12px;
+      }
+    }
+    #journey .stack,
+    #journey .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    @media (min-width: 781px) {
+      #journey .grid {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      }
+    }
+    #journey form,
+    #journey label,
+    #journey textarea,
+    #journey button {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    #journey .grid > .surface:last-child {
+      background: #fffefa;
+    }
+    #journey .path {
+      color: #155d50;
+    }
+    body.refining .hero {
+      display: none;
+    }
+    body.refining nav {
+      margin-top: 12px;
+    }
+    #workshop {
+      --orange: #aa4a16;
+    }
+    #workshop .story {
+      background:
+        linear-gradient(90deg, #fff3de 0%, #fff3de 54%, transparent 67%),
+        url(table.png) right center / 45% auto no-repeat,
+        #fff3de;
+      border: 1px solid #f4e4cd;
+      border-radius: 17px;
+      padding: 19px 22px;
+    }
+    #workshop .story h2 {
+      font:
+        700 24px/1.5 "Yu Mincho",
+        "Noto Serif CJK JP",
+        serif;
+      margin: 6px 0;
+    }
+    .story p {
+      max-width: 56%;
+    }
+    #workshop .pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    #workshop .pair > .stack,
+    #workshop .surface {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    #workshop .surface {
+      padding: 18px;
+    }
+    #workshop .store {
+      background: #fcf8ef;
+    }
+    #workshop .store h3 {
+      font-size: 17px;
+    }
+    #workshop .choice {
+      padding: 8px;
+      flex: 1;
+    }
+    #workshop button[aria-pressed="true"]:not(.switch button) {
+      background: #e1f2e9;
+      color: var(--g);
+      border-color: #88baaa;
+    }
+    #workshop .price {
+      font-size: 20px;
+      letter-spacing: 0.02em;
+    }
+    #workshop .tagline {
+      font-size: 12px;
+      color: var(--orange);
+      font-weight: 700;
+    }
+    #workshop .criterion {
+      display: flex;
+      gap: 11px;
+      align-items: baseline;
+      margin-top: 11px;
+    }
+    .criterion span {
+      font-size: 11px;
+      flex: none;
+      font-weight: 700;
+      color: var(--g);
+    }
+    #workshop .highlight {
+      background: #edf7f0;
+      border-radius: 9px;
+      padding: 10px;
+    }
+    #workshop details {
+      border-top: 1px solid var(--l);
+      padding-top: 11px;
+      margin: 0;
+    }
+    #workshop summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: inherit;
+      font-size: 14px;
+      list-style: none;
+    }
+    #workshop summary::-webkit-details-marker {
+      display: none;
+    }
+    #workshop summary:after {
+      content: "＋";
+      color: var(--g);
+    }
+    #workshop details[open] summary:after {
+      content: "−";
+    }
+    #workshop summary small {
+      margin-left: auto;
+      font-weight: 500;
+    }
+    #workshop .example {
+      background: #f7f8f5;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    #workshop .example b {
+      margin-right: 8px;
+      font-size: 12px;
+      color: var(--g);
+    }
+    #workshop .coach p {
+      margin: 0;
+    }
+    #workshop .actions {
+      padding: 12px 0 0;
+      border-top: 1px solid var(--l);
+    }
+    #workshop .live {
+      border-left: 3px solid #c26524;
+      background: #fff6e8;
+      border-radius: 4px 8px 8px 4px;
+      padding: 10px 12px;
+    }
+    #workshop .store button:disabled {
+      opacity: 1;
+      background: #746d64;
+    }
+    #workshop .stack {
+      gap: 12px;
+    }
+    #workshop .shop-answer {
+      padding-top: 8px;
+      border-top: 1px solid #dfd2c0;
+    }
+    #workshop .face {
+      width: 32px;
+      height: 32px;
+    }
+    #workshop .sub {
+      line-height: 1.6;
+    }
+    #workshop :is(button, textarea) {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    #workshop .opening {
+      color: var(--m);
+      text-align: left;
+    }
+    #workshop .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--g);
+      font-weight: 700;
+    }
+    #workshop .chip {
+      font-weight: 700;
+      white-space: nowrap;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: #875624;
+    }
+    @media (max-width: 790px) {
+      #workshop .pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      #workshop .story {
+        background: #fff3de;
+        padding: 13px;
+      }
+      #workshop .story h2 {
+        font-size: 19px;
+      }
+      #workshop .story p {
+        max-width: none;
+        font-size: 13px;
+      }
+      #workshop .surface {
+        padding: 13px;
+      }
+      #workshop .store .bag {
+        width: 61px;
+      }
+      #workshop .store .price {
+        font-size: 17px;
+      }
+      #workshop .store h3 {
+        font-size: 15px;
+      }
+      #workshop .switch button {
+        font-size: 12px;
+      }
+      #workshop .choice {
+        font-size: 12px;
+      }
+      #workshop .actions button {
+        flex: 1;
+      }
+    }
+    #workshop .coach button.primary {
+      color: #fff;
+      background: #155d50;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    #workshop .coach button.primary:hover {
+      background: #113e36;
+    }
+    #workshop .coach button.plain {
+      background: transparent;
+    }
+    #workshop .criterion {
+      font-size: 13px;
+    }
+    #workshop .tagline {
+      display: block;
+      margin-bottom: 3px;
+    }
+    #workshop .live {
+      font-size: 13px;
+    }
+    #workshop .actions .primary {
+      color: white;
+    }
+    #workshop .story p {
+      font-size: 14px;
+    }
+    #workshop .face.f3 {
+      background-position: 56% 78%;
+    }
+    @media (max-width: 790px) {
+      #workshop .story {
+        background: #fff3de;
+        overflow: hidden;
+        position: relative;
+        isolation: isolate;
+      }
+      #workshop .story:after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 57%;
+        height: 96px;
+        background: url(table.png) center/cover;
+        mask-image: linear-gradient(90deg, transparent, #000 24%);
+        z-index: -1;
+      }
+      #workshop .story h2 {
+        font-size: clamp(15px, 4.4vw, 18px);
+        width: 49%;
+        min-height: 55px;
+        margin-top: 4px;
+      }
+      #workshop .story p {
+        font-size: 13px;
+        padding-top: 6px;
+      }
+      #workshop .live {
+        font-size: 13px;
+      }
+    }
+    body.focused {
+      background: #f7f7f3;
+    }
+    .focused main {
+      max-width: 692px;
+      padding: clamp(10px, 3vw, 26px) 12px;
+    }
+    .focused :is(nav, .hero, header, #foot, .people, .crumb) {
+      display: none;
+    }
+    #focusPanel {
+      color: #273930;
+    }
+    #focusPanel .byline {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 4px 12px;
+    }
+    #focusPanel .face {
+      width: 32px;
+      height: 32px;
+    }
+    #focusPanel .surface {
+      padding: 0;
+      overflow: hidden;
+      border-radius: 21px;
+      box-shadow: 0 6px 26px #624a2310;
+    }
+    #focusPanel .mainbox {
+      padding: clamp(15px, 4vw, 25px);
+    }
+    #focusPanel .banner {
+      background: #fff3de;
+      position: relative;
+      isolation: isolate;
+      padding: 19px clamp(15px, 4vw, 25px);
+      min-height: 110px;
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+    }
+    #focusPanel .banner:after {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 49%;
+      background: url(table.png) center center/cover;
+      z-index: -1;
+      mask-image: linear-gradient(90deg, transparent, #000 33%);
+    }
+    #focusPanel .banner b {
+      color: #493224;
+      font:
+        700 21px/1.5 "Yu Mincho",
+        "Noto Serif CJK JP",
+        serif;
+      max-width: 57%;
+    }
+    #focusPanel .banner small {
+      color: #83502e;
+      margin-bottom: 6px;
+    }
+    #focusPanel h2 {
+      font-size: clamp(17px, 3.5vw, 21px);
+    }
+    #focusPanel p {
+      color: #59665f;
+    }
+    #focusPanel h2 + p {
+      margin-top: 6px;
+      font-size: 13px;
+    }
+    #focusPanel .pairChoices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0 10px;
+    }
+    #focusPanel .option {
+      align-items: stretch;
+      flex-direction: column;
+      justify-content: start;
+      gap: 9px;
+      text-align: left;
+      padding: 12px;
+      border-radius: 15px;
+      min-width: 0;
+    }
+    #focusPanel .option:hover {
+      border-color: var(--g);
+    }
+    #focusPanel .option .name {
+      font-size: 15px;
+    }
+    #focusPanel .mini {
+      background: #fbf5eb;
+      border-radius: 10px;
+      padding: 14px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 118px;
+      color: #573926;
+    }
+    #focusPanel .mini .bag {
+      width: 64px;
+      height: 76px;
+    }
+    #focusPanel .price {
+      font: bold 21px/1.25 system-ui;
+    }
+    #focusPanel .mini small {
+      display: block;
+      font-size: 11px;
+      color: #765c44;
+      font-weight: 500;
+    }
+    #focusPanel .mock {
+      background: white;
+      padding: 11px;
+      border-radius: 9px;
+      box-shadow: 0 3px 10px #53311217;
+      text-align: center;
+    }
+    #focusPanel .mock div {
+      margin-top: 7px;
+      border-radius: 6px;
+      padding: 3px 12px;
+      background: #72452c;
+      color: white;
+      font-size: 11px;
+    }
+    #focusPanel .plain {
+      font-size: 13px;
+    }
+    #focusPanel .btnrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    #focusPanel .btnrow > * {
+      flex: auto;
+    }
+    #focusPanel .bottom {
+      border-top: 1px solid var(--l);
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    #focusPanel .store {
+      margin-top: 16px;
+      background: #fbf5eb;
+      padding: 17px;
+    }
+    #focusPanel .store button.primary {
+      background: #67412a;
+    }
+    #focusPanel .store .bag {
+      width: 75px;
+      height: 84px;
+    }
+    #focusPanel .store .row button {
+      flex: 1;
+    }
+    #focusPanel .summary {
+      background: #eff7f1;
+      color: var(--g);
+      border-radius: 12px;
+      margin: 15px 0;
+      padding: 15px;
+    }
+    #focusPanel .sub {
+      font-size: 12px;
+      text-align: center;
+      margin-top: 14px;
+    }
+    #focusPanel .choiceArrow {
+      font-weight: bold;
+      color: var(--g);
+      font-size: 13px;
+    }
+    #focusPanel .tiny {
+      font-size: 12px;
+    }
+    #focusPanel .talk {
+      margin: 14px 0;
+    }
+    #focusPanel textarea {
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    @media (max-width: 510px) {
+      #focusPanel .pairChoices {
+        gap: 8px;
+      }
+      #focusPanel .option {
+        padding: 8px;
+        gap: 6px;
+      }
+      #focusPanel .option .name {
+        font-size: 13px;
+      }
+      #focusPanel .mini {
+        padding: 5px 3px;
+        gap: 2px;
+        height: 103px;
+        font-size: 12px;
+      }
+      #focusPanel .mini .bag {
+        width: 35px;
+      }
+      #focusPanel .price {
+        font-size: 16px;
+      }
+      #focusPanel .mock {
+        padding: 9px 4px;
+      }
+      #focusPanel .banner b {
+        font-size: 16px;
+      }
+      #focusPanel .banner:after {
+        left: 51%;
+        background-position: 54% center;
+      }
+      #focusPanel .banner {
+        min-height: 96px;
+      }
+      #focusPanel .btnrow {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+      #focusPanel .bottom {
+        padding: 10px 12px;
+      }
+      #focusPanel .bottom button {
+        padding: 5px 0;
+      }
+    }
+    @media (max-width: 360px) {
+      #focusPanel .mini .bag {
+        display: none;
+      }
+      #focusPanel .option .name {
+        font-size: 12px;
+      }
+    }
   </style>
   <main>
     <header>
@@ -857,6 +1443,8 @@
       if (top) window.scrollTo(0, 0);
     }
     function go(tab) {
+      s.refining = false;
+      s.explore = false;
       s.tab = tab;
       chat = "";
       act("", true);
@@ -1070,15 +1658,722 @@ ${s.experiments.some((x) => !x.result) ? b("前回の実験を振り返る →",
       act("今週の実装について「" + s.decision + "」を記録しました。", true);
     }
     const stages = ["要求", "PBI候補", "PBI"];
+    // Each path contains a tentative need and two ways of testing it.
+    // None of the suggestions changes the backlog until the user confirms.
+    const discoveryExample = "前に買った豆を、もう一度買いたい。";
+    const pathsToValue = [
+      [
+        "豆の名前が出てこない",
+        "前に注文した人が、商品を探すとき",
+        "名前を覚えていなくても、前の豆にたどり着ける",
+        "商品名を伝えずに、前回の豆を探してもらう。どこで迷うか観察する。",
+        [
+          [
+            "履歴から選ぶ",
+            "直近の注文から同じ豆を選ぶ",
+            "前回　エチオピア　200g",
+            "同じ豆を選ぶ",
+            "エチオピアを選択",
+            "最後に買った豆が贈り物だったら？",
+          ],
+          [
+            "袋の絵で探す",
+            "見覚えのあるパッケージを選ぶ",
+            "山の絵の袋　／　青い袋",
+            "山の絵を選ぶ",
+            "エチオピアを選択",
+            "パッケージが新しくなったら？",
+          ],
+        ],
+      ],
+      [
+        "前の一杯の味を再現したい",
+        "再注文する人が、挽き方を選ぶとき",
+        "前の設定を覚えていなくても、同じ味を再現できる",
+        "前回と同じ豆と挽き方で、迷わず注文できたか確かめる。",
+        [
+          [
+            "前回の設定を表示",
+            "以前の挽き方を見ながら自分で選ぶ",
+            "前回は中挽きでした",
+            "中挽きを選ぶ",
+            "中挽きを選択",
+            "毎回選び直すのが面倒だったら？",
+          ],
+          [
+            "前回の設定を適用",
+            "前回の挽き方を初期値にする",
+            "中挽き　・　前回の設定を適用中",
+            "豆のままに変更",
+            "豆のままに変更",
+            "新しいミルを買った人は、設定に気づく？",
+          ],
+        ],
+      ],
+      [
+        "注文の手間を減らしたい",
+        "いつもの豆を繰り返し買う人が、注文するとき",
+        "同じ項目を毎回入力せずに済む",
+        "再注文に必要な操作を比べ、注文前に内容も確認できたか聞く。",
+        [
+          [
+            "前回の注文を複製",
+            "内容をまとめてカートに入れる",
+            "中挽き　200g × 2袋",
+            "まとめて追加",
+            "カートに2袋追加",
+            "今回は1袋だけでよかったら？",
+          ],
+          [
+            "定番を登録",
+            "自分で選んだ組み合わせを保存する",
+            "中挽き　200g × 1袋",
+            "朝の定番に保存",
+            "朝の定番に登録",
+            "一度しか買わない人にも必要？",
+          ],
+        ],
+      ],
+      [
+        "値上がりに先に気づきたい",
+        "再購入する人が、金額を確かめるとき",
+        "価格の変化に納得して注文を決められる",
+        "どの時点で差額に気づいたか、操作の後で聞く。",
+        [
+          [
+            "差額を常に表示",
+            "商品を選ぶ前に差額を添える",
+            "前回 ¥1,100 → 今回 ¥1,200（＋¥100）",
+            "内容を確認",
+            "今回 ¥1,200",
+            "少額でも毎回見たい？",
+          ],
+          [
+            "追加時に確認",
+            "カート追加時に価格変更を伝える",
+            "今回 ¥1,200",
+            "カートに進む",
+            "前回より ¥100 高くなりました",
+            "もっと早く知りたかったのはいつ？",
+          ],
+        ],
+      ],
+    ];
+    const current = () => s.ideas[s.active];
+    function openDiscovery(index) {
+      s.refining = false;
+      if (index === undefined) {
+        index = s.ideas.findIndex((x) => x.example);
+        if (index < 0)
+          index =
+            s.ideas.push({
+              name: discoveryExample,
+              why: "お客様の声をもとにした例",
+              stage: 0,
+              example: true,
+            }) - 1;
+      }
+      s.active = index;
+      s.tab = 1;
+      s.explore = true;
+      const a = current();
+      a.session ??= {
+        page: 0,
+        branch: null,
+        drafts: {},
+        history: [],
+        held: false,
+      };
+      if (a.stage === 2 && a.session.record) a.session.page = 2;
+      act("", true);
+    }
+    function exitDiscovery() {
+      s.explore = false;
+      go(1);
+    }
+    const session = () => current().session;
+    const draft = () => session().drafts[session().branch];
+    function step(n) {
+      session().page = n;
+      act();
+      $("#journey").scrollIntoView({ block: "start" });
+    }
+    function propose(k) {
+      const a = current(),
+        x = session();
+      x.branch = k;
+      const p = pathsToValue[k];
+      x.drafts[k] ??= {
+        who: p?.[1] || "",
+        value: p?.[2] || "",
+        check: p?.[3] || a.goal || "",
+        ideas: p ? p[4].map((v) => v.slice()) : [],
+        mine: "",
+        pick: null,
+        view: 0,
+        tried: {},
+        reasons: {},
+      };
+      if (!p && !draft().value) draft().value = x.words;
+      if (!x.history.includes(p ? p[0] : x.words))
+        x.history.push(p ? p[0] : x.words);
+      x.held = false;
+      step(1);
+    }
+    function writePath(f) {
+      let words = f.elements[0].value.trim();
+      if (!words) return;
+      session().words = words;
+      propose("my:" + words);
+    }
+    function ownIdea(f) {
+      let text = f.elements[0].value.trim();
+      if (!text) return;
+      let d = draft();
+      d.ideas.push([
+        "自分の案 " + (d.ideas.length + 1),
+        text,
+        text,
+        "この案を想像する",
+        "想定した場面をメモに残そう",
+        "この案では困る人もいるとしたら、どんな人？",
+      ]);
+      d.view = d.ideas.length - 1;
+      d.mine = "";
+      act();
+    }
+    const draftInput = (k, text, v) =>
+      "<label><b>" +
+      text +
+      '</b><textarea data-edit="' +
+      k +
+      '" rows=2 maxlength=350 placeholder="自分の言葉で記入">' +
+      e(v || "") +
+      "</textarea></label>";
+    document.addEventListener("input", (ev) => {
+      const { edit } = ev.target.dataset;
+      if (!edit) return;
+      const d = draft(),
+        t = ev.target.value;
+      if (edit === "reason") d.reasons[d.pick] = t;
+      else if (edit === "words") session().words = t;
+      else d[edit] = t;
+      save();
+      const live = $("#sheet");
+      if (live) live.innerHTML = sheet();
+    });
+    function cardRows() {
+      const a = current(),
+        x = session(),
+        d = draft(),
+        pick = d?.pick;
+      const rows = [
+        ["元の言葉", a.name],
+        ["誰が・いつ", d?.who],
+        ["実現したい変化", d?.value],
+        [
+          "具体案",
+          x.page === 1 && d?.ideas[d.view]
+            ? "比較中 ・ " + d.ideas[d.view][1]
+            : d?.ideas[pick]?.[1],
+        ],
+        ["確かめ方", d?.check],
+        [
+          "判断と理由",
+          x.held ? "保留" : x.page === 1 ? "検討中" : d?.reasons[pick],
+        ],
+      ];
+      return rows;
+    }
+    async function copySheet(button) {
+      const text = cardRows()
+        .map(([k, v]) => k + "　" + (v?.trim() || "未定"))
+        .join("\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = "コピーしました";
+      } catch {
+        const fallback = document.createElement("textarea");
+        fallback.readOnly = true;
+        fallback.value = text;
+        button.after(fallback);
+        fallback.select();
+        button.textContent = "選択した内容をコピーしてください";
+      }
+    }
+    function sheet() {
+      return cardRows()
+        .map(
+          ([k, v]) =>
+            "<div class=fieldrow><small>" +
+            k +
+            "</small><div>" +
+            (v?.trim() ? e(v) : "<span class=off>未定</span>") +
+            "</div></div>",
+        )
+        .join("");
+    }
+    function compare() {
+      const d = draft(),
+        j = d.view,
+        p = d.ideas[j],
+        on = d.tried[j];
+      return `<div class=stack>
+      <div class="row wrap variants">${d.ideas.map((v, i) => b(e(v[0]), "draft().view=" + i + ";act()", "", i === j)).join("")}</div>
+      ${
+        p
+          ? `<div class=store><div class=bar><span class=kicker>${pathsToValue[session().branch] && j < 2 ? "KINOME COFFEE ／ 試作" : "自分の案 ／ 場面メモ"}</span></div>
+      <div class="row product">${pathsToValue[session().branch] && j < 2 ? $("#beans").innerHTML : ""}<div><b>${e(p[1])}</b><p>${on ? e(p[4]) : p[1] === p[2] ? "" : e(p[2])}</p></div></div>
+      ${b(on ? "元に戻す" : e(p[3]), "draft().tried[" + j + "]=" + !on + ";act()", "primary wide")}</div>
+      <div class="coach"><div class=row>${face(3)}<b>ちょっと視点を変えると？</b></div><p>${e(p[5])}</p></div>`
+          : ""
+      }
+      <form onsubmit="event.preventDefault();ownIdea(this)"><input required data-edit="mine" maxlength=160 aria-label="別の案" value="${e(d.mine)}" placeholder="自分ならこうする"><button>案を追加</button></form>
+      ${p ? b("この案を検討する →", "draft().pick=draft().view;session().held=false;step(2)", "primary") : ""}</div>`;
+    }
+    function hold() {
+      session().held = true;
+      act("保留にしました。登録状態は変わりません。", true);
+    }
+    function confirmItem() {
+      const a = current(),
+        x = session(),
+        d = draft();
+      const missing = ["who", "value", "check"].find((k) => !d[k].trim());
+      if (missing || !d.reasons[d.pick]?.trim()) {
+        const el = document.querySelector(
+          '[data-edit="' + (missing || "reason") + '"]',
+        );
+        el.focus();
+        el.setCustomValidity("判断の前に、この欄を記入してください。");
+        el.reportValidity();
+        el.oninput = () => el.setCustomValidity("");
+        return;
+      }
+      const proposal = {
+        who: d.who,
+        value: d.value,
+        idea: d.ideas[d.pick][1],
+        check: d.check,
+        reason: d.reasons[d.pick],
+      };
+      x.held = false;
+      x.record = proposal;
+      a.goal = d.check;
+      s.draft["goal" + s.active] = d.check;
+      if (!a.stage) {
+        a.stage = 1;
+        act(
+          "候補を保存しました。内容を読み直してから、登録するか決めましょう。",
+          true,
+        );
+      } else {
+        a.stage = 2;
+        act("PBIを登録しました。今週のスプリントには追加していません。", true);
+      }
+    }
+    function discovery() {
+      const a = current(),
+        x = session(),
+        d = draft(),
+        n = x.page;
+      const coffeeDemo =
+        a.example || /豆|挽き|コーヒー|再注文|価格|値上げ/.test(a.name);
+      const options = coffeeDemo
+        ? /価格|値上げ/.test(a.name)
+          ? [3, 2]
+          : [0, 1, 2]
+        : [];
+      const start = `<div class=stack><div class=row>${face(3)}<b>一緒に考える</b><small>会話デモ</small></div>
+      <h2>「${e(a.name)}」</h2>
+      <p>${/価格|値上げ/.test(a.name) ? "いちばん困ったのは、値段が変わったことですか？ それとも気づくタイミングですか？" : coffeeDemo ? "もし前の豆がすぐ目の前にあったら、それで解決しそうですか？" : "その要求が叶う前と後で、誰のどんな行動が変わってほしいですか？"}</p>
+      <small>${coffeeDemo ? "AIの仮説です。近いものを選ぶか、自分の言葉で返せます。" : "このデモでは自由入力の案を手動で整理できます。"}</small>
+      ${options.map((k) => b("<span>" + pathsToValue[k][0] + "</span><span>→</span>", "propose(" + k + ")", "path", x.branch === k)).join("")}
+      <form onsubmit="event.preventDefault();writePath(this)"><input maxlength=160 required data-edit="words" value="${e(x.words || "")}" placeholder="私が大切にしたいのは…" aria-label="自分の仮説"><button>返す</button></form>
+      ${x.history.length ? '<small>これまでに考えたこと</small><div class="row wrap">' + [...new Set(x.history)].map((v, i) => b(e(v), "revisit(" + i + ")", "tiny")).join("") + "</div>" : ""}</div>`;
+      let left = start;
+      if (n === 1)
+        left = `<div class=stack><small>あなたが選んだ視点</small><h2>${e(pathsToValue[x.branch]?.[0] || x.branch.slice(3))}</h2>
+      <p>${pathsToValue[x.branch] ? "AIの仮説をもとにした具体案です。どちらも違えば、新しい案を足してください。" : "この場面でできそうな工夫を、ひとつ書いてみませんか？"}</p>
+      ${compare()}${b("← そもそもの問いに戻る", "step(0)", "plain")}</div>`;
+      if (n === 2)
+        left =
+          a.stage === 2
+            ? `<div class=stack><span class=kicker>PRODUCT BACKLOG</span><h2>${e(x.record.idea)}</h2><p>このPBIをどのスプリントで扱うかは、チームで決めます。</p>${b("一覧に戻る", "exitDiscovery()", "primary")}</div>`
+            : `<div class=stack>
+      <h2>${e(d.ideas[d.pick][1])}</h2>
+      <small>仮説の下書きです。違うところは書き換えてください。</small>
+      ${draftInput("who", "誰が・いつ", d.who)}${draftInput("value", "実現したい変化", d.value)}${draftInput("check", "確かめ方", d.check)}
+      ${draftInput("reason", "この案を選ぶ理由", d.reasons[d.pick])}
+      ${b(a.stage ? "PBIに登録" : "PBI候補にする", "confirmItem()", "primary")}
+      ${b("← 案をもう一度比べる", "step(1)", "plain")}</div>`;
+      return `<div id=journey class=stack><div class="bar wrap">${b("← バックログ", "exitDiscovery()", "plain")}<small>要求を深掘り　／　${["問い直す", "完成イメージ", "判断する"][n]}　${n + 1} / 3</small></div>
+      <div class=grid><div class=surface>${left}</div>
+      <div class="stack surface"><div class=bar><h3>${a.stage === 2 ? "登録した内容" : "整理中のカード"}</h3>${label(stages[a.stage], a.stage === 2)}</div>
+      <div id=sheet>${sheet()}</div>${b("カードをコピー", "copySheet(this)", "tiny")}
+      ${a.stage < 2 ? b("今は保留にする", "hold()", "plain") : ""}
+      <small>${x.held ? "保留中。考えた案は残っています。" : a.stage === 2 ? "このブラウザのみのデモです。" : "未定のままでも下書きは残ります。候補化と登録はあなたが決めます。"}</small>
+      </div></div></div>`;
+    }
+    function revisit(i) {
+      const name = [...new Set(session().history)][i];
+      const k = pathsToValue.findIndex((p) => p[0] === name);
+      if (k < 0) session().words = name;
+      propose(k < 0 ? "my:" + name : k);
+    }
+
+    // One worked example. Preview actions and backlog decisions are independent.
+    const orderTitle = "購入履歴から同じ豆を再注文する";
+    const rules = [
+      {
+        name: "差額を先に表示",
+        condition:
+          "価格が変わったら、カート追加前に前回価格・現在価格・差額を並べて表示する。",
+        when: "注文履歴を開く",
+        then: "前回 ¥1,100、今回 ¥1,200、差額 ＋¥100 が同時に見える。",
+        question:
+          "豆を選ぶときに差額が見えます。比較しやすい反面、前回価格を見せたくない場面はありますか？",
+      },
+      {
+        name: "追加時に確認",
+        condition:
+          "価格が変わったら、差額を示して確認を求める。同意するまでカートに入れない。",
+        when: "「もう一度買う」を押す",
+        then: "＋¥100 の確認が出る。取り消すとカートは空のまま。",
+        question:
+          "購入を止められる安心感と、ひと手間増える負担。お客様にとってどちらが大きそうですか？",
+      },
+    ];
+    const baseConditions = [
+      "自分の購入履歴だけを表示する。",
+      "販売中の豆を現在価格でカートに1点追加できる。",
+      "在庫切れ・販売終了なら追加できず、理由が分かる。",
+    ];
+    const workshop = () => s.ideas.find((a) => a.workshop);
+    let scenario = 0,
+      mode = 0,
+      cartState = 0,
+      flash = "";
+    function openWorkshop() {
+      let a = workshop();
+      if (!a) {
+        a = {
+          name: orderTitle,
+          stage: 1,
+          why: "前に買った豆を、もう一度買いたい。",
+          goal: "再購入時、価格差に気づいてから購入を判断できるかを観察する。",
+          workshop: { accepted: null, extras: [], held: false },
+        };
+        s.ideas.push(a);
+      }
+      s.active = s.ideas.indexOf(a);
+      s.tab = 1;
+      s.explore = false;
+      s.refining = true;
+      scenario = 0;
+      mode = a.workshop.accepted ?? 0;
+      cartState = 0;
+      flash = "";
+      act("", true);
+    }
+    function tryOrder(test, variant = mode, cart = 0) {
+      scenario = test;
+      mode = variant;
+      cartState = cart;
+      flash = "";
+      act();
+    }
+    function shopDemo() {
+      const changed = scenario === 0,
+        stock = scenario !== 2,
+        confirm = changed && mode === 1;
+      const button =
+        cartState === 2
+          ? b("もう一度試す", "tryOrder(scenario)", "wide")
+          : !stock
+            ? '<button disabled class="primary wide">在庫切れのため追加できません</button>'
+            : cartState === 1
+              ? `<div class="stack shop-answer" role=status><b>前回より100円高くなりました。追加しますか？</b><div class=row>${b("取り消す", "tryOrder(0,1,3)", "choice")}${b("¥1,200 で追加", "tryOrder(0,1,2)", "primary choice")}</div></div>`
+              : b(
+                  "もう一度買う",
+                  "tryOrder(scenario,mode," + (confirm ? 1 : 2) + ")",
+                  "primary wide",
+                );
+      return `<div class="surface stack">
+        <div class=bar><div class=panel-title>${icon(0)} 完成イメージ</div><small>試作 ・ 注文は発生しません</small></div>
+        <div class=switch>${["値上げ", "通常", "在庫切れ"].map((x, i) => b(x, "tryOrder(" + i + ")", "", scenario === i)).join("")}</div>
+        ${changed ? "<div class=row>" + rules.map((r, i) => b((i ? "B　" : "A　") + r.name, "tryOrder(0," + i + ")", "choice", mode === i)).join("") + "</div>" : ""}
+        <div class="store stack">
+          <div class=bar><span class=kicker>KINOME COFFEE</span><small>カート　${cartState === 2 ? 1 : 0} 点</small></div>
+          <div class="row product">${$("#beans").innerHTML}<div><h3>エチオピア　200g</h3>
+          <div class="row wrap"><b class=price>${changed ? "¥1,200" : "¥1,100"}</b>${changed && !mode ? label("＋¥100") : ""}</div>
+          <small>${changed && !mode ? "前回 ¥1,100　・　" : ""}中挽き</small></div></div>
+          ${cartState === 2 ? "<b role=status>カートに追加しました ・ " + (changed ? "¥1,200" : "¥1,100") + "</b>" : cartState === 3 ? "<b role=status>取り消しました。カートは空です。</b>" : ""}
+          ${button}
+        </div>
+        <div class="row talk">${face(0)}<div><b>美咲</b>　<small>PO ・ サンプル</small><p>${changed ? "「同じ商品だから同じ値段だと思った」って言われたんです。どこで気づけるといいかな？" : stock ? "価格が同じときは、どちらの案でもすぐに追加できます。" : "買えない理由は伝わりましたか？ 代替商品の提案は今回の範囲外です。"}</p></div></div>
+      </div>`;
+    }
+    function proposeRule() {
+      const r = workshop().workshop;
+      r.accepted = mode;
+      r.held = false;
+      flash =
+        "受け入れ条件と具体例に" + (mode ? "B" : "A") + "案を反映しました。";
+      act();
+      reveal("#condition-change");
+    }
+    function addCriterion(f) {
+      const t = f.elements[0].value.trim();
+      if (!t) return;
+      workshop().workshop.extras.push(t);
+      delete s.draft.extraRule;
+      flash = "チームの条件を追加しました。";
+      act();
+      reveal("#criteria");
+    }
+    function setPbi(state) {
+      const a = workshop();
+      a.workshop.held = state === 0;
+      if (state === 1) a.stage = 2;
+      flash =
+        state === 1
+          ? "PBIを登録しました。今週のスプリントは変わりません。"
+          : "候補として保留しました。議論の続きから再開できます。";
+      act();
+      reveal("#outcome");
+    }
+    function more(title, count, body) {
+      return (
+        "<details><summary>" +
+        title +
+        "<small>" +
+        count +
+        "</small></summary>" +
+        body +
+        "</details>"
+      );
+    }
+    // This view uses the same sample PBI as the full refinement view.
+    let focusView = location.hash === "#focus",
+      moment = "choose";
+    const focusLabels = ["先に差額を見せる", "追加時に確認する"];
+    function focusStep(next, index = mode, state = 0) {
+      if (next === "later") {
+        workshop().workshop.held = true;
+        save();
+      }
+      mode = index;
+      cartState = state;
+      moment = next;
+      render();
+      const title = $("#focusPanel h2");
+      title?.focus({ preventScroll: true });
+      if ($("#focusPanel").getBoundingClientRect().top < 0)
+        window.scrollTo(0, 0);
+    }
+    function toggleView(compact) {
+      focusView = compact;
+      moment = "choose";
+      history.replaceState(null, "", compact ? "#focus" : "#refine");
+      openWorkshop();
+    }
+    function commitFocus() {
+      const r = workshop().workshop;
+      r.previous = r.accepted;
+      r.previousHeld = r.held;
+      r.accepted = mode;
+      r.held = false;
+      save();
+      focusStep("done");
+    }
+    function undoFocus() {
+      const r = workshop().workshop;
+      r.accepted = r.previous ?? null;
+      r.held = r.previousHeld;
+      delete r.previous;
+      save();
+      focusStep("choose");
+    }
+    function focusPanel() {
+      const item = workshop(),
+        r = item.workshop,
+        selected = rules[r.accepted];
+      const result = cartState === 2 || cartState === 3;
+      const choices = [
+        `<div class=mini>${$("#beans").innerHTML}<div><small>前回 ¥1,100</small><div class=price>¥1,200</div><span class=dot>＋¥100</span></div></div>`,
+        `<div class=mini><div class=mock>前回より＋¥100<div>追加しますか？</div></div></div>`,
+      ];
+      const option = (i) =>
+        b(
+          choices[i] +
+            "<span class=name>" +
+            focusLabels[i] +
+            "</span><span class=choiceArrow>試してみる　→</span>",
+          "focusStep(&quot;trial&quot;," + i + ")",
+          "option",
+        );
+      const next = (name, action, kind = "primary") =>
+        b(name, action.replaceAll('"', "&quot;"), kind);
+      let content = "";
+      if (moment === "choose") {
+        content = `<h2>100円の値上げ、いつ伝える？</h2><p>お客様のつもりで、気になる方を試してください。</p>
+        <div class=pairChoices>${option(0)}${option(1)}</div>
+        <div class="bar wrap">${next("どちらもしっくりこない", 'focusStep("other")', "plain")}${next("今は保留", 'focusStep("later")', "plain off")}</div>`;
+      } else if (moment === "trial") {
+        content = `<h2>${focusLabels[mode]}</h2><p>前に買った豆を、もう一度注文してみましょう。</p>
+        <div class=store><div class=bar><span class=kicker>KINOME COFFEE</span><small>注文デモ</small></div>
+        <div class="row product">${$("#beans").innerHTML}<div><b>エチオピア　200g</b><div class=row><span class=price>¥1,200</span>${mode ? "" : label("＋¥100")}</div><small>${mode ? "中挽き" : "前回 ¥1,100"}</small></div></div>
+        ${cartState === 1 ? `<b>前回より100円高くなりました。</b><div class="row gap">${next("取り消す", 'focusStep("trial",1,3)', "")}${next("¥1,200 で追加", 'focusStep("trial",1,2)')}</div>` : result ? `<div class=bar><b>${cartState === 2 ? "カートに1点追加しました" : "取り消しました ・ カートは空です"}</b>${next("やり直す", 'focusStep("trial")', "plain tiny")}</div>` : next("もう一度買う", 'focusStep("trial",mode,mode?1:2)', "primary wide")}</div>
+        ${result ? `<div class="row talk">${face(3)}<p>${mode ? "一度立ち止まれる安心感と、操作が増える負担。どちらが気になりましたか？" : "金額の違い、押す前に気づきましたか？"}</p></div>` : ""}
+        <div class=btnrow>${next("もう一方を試す", 'focusStep("trial",1-mode)', "")}${next("この案で条件を見る", 'focusStep("review")', result ? "primary" : "")}</div>`;
+      } else if (moment === "other") {
+        content = `<h2>どこから考え直しましょう？</h2><div class="stack gap">
+        ${next("以前の価格を覚えているか、お客様に聞く", 'focusStep("question",0)', "")}
+        ${next("そもそも再注文で何に困ったか聞く", 'focusStep("question",1)', "")}
+        ${next("自分の案をメモする", 'focusStep("write")', "plain")}</div>`;
+      } else if (moment === "write") {
+        content = `<h2>別の案を残す</h2><textarea rows=3 data-key="myFocus" placeholder="自由に書けます" maxlength=250>${e(s.draft.myFocus || "")}</textarea>${next("メモを閉じる", 'focusStep("choose")', "plain")}`;
+      } else if (moment === "question") {
+        const q = nextQuestions[mode];
+        content = `<h2>次のインタビューで聞くなら</h2><div class=summary>「${q}」</div>${next("未解決の問いに残す", "rememberQuestion(" + mode + ")", "primary wide")}`;
+      } else if (moment === "review") {
+        content = `<h2>この条件をPBIに反映しますか？</h2><p>まだ変更はありません。</p>
+        <div class=summary><b>受け入れ条件${selected ? "を更新" : "を追加"}</b><div class=gap>${e(rules[mode].condition)}</div></div>
+        <small>具体例</small><p>${e(rules[mode].when)} → ${e(rules[mode].then)}</p>
+        <div class=btnrow>${next("選び直す", 'focusStep("choose")', "")}${next("条件に反映する", "commitFocus()")}</div>`;
+      } else if (moment === "done") {
+        content = `<h2>条件と具体例を更新しました</h2><div class=summary>${e(selected.condition)}</div><p>${item.stage === 1 ? "候補のままです。PBI登録はチームで決められます。" : "登録済みのデモPBIに反映しました。"}</p>
+        <div class=btnrow>${next("元に戻す", "undoFocus()", "")}${next("PBI全体を見る", "toggleView(false)")}</div>`;
+      } else {
+        content = `<h2>${moment === "saved" ? "次に聞くことを残しました" : "今回は保留にしました"}</h2><p>受け入れ条件は変えていません。</p>${next("もう一度比べる", 'focusStep("choose")', "plain")}`;
+      }
+      return `<div id=focusPanel>
+      <div class="row byline">${face(3)}Agentic Scrum <small>再注文のリファインメント</small></div>
+      <section class=surface>
+      ${moment === "choose" ? "<div class=banner><small>美咲さんが聞いたお客様の声</small><b>「同じ豆だから、<br>同じ値段だと思った」</b></div>" : ""}
+      <div class=mainbox>${content.replace("<h2>", '<h2 tabindex="-1">')}</div>
+      <div class=bottom>${moment === "choose" ? "<small>" + (r.held ? "保留中" : selected ? "反映済み ・ " + selected.name : "未決 ・ 価格変更時の対応") + "</small>" : next("← 最初に戻る", 'focusStep("choose")', "plain")}
+      ${moment === "done" ? "" : next("PBI全体を見る　↗", "toggleView(false)", "plain")}</div></section>
+      <div class=sub>チャット内のカードを想定したデモ ・ このブラウザのみ</div></div>`;
+    }
+    const nextQuestions = [
+      "再注文するとき、前回の価格をどう確かめましたか？",
+      "前回と同じ豆を買うとき、どこで迷いましたか？",
+    ];
+    function rememberQuestion(index) {
+      const r = workshop().workshop;
+      r.questions ??= [];
+      if (!r.questions.includes(nextQuestions[index]))
+        r.questions.push(nextQuestions[index]);
+      save();
+      focusStep("saved");
+    }
+    function refinement() {
+      if (focusView) return focusPanel();
+      const a = workshop(),
+        r = a.workshop,
+        chosen = rules[r.accepted],
+        count = 3 + Number(!!chosen) + r.extras.length;
+      const questions = (chosen ? 1 : 2) + (r.questions?.length || 0);
+      const criteria =
+        baseConditions
+          .map(
+            (t, i) =>
+              "<div class=criterion><span>0" +
+              (i + 1) +
+              "</span>" +
+              t +
+              "</div>",
+          )
+          .join("") +
+        (chosen
+          ? '<div class="criterion highlight" id=condition-change><span>04</span>' +
+            chosen.condition +
+            "</div>"
+          : "") +
+        r.extras
+          .map(
+            (t, i) =>
+              "<div class=criterion><span>＋</span><div class=fill>" +
+              e(t) +
+              "</div>" +
+              b(
+                "削除",
+                "workshop().workshop.extras.splice(" +
+                  i +
+                  ",1);flash=&quot;&quot;;act()",
+                "tiny plain",
+              ) +
+              "</div>",
+          )
+          .join("");
+      const cases = [
+        ["前回も今回も ¥1,100", "再注文を押す", "確認を挟まず1点追加される。"],
+        [
+          "前回の豆が在庫切れ",
+          "購入履歴を開く",
+          "在庫切れと表示され、追加できない。",
+        ],
+      ];
+      if (chosen)
+        cases.unshift(["前回 ¥1,100、今回は ¥1,200", chosen.when, chosen.then]);
+      const examples = cases
+        .map(
+          (row) =>
+            "<div class=example>" +
+            row
+              .map(
+                (value, i) =>
+                  "<div><b>" +
+                  ["前提", "操作", "結果"][i] +
+                  "</b>" +
+                  value +
+                  "</div>",
+              )
+              .join("") +
+            "</div>",
+        )
+        .join("");
+      return `<div class=stack id=workshop>
+       <div class="bar wrap">${b("← バックログ", "idea(s.active)", "plain opening")}<div class=row>${b("ひとつずつ見る", "toggleView(true)", "plain tiny")}${label(a.stage === 2 ? "PBI 登録済み" : r.held ? "保留中" : "PBI候補", a.stage === 2)}</div></div>
+       <div class=story><span class=kicker>USER STORY</span><h2>${a.name}</h2><p>前に買った豆の名前を忘れても、購入履歴からもう一度注文したい。気に入った一杯をまた楽しめるように。</p></div>
+       <div class=pair><div class=stack>${shopDemo()}
+       <div class="coach stack"><div class=row>${face(3)}<b>AIと壁打ち</b><small>会話デモ</small></div>
+       <p>${scenario === 0 ? rules[mode].question : "この場面は両案で共通です。値上げの場面では、どこで価格の変化を知らせますか？"}</p>
+       ${scenario ? b("値上げの場面に戻る", "tryOrder(0)") : b(r.accepted === mode ? "この案を条件に反映済み" : (mode ? "B" : "A") + "案を条件に反映", "proposeRule()", "primary wide")}
+       ${chosen ? b("案を未決に戻す", "workshop().workshop.accepted=null;flash='';act()", "plain tiny") : ""}
+       </div></div>
+       <div class="surface stack">
+         <div class=bar><div class=panel-title>${icon(1)} PBIの内容</div><small>ブラウザ内のデモ</small></div>
+         <div class=live><b class=tagline>${chosen ? "チームの選択　" + (r.accepted ? "B" : "A") + "案" : "未決　／　価格変更時の対応"}</b><p>${chosen ? chosen.name + "。" + (scenario === 0 && mode !== r.accepted ? " 別案を試しても決定は変わりません。" : "") : "価格差を先に伝える？ それとも追加時に確認する？"}</p></div>
+         <div id=criteria><div class=bar><h3>受け入れ条件</h3><small>${count} 件</small></div>${criteria}</div>
+         <form onsubmit="event.preventDefault();addCriterion(this)">${field("extraRule", "自分たちの条件を追加")}<button>追加</button></form>
+         ${more("具体例", cases.length + " 件", examples)}
+         ${more("未解決の問い", questions + " 件", "<p>" + (chosen ? "" : "価格差をいつ伝えるか？<br>") + "複数の豆をまとめて再注文できるようにするか？</p>" + (r.questions || []).map((q) => "<p>" + e(q) + "</p>").join(""))}
+         ${more("背景とスコープ", "元の要求・対象外", "<p>「" + a.why + "」 商品名を覚えていないと、目当ての豆を探し直す必要があります。</p><p>今回は1商品の再注文。定期購入、挽き方の自動設定、代替商品の提案は対象外です。</p>")}
+         ${more("価値の検証", "リリース後", "<p>" + a.goal + " 公開後は、履歴を開いてから同じ豆をカートに追加するまでの時間と、再購入率を変更前と比較します。</p>")}
+         ${more("INVESTで相談", "6つの観点", "<p>独立性　購入履歴は利用可能？<br>交渉可能性　他の伝え方もある？<br>価値　再購入で困っている人は誰？<br>見積可能性　" + (chosen ? "価格変更の扱いは具体化済み。" : "価格変更の扱いが未決。") + "<br>小ささ　複数商品の対応を切り分ける？<br>検証可能性　上の具体例で足りる？</p>")}
+         ${more("バックログ情報", "サイズ未見積もり", "<p>プロダクトゴール　また飲みたい一杯に出会えること。<br>並び順　POと相談中<br>サイズ　開発者が見積もる</p><p>共通の完成の定義（例）　コードレビュー、回帰テスト、アクセシビリティ確認を完了する。各PBIの受け入れ条件とは別に扱います。</p>")}
+         <div id=outcome role=status>${flash ? "<div class=notice>" + e(flash) + "</div>" : ""}</div>
+         <div class="row actions">${a.stage === 2 ? b("登録したPBIを一覧で見る →", "idea(s.active)", "primary wide") : b("候補のまま保留", "setPbi(0)") + b("PBIに登録", "setPbi(1)", "primary fill")}</div>
+         <small>未決の問いを残したまま登録できます。スプリントへの追加は別の判断です。</small>
+       </div></div></div>`;
+    }
     function backlog() {
+      if (s.refining && workshop()) return refinement();
+
+      if (s.explore && current().session) return discovery();
+
       const i = s.active,
         a = s.ideas[i],
         v = s.version;
       return `<div class=grid><div class=stack><div class=surface>
 <div class=bar><span class=kicker>BACKLOG　/　${i + 1}</span>${label(stages[a.stage], a.stage === 2)}</div><h2 class=gap>${e(a.name)}</h2><p class=note>${e(a.why)}</p>
 ${i === 0 ? coffee() : i === 1 ? `<div class=switch>${["今週の実装", "次の案"].map((x, j) => b(x, "version(" + j + ")", "", v === j)).join("")}</div><div class="store gap"><h3>エチオピア　200g</h3><p class=space>${v ? "前回 ¥1,100 → 今回 ¥1,200（+¥100）" : "¥1,200"}</p>${b(s["priceCart" + v] ? "カートから戻す" : "カートに入れる", "s[&quot;priceCart&quot;+s.version]=!s[&quot;priceCart&quot;+s.version];act()", "primary")}</div>` : ""}
-<form class="stack gap" onsubmit="event.preventDefault();advance()"><label for=goal><b>どうなったら、価値があったと分かる？</b></label><textarea maxlength=260 required id=goal rows=2 data-key="goal${i}" placeholder="試す場面と、観察したい行動">${e(s.draft["goal" + i] ?? a.goal ?? "")}</textarea><button class=primary>${["PBI候補にする", "PBIに登録", "確認方法を保存"][a.stage]}</button></form><small>スプリントへの追加はプランニングで決めます。</small></div></div>
-<div class=stack><div class=surface><h3>お客様の声と候補</h3><form class=space onsubmit="event.preventDefault();add()">${field("new", "要求をひとこと")}<button>＋ 追加</button></form>${s.ideas.map((x, j) => `<button class=turn onclick="idea(${j})"><span>${i === j ? "●　" : ""}${e(x.name)}</span><small>${stages[x.stage]} ›</small></button>`).join("")}</div>${coach()}${b("← 再注文の確認に戻る", "go(0)", "plain")}</div></div>`;
+${a.workshop ? b("リファインメントを開く →", "openWorkshop()", "primary wide") : a.stage < 2 ? b(a.session ? "壁打ちを再開 →" : "AIと一緒に深掘りする →", "openDiscovery(s.active)", "primary wide gap") : a.session?.record ? b("登録したカードを見る →", "openDiscovery(s.active)", "wide") : ""}
+${a.workshop || a.session ? "" : `<form class="stack gap" onsubmit="event.preventDefault();advance()"><label for=goal><b>どうなったら、価値があったと分かる？</b></label><textarea maxlength=260 required id=goal rows=2 data-key="goal${i}" placeholder="試す場面と、観察したい行動">${e(s.draft["goal" + i] ?? a.goal ?? "")}</textarea><button class=primary>${["PBI候補にする", "PBIに登録", "確認方法を保存"][a.stage]}</button></form>`}<small>スプリントへの追加はプランニングで決めます。</small></div></div>
+<div class=stack><div class=surface><h3>お客様の声と候補</h3>${b("再注文のPBIを一緒に考える →", "openWorkshop()", "primary wide gap")}${b("例で試す　あの豆をもう一度 →", "openDiscovery()", "plain gap")}<form class=space onsubmit="event.preventDefault();add()">${field("new", "要求をひとこと")}<button>＋ 追加</button></form>${s.ideas.map((x, j) => `<button class=turn onclick="idea(${j})"><span>${i === j ? "●　" : ""}${e(x.name)}</span><small>${stages[x.stage]} ›</small></button>`).join("")}</div>${coach()}${b("← 再注文の確認に戻る", "go(0)", "plain")}</div></div>`;
     }
     function add() {
       let t = s.draft.new.trim();
@@ -1151,6 +2446,11 @@ ${s.experiments.map((x, i) => `<div class=data>${label(x.choice || "次回確認
       act();
     }
     function render() {
+      document.body.classList.toggle("focused", focusView);
+      document.body.classList.toggle(
+        "refining",
+        !!(s.tab === 1 && s.refining && workshop()),
+      );
       const oldFocus = document.activeElement;
       const visibleDetails = [...document.querySelectorAll("details")].map(
         (x, i) => (x.open ? x.querySelector("summary").textContent + i : null),
@@ -1207,6 +2507,15 @@ ${s.experiments.map((x, i) => `<div class=data>${label(x.choice || "次回確認
         go(0);
       }
     };
-    render();
+    window.addEventListener("hashchange", () => {
+      focusView = location.hash === "#focus";
+      moment = "choose";
+      if (focusView || location.hash === "#refine") openWorkshop();
+      else if (location.hash === "#discovery") openDiscovery();
+      else go(0);
+    });
+    if (focusView || location.hash === "#refine") openWorkshop();
+    else if (location.hash === "#discovery") openDiscovery();
+    else render();
   </script>
 </html>

@@ -1,0 +1,50 @@
+from playwright.sync_api import sync_playwright
+from playground_flow import ROOT, URL, which
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path=which('chromium'))
+    for w in [390, 320, 1080]:
+        t = b.new_page(viewport={'width': w, 'height': 845})
+        t.set_default_timeout(18000)
+        errors = []
+        t.on('pageerror', lambda e: errors.append(e))
+        t.on('dialog', lambda d: d.accept())
+        t.route(URL + '**', lambda r: r.fulfill(path=ROOT / r.request.url.split('?')[0][len(URL):]))
+        t.goto(URL + 'planning.html?scene=studio')
+
+        def c(x):
+            t.get_by_role('button', name=x).first.click()
+            assert t.evaluate('document.documentElement.scrollWidth<=innerWidth'), x
+        c('見本を試す')
+        c('30分')
+        c('駅に戻る時刻')
+        assert '14:26' in t.locator('.walk').inner_text()
+        c('PBIにする')
+        c('開発を始める')
+        c('一覧に戻る')
+        c('選択肢を見る')
+        c('完成も残す')
+        c('方針を開発')
+        assert 'よりみち' not in t.locator('article').inner_text()
+        c('お知らせ（未読あり）')
+        c('閉じる')
+        assert not t.locator('#studioBell.unread').count()
+        c('お知らせ')
+        c('散歩道の提案を確認する')
+        t.wait_for_function("document.querySelector('.walkCapture').naturalWidth>0")
+        c('差し戻す')
+        c('完成まで進める')
+        c('マージへ進む')
+        c('マージを確定')
+        t.reload()
+        assert 'マージ済み' in t.locator('.deskCard').first.inner_text()
+        c('見本と実装を比べる')
+        c('承認してマージ')
+        c('プロダクト一覧')
+        c('要求を残す')
+        t.get_by_label('要求メモ').fill('雨の日の散歩')
+        c('要求メモを保存')
+        t.locator('summary').filter(has_text='要求メモ').click()
+        assert '雨の日の散歩' in t.locator('article').inner_text()
+        assert not errors, errors
+        print(w, 'OK')
+        t.close()

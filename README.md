@@ -1,6 +1,16 @@
 # Agentic Scrum ｜ いつものチャットで、プロダクトを育てる
 
-[構想から試作までの対話記録（発言と応答要約）](04-History/Dialogue/README.md) ・ [一週間の漫画を読む](04-History/Dialogue/Agentic-Scrum.pdf) ・ [最新の操作デモ「みんなのテーブル」](03-Demo/Playground/README.md)
+[構想から試作までの対話記録（発言と応答要約）](04-History/Dialogue/README.md) ・ [一週間の漫画を読む](04-History/Dialogue/Agentic-Scrum.pdf) ・ [発言87以降の試作と対話](04-History/Dialogue/PO.md)
+
+## 最新の試作 ｜ RelayのPOワークスペース
+
+人間のPOが「よりみち」の見本を試し、開発を任せ、別のプロダクトに集中する。成果は自分のタイミングで開きます。
+
+[設計判断と未決事項](01-Guide/07-PO-Experience.md) ・ [試し方と過去の場面集](03-Demo/Playground/README.md)
+
+リポジトリを展開し、直下の `index.html` で「POのワークスペースを試す」を選んでください。GitHub上では下の画像で確認できます。
+
+<img src="03-Demo/Playground/studio/home.png" width="240" alt="複数プロダクトの一覧"> <img src="03-Demo/Playground/studio/sample.png" width="240" alt="散歩道の見本"> <img src="03-Demo/Playground/studio/bell.png" width="240" alt="自分で開くお知らせ">
 
 [ユーザーごとの表示とチーム共有の設計](01-Guide/06-Team-and-Personal.md)では、全員で同じ成果物を見ながら、下書きや既読を本人ごとに分ける方法を整理しています。現在のデモはブラウザ内の模擬体験です。
 
@@ -18,9 +28,9 @@ GitHub.comのチャット内でMCP Appsを表示・操作できるかは未確�
 
 ## この資料について
 
-**Agentic Scrum** は開発中の仮称です。旧称は Relay です。実用化が進んだ段階で、親しみやすい名前を改めて検討します。過去の議論、旧版PDF、検証記録は当時の表記を残しています。
+**Agentic Scrum** は開発中の仮称です。最新のPO体験でも初期の呼び名 Relay を使っています。実用化が進んだ段階で、親しみやすい名前を改めて検討します。過去の議論、旧版PDF、検証記録は当時の表記を残しています。
 
-2026年12月14日版。ZIPを展開し **index.html** を開くと、日本語のガイド、図版、デモ、原資料を順に閲覧できます。資料はローカルで読めます。外部の一次資料を開く場合だけインターネット接続が必要です。
+ZIPを展開し **index.html** を開くと、日本語のガイド、図版、デモ、原資料を順に閲覧できます。資料はローカルで読めます。外部の一次資料を開く場合だけインターネット接続が必要です。
 
 ## 第3.1版の一枚絵（全9枚）
 

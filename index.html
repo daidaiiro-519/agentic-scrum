@@ -17,10 +17,10 @@ a{overflow-wrap:anywhere;text-underline-offset:4px}.cta{background:#194fc0;color
 @media(max-width:740px){.cover{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.cover h1{margin-top:0}}
 @media print{.cta{color:black;background:none}details{break-inside:auto}}
 </style></head><body><main id="top">
-<header><strong class="brand">Agentic Scrum</strong><nav aria-label="資料の目次"><a href="#local">個人版</a><a href="#aws">AWS構成</a><a href="#book">一枚絵</a><a href="#read">読み物</a><a href="#archive">原資料と旧版</a></nav><small>2026.12.13</small></header>
+<header><strong class="brand">Agentic Scrum</strong><nav aria-label="資料の目次"><a href="#local">個人版</a><a href="#aws">AWS構成</a><a href="#book">一枚絵</a><a href="#read">読み物</a><a href="#archive">原資料と旧版</a></nav><small>試作版</small></header>
 <div class="cover"><div><div class="tag">AGENTIC SCRUM　/　構想と試作</div><h1>いつものチャットで、<br>プロダクトを育てる。</h1>
 <p class="lead">要求を伝え、動く試作を触り、届いた成果を確かめる。チームが同じPBIを、それぞれの会話から見られるようにする構想です。</p>
-<a class="cta" href="03-Demo/Agentic-Scrum-Inbox.html">Inbox の画面遷移を試す →</a>　<a href="03-Demo/Agentic-Scrum-MCP.html">MCP Apps の仕組み</a>　<a href="02-Concept/Relay-v2.pdf">旧称時の第2版 PDF</a><p class="sub">「いつもの豆を再購入」から、実物の比較や拡大、承認・差し戻しを試せます。どちらのデモもオフラインで動きます。</p></div>
+<a class="cta" href="03-Demo/Playground/planning.html?scene=studio">POのワークスペースを試す →</a>　<a href="03-Demo/Agentic-Scrum-Inbox.html">初期のInbox</a>　<a href="03-Demo/Agentic-Scrum-MCP.html">MCP Apps の仕組み</a>　<a href="02-Concept/Relay-v2.pdf">旧称時の第2版 PDF</a><p class="sub">「よりみち」で見本を試し、開発を任せてみましょう。届いた成果は一覧か右上のベルから、自分のタイミングで確認できます。架空のデータを使ったオフラインデモです。</p></div>
 <a href="02-Concept/v3/01-Product.png"><img src="02-Concept/v3/01-Product.png" alt="第3.1版。InboxでAIの提案と今週完成した機能を確認する"></a></div>
 <section id="local"><h2>個人版　ローカルMCPとSQLite</h2><p>1台でInboxを開くための読み取り専用試作です。Pythonと対応するデスクトップアプリで動作します。AWSや公開URLは不要です。手順は 07-Local フォルダをご覧ください。</p><a href="07-Local/README.md">ローカル版の設定手順</a></section><section id="aws"><h2>AWS構成と2つの頼み方</h2><p><a href="06-AWS/agentic-scrum.yaml" download>CloudFormation テンプレート</a>　／　<a href="06-AWS/README.md">導入手順</a>　／　<a href="06-AWS/test_local.py" download>ローカルテスト</a></p><details><summary>AWSに展開して読み取り専用Inboxを試す</summary><article style="overflow-wrap:anywhere"><style>pre{white-space:pre-wrap;overflow-wrap:anywhere}table{width:100%;table-layout:fixed;text-align:left}td,th{vertical-align:top;padding:4px}</style><h3 id="relay-をチームの-aws-で試す">Agentic Scrum をチームの AWS で試す</h3>
 <p>同じテンプレートをチームごとに使い、各メンバーは同じスタックの接続先を利用します。個々のPCにスタックを作る必要はありません。</p>

@@ -1,0 +1,2044 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Relay ｜ 昨日の続き</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f6f5ef;
+      color: #203c36;
+      font:
+        15px/1.65 system-ui,
+        "Hiragino Sans",
+        sans-serif;
+      margin: 0;
+      padding: 4vh 12px;
+      overflow-wrap: anywhere;
+    }
+    main,
+    footer {
+      max-width: 680px;
+      margin: auto;
+    }
+    main {
+      background: #fffefa;
+      box-shadow: 0 10px 40px #4534190d;
+      border: 1px solid #dedfd5;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    header,
+    nav,
+    .row,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header,
+    footer {
+      padding: 14px 22px;
+    }
+    header b {
+      font: bold 25px Georgia;
+      color: #17493e;
+    }
+    small,
+    footer,
+    summary {
+      color: #66746b;
+      font-size: 13px;
+    }
+    header small,
+    footer button,
+    .row .end {
+      margin-left: auto;
+    }
+    button {
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: #196550;
+      padding: 10px;
+      border-radius: 12px;
+      transition: background 0.15s;
+    }
+    button:hover {
+      background: #edf2e9;
+    }
+    button:active {
+      transform: translateY(1px);
+    }
+    nav {
+      border-bottom: 1px solid #e2e6dc;
+      padding: 0 18px;
+      gap: 0;
+    }
+    nav button {
+      flex: 1;
+      border-radius: 0;
+      border-bottom: 3px solid transparent;
+      color: #64726c;
+      padding: 9px 1px;
+    }
+    nav .on {
+      border-color: #206855;
+      color: #145845;
+    }
+    nav small {
+      margin-left: 5px;
+      font-size: 11px;
+    }
+    article {
+      padding: 24px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0 0 12px;
+    }
+    h1 {
+      font-size: 23px;
+      letter-spacing: -0.04em;
+      line-height: 1.45;
+    }
+    h2 {
+      font-size: 18px;
+    }
+    p {
+      color: #4d5f57;
+    }
+
+    .primary,
+    .primary:hover {
+      background: #17624e;
+      color: white;
+      padding: 13px 20px;
+      width: 100%;
+      margin-top: 12px;
+    }
+    .primary:hover {
+      background: #104737;
+    }
+    .light,
+    .selected {
+      background: #e6f1e8;
+    }
+    .box,
+    .item {
+      display: block;
+      border: 1px solid #dedfd4;
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      margin: 12px 0;
+      width: 100%;
+      text-align: left;
+    }
+    .item:after {
+      content: "›";
+      float: right;
+      font-size: 22px;
+      line-height: 1;
+    }
+    .item small {
+      display: block;
+      font-weight: 400;
+      margin-bottom: 3px;
+    }
+    .note {
+      background: #f5f3e9;
+      padding: 14px;
+      border-radius: 14px;
+      margin: 12px 0;
+    }
+    .note p:last-child {
+      margin-bottom: 0;
+    }
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .choices button {
+      border: 1px solid #d7ded2;
+      text-align: left;
+      padding: 14px;
+    }
+    .choices b {
+      display: block;
+      font-size: 16px;
+    }
+    .choices small {
+      display: block;
+      font-weight: 400;
+      margin: 5px 0;
+    }
+    .choices .selected {
+      border: 2px solid #236650;
+    }
+    .wrap {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .wrap button {
+      font-size: 14px;
+    }
+    .shop {
+      background: #fff9ee;
+      color: #543927;
+      border: 1px solid #e6d8c7;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 16px 0;
+    }
+    .shop button {
+      background: #704229;
+      color: white;
+      padding: 10px 14px;
+    }
+    .shop button.alt {
+      background: white;
+      color: #704229;
+      border: 1px solid #dbccbb;
+    }
+    .shop strong {
+      font-size: 22px;
+    }
+    .shop em {
+      font: 600 14px system-ui;
+      color: #b14118;
+      background: #ffe5cd;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+    .shop .row {
+      gap: 15px;
+    }
+    .shop .row + div {
+      margin-top: 14px;
+    }
+    .shop small {
+      color: #85593e;
+    }
+    .shop button:disabled {
+      opacity: 0.45;
+    }
+    summary {
+      cursor: pointer;
+      padding: 8px 0;
+    }
+    footer {
+      font-size: 12px;
+    }
+    footer button {
+      padding: 5px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #e8e6de;
+      margin: 18px 0;
+    }
+    @media (max-width: 540px) {
+      body {
+        padding: 10px 6px;
+        font-size: 14px;
+      }
+      article {
+        padding: 16px;
+      }
+      header,
+      footer {
+        padding: 10px 14px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+      nav {
+        padding: 0 6px;
+      }
+      .choices button,
+      .shop {
+        padding: 11px;
+      }
+      .choices b {
+        font-size: 14px;
+      }
+      .shop .row {
+        gap: 7px;
+      }
+      .shop button {
+        padding: 9px;
+      }
+      .shop svg {
+        width: 68px;
+      }
+      nav small {
+        margin-left: 3px;
+      }
+      .row {
+        gap: 5px;
+      }
+    }
+    .banner {
+      background: #fff3de;
+      position: relative;
+      isolation: isolate;
+      padding: 19px clamp(15px, 4vw, 25px);
+      min-height: 110px;
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .banner:after {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 49%;
+      background: url(table.png) center center/cover;
+      z-index: -1;
+      mask-image: linear-gradient(90deg, transparent, #000 33%);
+    }
+    .banner b {
+      color: #493224;
+      font:
+        700 21px/1.5 "Yu Mincho",
+        "Noto Serif CJK JP",
+        serif;
+      max-width: 57%;
+    }
+    .banner small {
+      color: #83502e;
+      margin-bottom: 6px;
+    }
+    .pairChoices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0 10px;
+    }
+    .option {
+      align-items: stretch;
+      flex-direction: column;
+      justify-content: start;
+      gap: 9px;
+      text-align: left;
+      padding: 12px;
+      border-radius: 15px;
+      min-width: 0;
+    }
+    .option:hover {
+      border-color: #17624e;
+    }
+    .option .name {
+      font-size: 15px;
+    }
+    .mini {
+      background: #fbf5eb;
+      border-radius: 10px;
+      padding: 14px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 118px;
+      color: #573926;
+    }
+    .mini .bag {
+      width: 64px;
+      height: 76px;
+    }
+    .price {
+      font: bold 21px/1.25 system-ui;
+    }
+    .mini small {
+      display: block;
+      font-size: 11px;
+      color: #765c44;
+      font-weight: 500;
+    }
+    .mock {
+      background: white;
+      padding: 11px;
+      border-radius: 9px;
+      box-shadow: 0 3px 10px #53311217;
+      text-align: center;
+    }
+    .mock div {
+      margin-top: 7px;
+      border-radius: 6px;
+      padding: 3px 12px;
+      background: #72452c;
+      color: white;
+      font-size: 11px;
+    }
+    @media (max-width: 510px) {
+      .pairChoices {
+        gap: 8px;
+      }
+      .option {
+        padding: 8px;
+        gap: 6px;
+      }
+      .option .name {
+        font-size: 13px;
+      }
+      .mini {
+        padding: 5px 3px;
+        gap: 2px;
+        height: 103px;
+        font-size: 12px;
+      }
+      .mini .bag {
+        width: 35px;
+      }
+      .price {
+        font-size: 16px;
+      }
+      .mock {
+        padding: 9px 4px;
+      }
+      .banner b {
+        font-size: 16px;
+      }
+      .banner:after {
+        left: 51%;
+        background-position: 54% center;
+      }
+      .banner {
+        min-height: 96px;
+      }
+    }
+    body {
+      background: #f7f7f3;
+      padding: clamp(10px, 3vw, 26px) 12px;
+      color: #253a31;
+    }
+    header,
+    main,
+    footer {
+      max-width: 668px;
+      margin: auto;
+    }
+    header {
+      padding: 0 4px 12px;
+      font-size: 14px;
+      font-weight: bold;
+      gap: 7px;
+    }
+    header b {
+      font: inherit;
+      color: inherit;
+    }
+    header small {
+      margin: 0;
+      font-size: 12px;
+    }
+    .face {
+      background: url(table.png) 56% 74% / 690% auto;
+      height: 32px;
+      width: 32px;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px white;
+    }
+    main {
+      border-radius: 21px;
+      background: white;
+      border-color: #e8e5db;
+      box-shadow: 0 6px 26px #624a2310;
+    }
+    article {
+      --pad: clamp(15px, 4vw, 25px);
+      padding: var(--pad);
+    }
+    .banner {
+      margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) var(--pad);
+    }
+    .banner small {
+      font-size: 12px;
+    }
+    h1 {
+      font-size: clamp(17px, 3.5vw, 21px);
+      margin-bottom: 6px;
+    }
+    h1 + p {
+      font-size: 13px;
+    }
+    .option {
+      display: flex;
+      border: 1px solid #dce0d6;
+      background: white;
+      font-size: 13px;
+    }
+    .name {
+      color: #253a31;
+    }
+    .mini {
+      width: 100%;
+    }
+    .mini small {
+      margin: 0;
+    }
+    .dot {
+      color: #bc4317;
+      font-size: 12px;
+    }
+    .under {
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .under button {
+      padding: 6px 3px;
+    }
+    .under button:last-child {
+      color: #687267;
+    }
+    nav {
+      border-top: 1px solid #e8e5db;
+      border-bottom: 0;
+      padding: 3px 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.35fr 0.95fr;
+      font-size: 13px;
+    }
+    nav button {
+      border: 0;
+      border-radius: 10px;
+    }
+    nav .on {
+      color: #136b56;
+      background: #eef5ef;
+    }
+    footer {
+      justify-content: center;
+      padding: 9px 0;
+      gap: 12px;
+    }
+    footer button {
+      margin: 0;
+    }
+    @media (max-width: 360px) {
+      .mini .bag {
+        width: 22px;
+      }
+      .mock div {
+        padding: 3px;
+      }
+      .banner b {
+        font-size: 14px;
+      }
+      .banner small,
+      nav small {
+        font-size: 10px;
+      }
+      .name,
+      .under,
+      nav {
+        font-size: 12px !important;
+      }
+      .option {
+        padding: 5px;
+      }
+      .mini {
+        font-size: 11px;
+      }
+      .price {
+        font-size: 14px;
+      }
+    }
+
+    input,
+    textarea,
+    select {
+      font: inherit;
+      color: inherit;
+      display: block;
+      width: 100%;
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px solid #ced8d1;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+    details {
+      padding: 3px 0;
+      border-bottom: 1px solid #eee9df;
+    }
+    summary {
+      font-size: 14px;
+      font-weight: 600;
+      color: #17624e;
+    }
+    details p {
+      font-size: 14px;
+      padding: 5px;
+    }
+    .filters button {
+      padding: 7px;
+      font-size: 13px;
+    }
+    .filters {
+      margin: 8px 0;
+    }
+    #matches .item {
+      margin: 7px auto;
+      padding: 10px 14px;
+    }
+    #matches .row {
+      min-height: 40px;
+    }
+    .note p {
+      white-space: pre-wrap;
+    }
+    .visualRow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+      padding: 9px;
+      margin: 9px 0;
+      border: 1px solid #e1e2d8;
+      border-radius: 16px;
+      color: #233b32;
+      background: #fff;
+    }
+    .visualRow:hover,
+    .option:hover {
+      background: #fffdf7;
+      border-color: #69937b;
+    }
+    .visualRow small,
+    .peek {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .visualRow b {
+      display: block;
+      margin: 2px 0;
+      line-height: 1.45;
+    }
+    .peek {
+      color: #12614c;
+      font-weight: 700;
+    }
+    .thumb {
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 78px;
+      align-items: center;
+      background: #fcf4e6;
+      border-radius: 10px;
+      padding: 3px;
+      color: #844824;
+      font-size: 11px;
+    }
+    .thumb svg {
+      width: 44px;
+      height: 50px;
+    }
+    .demoTitle {
+      display: flex;
+      gap: 10px;
+      font-weight: bold;
+      align-items: center;
+      margin: 12px 0 6px;
+    }
+    .demoTitle small {
+      font-weight: 500;
+      font-size: 12px;
+      color: #547462;
+    }
+    #demo {
+      border: 1px solid #eadecb;
+      padding: 16px;
+      background: linear-gradient(125deg, #fffaf1, #fbefdc);
+      color: #623d24;
+      border-radius: 17px;
+      margin-bottom: 16px;
+    }
+    .scene,
+    .switches {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .scene {
+      margin: 10px 0 14px;
+    }
+    .scene strong {
+      font-size: clamp(16px, 4vw, 22px);
+    }
+    .scene svg {
+      width: 23%;
+      max-width: 86px;
+    }
+    .scene > div {
+      flex: 1;
+      font-size: 13px;
+    }
+    .switches {
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .switches button {
+      font-size: 14px;
+      flex: auto;
+      background: white;
+      color: #774425;
+      border: 1px solid #dfcbb5;
+    }
+    .switches button[aria-pressed="true"],
+    .switches button.light {
+      background: #75432a;
+      color: white;
+    }
+    @media (max-width: 360px) {
+      .visualRow {
+        gap: 8px;
+        padding: 6px;
+      }
+      .thumb {
+        flex-basis: 60px;
+      }
+      .switches button {
+        font-size: 12px;
+      }
+    }
+    .voice,
+    .desk {
+      background: #faf2e3;
+      padding: 16px;
+      border-radius: 16px;
+      margin: 14px 0;
+    }
+    .voice {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      color: #734227;
+    }
+    .voice svg {
+      width: 22%;
+      flex: none;
+    }
+    .voice p {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 4px 0;
+    }
+    .desk {
+      background:
+        repeating-linear-gradient(93deg, #f4e6cf55 0 2px, transparent 2px 16px),
+        linear-gradient(125deg, #f3e6d2, #e5c49a);
+      padding: clamp(10px, 3vw, 26px);
+    }
+    .paper {
+      background: #fffdf5;
+      color: #194b40;
+      padding: 5%;
+      font-size: clamp(13px, 2.4vw, 17px);
+      box-shadow: 0 4px 13px #77491e30;
+    }
+    .imprint {
+      font-size: 0.76em;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #ccc4a9;
+      padding-bottom: 0.6em;
+    }
+    .printTitle {
+      display: flex;
+      align-items: center;
+      gap: 6%;
+      font-family: serif;
+      padding: 0.6em 0;
+    }
+    .printTitle svg {
+      width: 23%;
+    }
+    .printTitle b {
+      font-size: 1.15em;
+    }
+    .printTitle div div {
+      font-size: 1.4em;
+      color: #964623;
+      font-weight: bold;
+    }
+    .instructions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75em;
+      border-top: 1px solid #ccc4a9;
+      padding-top: 0.8em;
+    }
+    .instructions b,
+    .instructions span {
+      display: block;
+      font-size: 0.88em;
+    }
+    .instructions i {
+      font: italic bold 1.15em Georgia;
+      color: #b65d29;
+      margin-right: 0.3em;
+    }
+    .steps .instructions {
+      display: block;
+      border: none;
+      padding: 0;
+    }
+    .steps .instructions > div {
+      padding: 0.6em 0;
+      border-top: 1px solid #ccc4a9;
+      display: flex;
+      gap: 5%;
+    }
+    .steps .instructions b {
+      width: 35%;
+      flex: none;
+      font-size: 1.05em;
+    }
+    .steps .printTitle svg {
+      width: 16%;
+    }
+    .steps .printTitle div div {
+      font: inherit;
+      color: #754728;
+    }
+    @media screen and (max-width: 480px) {
+      .instructions {
+        grid-template-columns: 1fr;
+        gap: 0.4em;
+      }
+      .printTitle div div {
+        font-size: 1.07em;
+      }
+      .steps .instructions > div {
+        display: block;
+      }
+      .steps .instructions b {
+        width: auto;
+      }
+      .steps .printTitle b {
+        font-size: 1em;
+      }
+    }
+    @page {
+      size: 148mm 105mm;
+      margin: 0;
+    }
+    @media print {
+      body:has(.paper) :is(header, footer, nav, article > :not(.desk)) {
+        display: none !important;
+      }
+      body:has(.paper),
+      body:has(.paper) :is(main, article, .desk) {
+        overflow: visible;
+        background: white;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+        border: 0;
+        max-width: none;
+      }
+      .paper {
+        box-shadow: none;
+        width: 148mm;
+        height: 105mm;
+        padding: 8mm;
+        font-size: 12pt;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+  <header>
+    <span class="face"></span><b>Agentic Scrum</b
+    ><small>再注文のリファインメント</small>
+  </header>
+  <main>
+    <article aria-live="polite"></article>
+    <nav aria-label="一覧とホーム"></nav>
+  </main>
+  <footer>
+    <span id="status">MCP Apps 体験版 · この端末のみ</span
+    ><button onclick="resetDemo()">最初から</button>
+  </footer>
+  <script>
+    const data = [
+      [
+        "値上げに気づいてから買いたい",
+        "同じ豆だから、同じ値段だと思ってた。",
+        "100円の値上げ、いつ伝える？",
+        "先に差額を見せる",
+        "追加時に確認する",
+        "前回と今回を並べる",
+        "値上がりした時だけ確認を挟む",
+        "値上げを知らずに買う人を減らせるか",
+        "価格が同じ時は確認なしで追加できる",
+      ],
+      [
+        "前と同じ挽き方で注文したい",
+        "前にどの挽き方を選んだか、忘れちゃって。",
+        "前回の挽き方をどう使う？",
+        "前回の設定を引き継ぐ",
+        "追加時に選び直す",
+        "中挽きを初期選択にする",
+        "前回の設定を確認して選べる",
+        "挽き方を間違えて買う人を減らせるか",
+        "選んだ挽き方がカートに表示される",
+      ],
+      [
+        "よく買う豆をすぐ見つけたい",
+        "いつもの豆を毎回検索してるんです。",
+        "いつもの豆をどこに置く？",
+        "履歴から再注文",
+        "お気に入りから再注文",
+        "前に買った豆から選ぶ",
+        "保存した豆から選ぶ",
+        "検索なしでいつもの豆に戻れるか",
+        "選んだ豆と同じ商品がカートに入る",
+      ],
+    ];
+    const key = "relay.morning.v1",
+      fresh = () => [{}, {}, { p: 0, reason: "購入履歴を活かしたい" }];
+    let state = fresh(),
+      persistent = true;
+    try {
+      state = JSON.parse(localStorage.getItem(key)) || state;
+    } catch {
+      persistent = false;
+    }
+    let i = 0,
+      tab = 0,
+      view = "home",
+      a = 0,
+      qty = 1,
+      cart = "",
+      grind = "中挽き",
+      reason = "",
+      undoState;
+    const b = (label, act, cls = "") =>
+      '<button class="' +
+      cls +
+      '" onclick="' +
+      act +
+      '">' +
+      label +
+      "</button>";
+    const row = (sub, title, act) =>
+      b("<small>" + sub + "</small>" + title, act, "item");
+    const notes = [
+      "注文前に気づける安心感",
+      "いつもの買い方を邪魔しない",
+      "自分で選べる余地",
+    ];
+    const questions = [
+      "実際にどこで迷うか観察したい",
+      "別の案もチームで考えたい",
+      "次回の対話で決めたい",
+    ];
+    function go(v, n = i, t = tab) {
+      view = v;
+      i = n;
+      tab = t;
+      render();
+      window.scrollTo(0, 0);
+    }
+    function browse(t) {
+      go(t ? "list" : "home", t ? i : 0, t);
+    }
+    function trial(n) {
+      a = n;
+      qty = 1;
+      cart = "";
+      grind = "中挽き";
+      reason = "";
+      go("trial");
+    }
+    function save() {
+      try {
+        localStorage.setItem(key, JSON.stringify(state));
+      } catch {
+        persistent = false;
+      }
+    }
+    function decide(q) {
+      undoState = JSON.stringify(state);
+      state[i] = q ? { q } : { p: a, reason };
+      save();
+      go("saved", i, q ? 2 : 3);
+    }
+    function undo() {
+      state = JSON.parse(undoState);
+      save();
+      go("detail", i, 1);
+    }
+    function resetDemo() {
+      if (confirm("この体験版の変更を消して、昨日の続きに戻りますか？")) {
+        state = fresh();
+        prefs = blank();
+        layout = "量から";
+        persist();
+        filters.slice(1).forEach((f) => {
+          f.filter = "すべて";
+          f.q = "";
+          f.page = 0;
+        });
+        save();
+        browse(0);
+      }
+    }
+    const bag =
+      '<svg width="91" height="108" viewBox="0 0 90 110"><ellipse cx="45" cy="100" rx="40" ry="6" fill="#dfc8aa"/><path fill="#bb8352" d="M17 7H75L84 98H6Z"/><path fill="#e1b784" d="M17 10H72L66 24L69 95H8L17 25Z"/><path fill="#cc9967" d="M14 6L76 4L74 17L14 19Z"/><rect x="19" y="33" width="43" height="48" rx="2" fill="#fff5db"/><path fill="#316351" d="M19 72L33 54L39 62L47 51L62 70V81H19Z"/><circle cx="34" cy="45" r="6" fill="#ed9750"/></svg>';
+    function shop() {
+      let ask = a === 1 && i !== 2;
+      let select =
+        b(
+          "中挽き",
+          "grind='中挽き';render()",
+          grind === "中挽き" ? "" : "alt",
+        ) +
+        " " +
+        b(
+          "豆のまま",
+          "grind='豆のまま';render()",
+          grind === "豆のまま" ? "" : "alt",
+        );
+      return (
+        '<div class="shop"><small>珈琲便り　 /　' +
+        (i === 2 && a ? "お気に入り" : "注文履歴") +
+        '</small><div class="row">' +
+        bag +
+        "<div><b>朝のブレンド　200g</b><br>" +
+        (i === 0 && !a ? "<small>前回 1,100円</small><br>" : "") +
+        "<strong>1,200円</strong> " +
+        (i === 0 && !a ? "<em>＋100円</em>" : "") +
+        "</div></div>" +
+        (cart === "done"
+          ? '<div class="box">✓ カートに追加しました<br>朝のブレンド × ' +
+            qty +
+            "　" +
+            (i === 1 ? grind : "") +
+            "　" +
+            (1200 * qty).toLocaleString() +
+            "円</div>" +
+            b("取り消す", "cart='';render()", "alt")
+          : cart === "ask"
+            ? '<div class="box">' +
+              (i === 0
+                ? "前回より1袋あたり <em>＋100円</em> です。<br>合計 " +
+                  (qty * 1200).toLocaleString() +
+                  "円で追加しますか？"
+                : "前回は中挽きでした。今回は？<br>" + select) +
+              "<hr>" +
+              b("戻る", "cart='';render()", "alt") +
+              " " +
+              b("追加する", "cart='done';render()") +
+              "</div>"
+            : (i === 1 && !a
+                ? "<div>前回は中挽き<br>" + select + "</div>"
+                : "") +
+              '<div class="row">' +
+              b("−", "qty=Math.max(1,qty-1);render()", "alt") +
+              qty +
+              b("＋", "qty=Math.min(9,qty+1);render()", "alt") +
+              '<span class="end"></span>' +
+              b(
+                "カートに追加",
+                "cart='" + (ask ? "ask" : "done") + "';render()",
+              ) +
+              "</div>") +
+        "</div>"
+      );
+    }
+    const esc = (x) =>
+      String(x ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    const extra = [
+      [
+        "受取日を選びたい",
+        "配達日を注文時に指定",
+        "受け取れない日の再配達を減らす",
+        "休業日は選べない",
+        "配送",
+        1,
+      ],
+      [
+        "送料を先に知りたい",
+        "商品画面で送料の目安を表示",
+        "支払直前の予想外の出費を防ぐ",
+        "地域を変えると送料も変わる",
+        "配送",
+        0,
+      ],
+      [
+        "豆の鮮度を知りたい",
+        "焙煎日を表示",
+        "飲み切れる量を判断できる",
+        "ロットに対応した焙煎日が見える",
+        "商品",
+        1,
+      ],
+      [
+        "酸味の弱い豆がほしい",
+        "酸味で絞り込む",
+        "好みに合う豆を探しやすくする",
+        "酸味が弱い豆だけが並ぶ",
+        "商品",
+        0,
+      ],
+      [
+        "友人に贈りたい",
+        "ギフト包装を選択",
+        "相手に直接届けられる",
+        "包装代が合計に含まれる",
+        "ギフト",
+        1,
+      ],
+      [
+        "配送の遅れに気づきたい",
+        "出荷遅延を通知",
+        "受け取りの予定を立て直せる",
+        "予定日を過ぎた注文だけに通知する",
+        "配送",
+        2,
+      ],
+      [
+        "領収書がほしい",
+        "履歴から領収書を取得",
+        "経費精算の手間を省く",
+        "決済済みの注文だけで発行できる",
+        "注文",
+        1,
+      ],
+      [
+        "在庫切れの豆をまた買いたい",
+        "再入荷のお知らせを予約",
+        "入荷確認の手間を減らす",
+        "通知予約を取り消せる",
+        "商品",
+        0,
+      ],
+      [
+        "発送前に住所を直したい",
+        "発送前の届け先変更",
+        "誤配送を減らす",
+        "出荷済みの注文は変更できない",
+        "配送",
+        1,
+      ],
+      [
+        "プレゼントに金額を記載したくない",
+        "納品書の金額を非表示",
+        "相手に価格を知らせずに贈れる",
+        "贈答用の納品書に金額が載らない",
+        "ギフト",
+        2,
+      ],
+      [
+        "飲み切れる量を試したい",
+        "少量パックの選択",
+        "初めての豆を気軽に試せる",
+        "100gを選ぶと金額も切り替わる",
+        "商品",
+        1,
+      ],
+      [
+        "定期便を一度休みたい",
+        "次回の配送をスキップ",
+        "余っている豆を無駄にしない",
+        "翌々回の予定は変わらない",
+        "配送",
+        0,
+      ],
+    ];
+    const info = [
+      [
+        "同じ豆を再注文する人",
+        "複数の豆をまとめて買う時も、差額を個別に表示する？",
+        "単品の再注文。定期便とクーポン適用後の比較は含めない。",
+        "差額を認識できた割合とカート追加までの時間を、現行版と比べる。",
+        "前回1,100円の豆が1,200円なら、追加前に＋100円と表示。",
+        "同じ値上げで「戻る」を押すと、カートは空のまま。",
+      ],
+      [
+        "挽き方を忘れたリピーター",
+        "前回の挽き方が選べないときは？",
+        "同じ豆の再購入。器具からの挽き方の提案は含めない。",
+        "挽き方の選択ミスによる変更依頼の割合を導入前後で比べる。",
+        "前回が中挽きなら、再注文時も中挽きが選択済み。",
+        "中挽きから豆のままに変更すると、変更後の内容がカートに残る。",
+      ],
+      [
+        "以前買った豆を探す人",
+        "販売終了した豆の履歴をどう扱う？",
+        "在庫のある豆1点。代替商品の提案は含めない。",
+        "同じ豆を選んで追加するまでの時間と再購入率を導入前後で比べる。",
+        "履歴で朝のブレンドを選ぶと、同じ豆が1点入る。",
+        "保存した豆を選ぶと、その豆だけがカートに入る。",
+      ],
+    ];
+    const prefKey = "relay.library.1";
+    const blank = () => ({ pins: [], comments: {}, requests: [] });
+    let prefs = blank();
+    try {
+      prefs = JSON.parse(localStorage.getItem(prefKey)) || prefs;
+    } catch {}
+    function persist() {
+      try {
+        localStorage.setItem(prefKey, JSON.stringify(prefs));
+      } catch {
+        persistent = false;
+      }
+    }
+    const filters = [
+      null,
+      ...[1, 2, 3].map(() => ({ q: "", filter: "すべて", page: 0 })),
+    ];
+    function catalog() {
+      return [
+        ...data.map((d, j) => ({
+          req: d[0],
+          label: state[j].p == null ? d[2] : d[3 + state[j].p],
+          topic: "再注文",
+          status:
+            state[j].p == null
+              ? state[j].q
+                ? "保留中"
+                : "検討中"
+              : j === 2
+                ? "開発中"
+                : "バックログ",
+          type: state[j].p == null ? 2 : 3,
+          words: d.join(" "),
+        })),
+        ...extra.map(([req, label, value, rule, topic, k]) => ({
+          req,
+          label,
+          value,
+          rule,
+          topic,
+          type: k === 1 ? 3 : 2,
+          status: ["検討中", "バックログ", "保留中"][k],
+        })),
+        ...prefs.requests.map((req) => ({
+          req,
+          topic: "新しい要求",
+          status: "未整理",
+          type: 1,
+        })),
+      ]
+        .map((x, j) => ({ ...x, j }))
+        .concat(brewRecord());
+    }
+    // Each example is local to the card. No order, subscription or notification is sent.
+    const demos = {
+      3: [
+        "お届け希望日",
+        ["6/12", "6/13", "6/15"],
+        ["12日 午前にお届け", "13日 午前にお届け", "15日 午前にお届け"],
+        "6/14 はお休みです",
+      ],
+      4: [
+        "お届け先",
+        ["東京", "大阪", "北海道"],
+        ["送料 ¥350", "送料 ¥450", "送料 ¥800"],
+        "商品代 ¥1,200",
+      ],
+      5: ["焙煎ロット", ["A01", "B02"], ["焙煎日 6月3日", "焙煎日 6月8日"], ""],
+      6: [
+        "酸味の好み",
+        ["すべて", "弱め", "強め"],
+        ["3種類", "2種類", "1種類"],
+        "",
+      ],
+      7: [
+        "ラッピング",
+        ["なし", "ギフト包装"],
+        ["合計 ¥1,200", "合計 ¥1,500"],
+        "包装料 ＋¥300",
+      ],
+      8: [
+        "出荷予定を過ぎたら",
+        ["通知しない", "通知する"],
+        ["通知はオフです", "出荷が遅れています"],
+        "6/12 時点の注文状況",
+      ],
+      9: [
+        "注文履歴",
+        ["決済済み", "決済待ち"],
+        ["領収書　¥1,200", "決済後に発行できます"],
+        "",
+      ],
+      10: [
+        "夕暮れブレンド",
+        ["再入荷を知らせる", "予約を取り消す"],
+        ["ただいま品切れです", "通知を予約しました"],
+        "",
+      ],
+      11: [
+        "届け先の変更",
+        ["発送前", "出荷済み"],
+        ["東京都 渋谷区", "変更できません"],
+        "",
+      ],
+      12: [
+        "贈り物の納品書",
+        ["通常", "金額を隠す"],
+        ["小計　¥1,200", "価格の記載なし"],
+        "",
+      ],
+      13: ["内容量", ["200g", "100g"], ["¥1,200", "¥650"], ""],
+      14: [
+        "毎月の定期便",
+        ["次回をスキップ", "元に戻す"],
+        ["次回 6月15日", "次回 7月15日"],
+        "",
+      ],
+    };
+    const miniTitles = [
+      "＋¥100",
+      "中挽き",
+      "履歴",
+      "6/12",
+      "送料 ¥350",
+      "6/3 焙煎",
+      "酸味 ●○○",
+      "＋¥300",
+      "出荷遅延",
+      "¥1,200",
+      "再入荷",
+      "届け先",
+      "金額なし",
+      "100g",
+      "6月休み",
+    ];
+    function picture(j) {
+      const parcel =
+        '<path fill="#be8551" d="M9 35h72v58H9z"/><path fill="#edbe86" d="M9 35l15-17h43l14 17z"/><path fill="#dca468" d="M9 35h54v58H9z"/><path fill="#fff0ca" d="M32 35h11v23H32zM32 35l8-17h10l-7 17z"/><path fill="#fff9ef" d="M14 67h27v16H14z"/><path stroke="#936a45" stroke-width="3" d="M18 72h18m-18 6h10"/>';
+      const paper =
+        '<path fill="#fff" stroke="#dbc7ad" stroke-width="2" d="M13 10h64v88l-8-5-8 5-8-5-8 5-8-5-8 5-8-5-8 5z"/><path stroke="#b99c7d" stroke-width="4" d="M24 48h42M24 59h32M24 71h42"/><path stroke="#29644f" fill="none" stroke-width="5" d="m34 27 8 8 14-15"/>';
+      const cal =
+        '<rect x="6" y="18" width="78" height="76" rx="9" fill="#fff" stroke="#dccbaa" stroke-width="2"/><path fill="#bc6039" d="M6 38V26q0-8 8-8h62q8 0 8 8v12z"/><path stroke="#68452f" stroke-linecap="round" stroke-width="6" d="M25 12v12m40-12v12"/><text x="45" y="78" font-size="34" fill="#265c48" text-anchor="middle">' +
+        (j === 14 ? "15" : "12") +
+        "</text>";
+      const bell =
+        '<circle cx="45" cy="57" r="39" fill="#fff1cd"/><circle cx="45" cy="79" r="9" fill="#b66729"/><path fill="#dfa14a" d="M14 76Q23 67 23 51Q23 28 40 27V21H50V27Q67 28 67 51Q67 67 76 76Z"/><circle cx="67" cy="30" r="10" fill="#34755e" stroke="white" stroke-width="3"/>';
+      const art = [3, 14].includes(j)
+        ? cal
+        : [4, 7, 11].includes(j)
+          ? parcel
+          : [9, 12].includes(j)
+            ? paper
+            : [8, 10].includes(j)
+              ? bell
+              : "";
+      return art
+        ? '<svg viewBox="0 0 90 110" aria-hidden="true">' + art + "</svg>"
+        : bag;
+    }
+    const brewer =
+      '<svg viewBox="0 0 120 126" aria-hidden="true"><ellipse cx="58" cy="116" rx="50" ry="6" fill="#dec694"/><path d="M85 76Q116 67 102 92Q94 103 82 99" fill="none" stroke="#216355" stroke-width="7"/><path d="M23 69H91L85 104Q84 114 67 114H44Q30 114 29 105Z" fill="#276455"/><path d="M33 76L37 100" stroke="#80a997" stroke-width="5" stroke-linecap="round"/><path d="M12 27H104L73 62H40Z" fill="#d48749"/><path d="M28 30L47 58M45 31L53 58M63 31L59 58M80 31L66 58" stroke="#f5ce94" stroke-width="3"/><ellipse cx="58" cy="26" rx="46" ry="9" fill="#ffe1b3"/><ellipse cx="58" cy="28" rx="38" ry="6" fill="#643720"/><path d="M32 64H84" stroke="#9a4923" stroke-width="6" stroke-linecap="round"/><path d="M51 19Q44 14 51 7M65 17Q59 11 64 4" fill="none" stroke="#a68b65" stroke-width="3" stroke-linecap="round"/></svg>';
+    const bubble =
+      '<svg viewBox="0 0 90 100" aria-hidden="true"><path d="M9 22Q9 12 22 12H68Q82 12 82 26V59Q82 72 68 72H46L24 89L26 72H21Q9 72 9 59Z" fill="#e9b474"/><path d="M24 34H67M24 49H54" stroke="#fff8e8" stroke-width="6" stroke-linecap="round"/></svg>';
+    function idFor(x) {
+      return x.j === -1
+        ? tab === 1
+          ? "R-B1"
+          : "#B1"
+        : tab === 1
+          ? "R-" + String(x.j + 1).padStart(2, "0")
+          : "#" + (126 + x.j);
+    }
+    function brewRecord() {
+      return {
+        j: -1,
+        req: "初めてでも一杯分の量を知りたい",
+        topic: "同梱物",
+        label: prefs.brew
+          ? "淹れ方カードを同梱する"
+          : "初めての一杯、どう伝える？",
+        words: "淹れ方 カード 紙 印刷 B1",
+        type: prefs.brew ? 3 : 2,
+        status: prefs.brew ? "バックログ" : "検討中",
+      };
+    }
+    function visualRow(x) {
+      const req = tab === 1;
+      const meta = [tab === 2 ? "" : idFor(x), req && (x.j < 0 || x.j >= 3) ? "" : x.topic, x.status]
+        .filter(Boolean)
+        .join(" ・ ");
+      const action = req
+        ? ["", "要求を見返す", "要求と候補を見る", "要求とPBIを見る"][x.type]
+        : tab === 2
+          ? "完成イメージを試す"
+          : "見本と受け入れ条件を見る";
+      const image = x.j === -1 ? brewer : x.type === 1 ? bubble : picture(x.j);
+      const tag = req ? (["価格","挽き方","お気に入り"][x.j] || x.topic) : x.j === -1 ? "印刷物" : miniTitles[x.j];
+      return b(
+        '<span class="thumb" aria-hidden="true">' +
+          image +
+          "<span>" +
+          tag +
+          "</span></span><span><small>" +
+          (prefs.pins.includes(x.j) ? "★ " : "") +
+          meta +
+          "</small><b>" +
+          esc(req ? x.req : x.label) +
+          '</b><span class="peek">' +
+          action +
+          "　→</span></span>",
+        "openRecord(" + x.j + ")",
+        "visualRow",
+      );
+    }
+    let layout = prefs.brew || "量から";
+    function paper() {
+      const steps = [
+        ["粉を入れる", "フィルターに中挽きの粉を12g。"],
+        ["30秒待つ", "お湯30mlで全体を蒸らす。"],
+        ["ゆっくり注ぐ", "残り150mlを2回に分けて注ぐ。"],
+      ];
+      const first = layout === "量から";
+      return (
+        '<div class="paper ' +
+        (first ? "" : "steps") +
+        '"><div class="imprint">珈琲便り　 /　 朝のブレンド <span>01</span></div><div class="printTitle">' +
+        brewer +
+        "<div><b>" +
+        (first ? "一杯分の目安" : "はじめてのドリップ") +
+        '</b><div>粉 12g　お湯 180ml</div></div></div><div class="instructions">' +
+        steps
+          .map(
+            ([a, b], j) =>
+              "<div><b><i>" +
+              (j + 1) +
+              "</i>" +
+              a +
+              "</b><span>" +
+              b +
+              "</span></div>",
+          )
+          .join("") +
+        "</div></div>"
+      );
+    }
+    function setLayout(k) {
+      layout = k;
+      render();
+    }
+    function registerPaper() {
+      prefs.brew = layout;
+      persist();
+      openRecord(-1, 3);
+    }
+    function reconsider() {
+      delete prefs.brew;
+      persist();
+      openRecord(-1, 2);
+    }
+    function brewPage() {
+      const x = brewRecord();
+      if (tab === 1)
+        return (
+          "<h1>" +
+          x.req +
+          '</h1><div class="voice">' +
+          brewer +
+          "<div><small>初めて豆を買った方の声（例）</small><p>「袋を開けたけど、粉もお湯もどれくらい使えばいいの？」</p></div></div><p>道具を並べたその場で、スマホを出さずに一杯目を淹れられるようにしたい。</p>" +
+          row(
+            x.type === 2 ? "PBI候補 ・ 紙の試作を比較" : "PBI ・ 採用した紙面",
+            x.label,
+            "openRecord(-1," + x.type + ")",
+          )
+        );
+      const fixed = tab === 3;
+      return (
+        "<small>同梱物　/　A6 横・片面　" +
+        (fixed ? "#B1　バックログ" : "紙面の試作") +
+        "</small><h1>" +
+        x.label +
+        "</h1>" +
+        (fixed
+          ? "<p>選んだ案　" + layout + "</p>"
+          : '<p>袋を開けたとき、どちらが一杯目を淹れやすそうですか？</p><div class="switches">' +
+            ["量から", "手順から"]
+              .map(
+                (k) =>
+                  '<button aria-pressed="' +
+                  (layout === k) +
+                  '" onclick="setLayout(\'' +
+                  k +
+                  "')\">" +
+                  k +
+                  "見る</button>",
+              )
+              .join("") +
+            "</div>") +
+        '<div class="desk">' +
+        paper() +
+        "</div>" +
+        b("紙面を印刷する ↗", "window.print()", "light") +
+        fold(
+          "実物でどう確かめる？",
+          "A6で印刷して豆の袋に添え、初めての人に渡します。説明を挟まずに、最初に量る粉とお湯の量、注ぐ順序で迷う場面を観察します。味の感想も聞き、2案で比べます。",
+        ) +
+        fold(
+          fixed ? "受け入れ条件" : "受け入れ条件の案",
+          "朝のブレンド1袋に1枚。A6片面で文字が切れず、粉12g、お湯の総量180ml、最初の30mlを含む注ぎ方が読めること。",
+        ) +
+        (fixed
+          ? b("候補に戻して比べ直す", "reconsider()")
+          : b("この案をPBIに登録する", "registerPaper()", "primary")) +
+        row("もとの要求　R-B1", x.req, "openRecord(-1,1)")
+      );
+    }
+    let choice = 0;
+    function changeDemo(n) {
+      choice = n;
+      document.querySelector("#demo").innerHTML = demoBody();
+    }
+    function demoBody() {
+      const [name, labels, results, caption] = demos[i],
+        k = choice;
+      const select = labels
+        .map(
+          (l, n) =>
+            '<button aria-pressed="' +
+            (n === k) +
+            '" onclick="changeDemo(' +
+            n +
+            ')">' +
+            l +
+            "</button>",
+        )
+        .join("");
+      const toggle = [10, 14].includes(i);
+      const controls = toggle
+        ? b(labels[k], "changeDemo(" + (1 - k) + ")", "light")
+        : select;
+      const details = {
+        4: ["合計 ¥1,550", "合計 ¥1,650", "合計 ¥2,000"][k],
+        6: ["朝のブレンド ・ 深煎り ・ モカ", "朝のブレンド ・ 深煎り", "モカ"][
+          k
+        ],
+        8: k ? "6/10 予定の豆のみお知らせ" : "6/10 発送予定　未出荷",
+        12: "朝のブレンド　1袋",
+        14: k ? "6月はお休み　→　7月はお届け" : "6月も7月もお届け",
+      };
+      return (
+        "<small>珈琲便り　 /　" +
+        name +
+        '</small><div class="scene">' +
+        picture(i) +
+        '<div aria-live="polite"><strong>' +
+        results[k] +
+        "</strong><div>" +
+        (details[i] || caption) +
+        '</div></div></div><div class="switches">' +
+        controls +
+        "</div>"
+      );
+    }
+    function demo() {
+      return (
+        '<div class="demoTitle">完成イメージ <small>操作できるデモ</small></div><div id="demo">' +
+        demoBody() +
+        "</div>"
+      );
+    }
+
+    function openRecord(j, t = tab) {
+      choice = 0;
+      if (j === -1) {
+        layout = prefs.brew || layout;
+        go("brew", -1, t);
+        return;
+      }
+      go(j < 3 ? "detail" : "sample", j, t);
+    }
+    function applyFilter(n) {
+      const f = filters[tab];
+      f.filter = n;
+      f.page = 0;
+      render();
+    }
+    function filterResults(q) {
+      let f = filters[tab];
+      f.q = q;
+      f.page = 0;
+      document.querySelector("#matches").innerHTML = matches();
+    }
+    function matches() {
+      const f = filters[tab],
+        q = f.q.normalize("NFKC").toLowerCase().trim();
+      const rows = catalog()
+        .sort((a, b) => Number(b.j === -1) - Number(a.j === -1))
+        .filter((x) => tab === 1 || x.type === tab)
+        .filter(
+          (x) =>
+            f.filter === "すべて" ||
+            (f.filter === "保存済み"
+              ? prefs.pins.includes(x.j)
+              : [x.topic, x.status].includes(f.filter)),
+        )
+        .filter((x) =>
+          [
+            x.req,
+            x.j === -1 ? "R-B1 #B1" : "",
+            x.label,
+            x.topic,
+            x.words,
+            x.rule,
+            x.value,
+            x.status,
+            "R-" + String(x.j + 1).padStart(2, "0"),
+            x.type === 3 ? "#" + (126 + x.j) : "",
+            ...(prefs.comments[x.j] || []).map((m) => m.text),
+          ]
+            .join(" ")
+            .normalize("NFKC")
+            .toLowerCase()
+            .includes(q),
+        );
+      const last = Math.max(0, Math.ceil(rows.length / 5) - 1);
+      f.page = Math.min(f.page, last);
+      const start = f.page * 5;
+      return !rows.length
+        ? "<p>該当する項目はありません。</p>" +
+            b("絞り込みを解除", "filters[tab].q='';applyFilter('すべて')")
+        : '<div class="row"><small>' +
+            rows.length +
+            " 件中 " +
+            (start + 1) +
+            "〜" +
+            Math.min(start + 5, rows.length) +
+            " 件</small>" +
+            (f.page ? b("← 前へ", "filters[tab].page--;render()") : "") +
+            (last > f.page
+              ? b("次へ →", "filters[tab].page++;render()", "end")
+              : "") +
+            "</div>" +
+            rows
+              .slice(start, start + 5)
+              .map(visualRow)
+              .join("");
+    }
+    function library(title) {
+      const f = filters[tab];
+      return (
+        '<div class="row"><h1>' +
+        title +
+        "</h1>" +
+        (tab === 1 ? b("＋ 要求を追加", "go('new',0,1)", "end light") : "") +
+        '</div><input type="search" aria-label="一覧を検索" placeholder="キーワード・番号で検索" value="' +
+        esc(f.q) +
+        '" oninput="filterResults(this.value)"><div class="row wrap filters">' +
+        [
+          "すべて",
+          "保存済み",
+          ...(tab === 1
+            ? ["再注文", "未整理"]
+            : tab === 2
+              ? ["検討中", "保留中"]
+              : ["開発中", "バックログ"]),
+        ]
+          .map((x) =>
+            b(x, "applyFilter('" + x + "')", f.filter === x ? "selected" : ""),
+          )
+          .join("") +
+        '</div><div id="matches">' +
+        matches() +
+        "</div>"
+      );
+    }
+    function pin() {
+      prefs.pins = prefs.pins.includes(i)
+        ? prefs.pins.filter((j) => j !== i)
+        : [...prefs.pins, i];
+      persist();
+      render();
+    }
+    function saveWords(form) {
+      const text = form.words.value.trim();
+      if (!text) return;
+      if (view === "new") {
+        prefs.requests.push(text);
+        persist();
+        filters[1].q = "";
+        filters[1].filter = "未整理";
+        filters[1].page = Math.floor((prefs.requests.length - 1) / 5);
+        openRecord(catalog().length - 2, 1);
+        return;
+      }
+      (prefs.comments[i] ??= []).push({ text, kind: form.kind.value });
+      persist();
+      render();
+    }
+    function editor() {
+      const adding = view === "new";
+      return (
+        '<form onsubmit="event.preventDefault();saveWords(this)">' +
+        (adding
+          ? ""
+          : '<select name="kind" aria-label="追記の種類"><option>別の案</option><option>未解決の問い</option><option>受け入れ条件の案</option><option>気づき</option></select>') +
+        '<textarea name="words" aria-label="内容" rows="3" required maxlength="280" placeholder="' +
+        (adding
+          ? "例）いつもの豆が売り切れた時に、似た豆を知りたい"
+          : "チームで話したことや、選択肢になかった案をひと言") +
+        '"></textarea><button class="primary">' +
+        (adding ? "要求を残す" : "追記する") +
+        "</button></form>"
+      );
+    }
+    function annotations() {
+      return (
+        (prefs.comments[i] || [])
+          .map(
+            (m, j) =>
+              '<div class="note"><small>' +
+              esc(m.kind) +
+              "</small><p>" +
+              esc(m.text) +
+              "</p>" +
+              b(
+                "追記を取り消す",
+                "prefs.comments[i].splice(" + j + ",1);persist();render()",
+              ) +
+              "</div>",
+          )
+          .join("") +
+        "<details><summary>＋ 自分の言葉で追記</summary>" +
+        editor() +
+        "</details>"
+      );
+    }
+    const fold = (label, body) =>
+      "<details><summary>" + label + "</summary><p>" + body + "</p></details>";
+    function context(n) {
+      const d = data[i],
+        x = info[i],
+        s = state[i];
+      return (
+        fold("背景と対象範囲", "「" + d[1] + "」<br>" + x[2]) +
+        fold(
+          "未解決の問い",
+          (s.q && !Number.isInteger(n) ? s.q + "<br>" : "") + x[1],
+        ) +
+        fold(
+          "具体例と受け入れ条件" + (n == null ? "の案" : ""),
+          (n == null ? [0, 1] : [n])
+            .map(
+              (k) => "<b>" + d[k + 3] + "</b><br>" + d[5 + k] + "。" + x[4 + k],
+            )
+            .join("<br>") +
+            "<br>共通　" +
+            d[8],
+        ) +
+        fold("価値の検証方法", x[3]) +
+        fold(
+          "バックログ情報と完成の定義",
+          "プロダクトゴール　また飲みたい一杯に出会えること。<br>順序　POと相談中<br>サイズ　" +
+            (i === 2 ? "3ポイント（例）" : "開発者と見積もる予定") +
+            "<br>共通の完成の定義（例）　レビュー、回帰テスト、アクセシビリティ確認を完了。",
+        )
+      );
+    }
+    function render() {
+      const title = ["ホーム", "要求", "PBI候補", "PBI"];
+      const counts = [
+        0,
+        catalog().length,
+        ...[2, 3].map((n) => catalog().filter((x) => x.type === n).length),
+      ];
+      document.querySelector("nav").innerHTML = title
+        .map((l, j) =>
+          b(
+            l + (j ? "<small>" + counts[j] + "</small>" : ""),
+            "browse(" + j + ")",
+            tab === j ? "on" : "",
+          ),
+        )
+        .join("");
+
+      const article = document.querySelector("article");
+      document.querySelector("header small").textContent = tab
+        ? "珈琲便り　/　" + title[tab]
+        : "再注文のリファインメント";
+      const top =
+        '<div class="row">' +
+        b("← " + title[tab] + "へ", "browse(tab)") +
+        b(prefs.pins.includes(i) ? "★ 保存済み" : "☆ 保存", "pin()", "end") +
+        "</div>";
+      if (view === "list") {
+        article.innerHTML = library(title[tab]);
+        return;
+      }
+      if (view === "new") {
+        article.innerHTML =
+          b("← 要求へ", "browse(1)") +
+          "<h1>新しい要求</h1><p>まだ案が浮かばなくても、困ったことだけで残せます。</p>" +
+          editor();
+        return;
+      }
+      if (view === "brew") {
+        article.innerHTML = top + brewPage() + annotations();
+        return;
+      }
+      if (view === "sample") {
+        const x = catalog()[i];
+        article.innerHTML =
+          top +
+          "<small>" +
+          x.topic +
+          " ・ " +
+          x.status +
+          "</small><h1>" +
+          esc(tab === 1 ? x.req : x.label) +
+          "</h1>" +
+          (x.type === 1
+            ? "<p>次の対話で、誰がどう困っているかを確かめましょう。</p>"
+            : "<p>" +
+              x.value +
+              "。</p>" +
+              (tab === 1
+                ? '<div class="voice">' +
+                  (x.type === 1 ? bubble : picture(i)) +
+                  "<div><small>お客さまの声（例）</small><p>「" +
+                  esc(x.req) +
+                  "」</p></div></div>"
+                : "") +
+              (tab === 1 ? "" : demo()) +
+              fold(tab === 3 ? "受け入れ条件" : "受け入れ条件の案", x.rule) +
+              row(
+                tab === 1 ? title[x.type] : "もとの要求",
+                tab === 1 ? x.label : x.req,
+                "openRecord(i," + (tab === 1 ? x.type : 1) + ")",
+              )) +
+          annotations();
+        return;
+      }
+
+      const d = data[i],
+        s = state[i],
+        done = s.p != null;
+      const choices =
+        i === 0
+          ? '<div class="pairChoices">' +
+            [
+              '<span class="mini">' +
+                bag.replace("<svg", '<svg class="bag"') +
+                '<span><small>前回 ¥1,100</small><span class="price">¥1,200</span><br><span class="dot">＋¥100</span></span></span>',
+              '<span class="mini"><span class="mock">前回より＋¥100<div>追加しますか？</div></span></span>',
+            ]
+              .map((m, n) =>
+                b(
+                  m +
+                    '<span class="name">' +
+                    d[3 + n] +
+                    "</span><span>試してみる　→</span>",
+                  "trial(" + n + ")",
+                  "option",
+                ),
+              )
+              .join("") +
+            "</div>"
+          : '<div class="pairChoices">' +
+            [0, 1]
+              .map((n) =>
+                b(
+                  '<span class="mini">' +
+                    (n
+                      ? '<span class="mock">前回は中挽き<div>挽き方を選ぶ</div></span>'
+                      : bag.replace("<svg", '<svg class="bag"') +
+                        "<span>前回と同じ<br>✓ 中挽き</span>") +
+                    '</span><span class="name">' +
+                    d[3 + n] +
+                    "</span><span>案 " +
+                    (n ? "B" : "A") +
+                    " を試す →</span>",
+                  "trial(" + n + ")",
+                  "option",
+                ),
+              )
+              .join("") +
+            "</div>";
+      const threads =
+        '<div class="note"><small>お客さまの声</small><p>「' +
+        d[1] +
+        "」</p></div>";
+      const linked = row("もとの要求　R-0" + (i + 1), d[0], "go('detail',i,1)");
+      const result = row(
+        done
+          ? "PBI　#" + (126 + i)
+          : s.q
+            ? "PBI候補　・　保留中"
+            : "PBI候補　・　検討中",
+        done ? d[s.p + 3] : d[2],
+        "go('detail',i," + (done ? 3 : 2) + ")",
+      );
+      const back = b("← " + title[tab] + "へ", "browse(tab)");
+      const defer = b("まだ決めずに、問いを残す", "go('hold')");
+      const head = (x) => "<h1>" + x + "</h1>";
+      const goal = "<p>確かめたいこと　" + d[7] + "。</p>";
+      const spec = (n) =>
+        '<div class="box"><small>もとの要求</small><h2>' +
+        d[0] +
+        "</h2><small>受け入れ条件</small><p>・" +
+        d[5 + n] +
+        "<br>・" +
+        d[8] +
+        "</p><small>選んだ理由</small><div>" +
+        (view === "draft" ? reason || "下で選べます" : s.reason) +
+        "</div></div>" +
+        goal;
+      let h = "";
+      if (view === "home") {
+        h =
+          '<div class="banner"><small>美咲さんが聞いたお客様の声</small><b>「同じ豆だから、<br>同じ値段だと思った」</b></div>';
+        h += done
+          ? head("昨日の話から生まれたPBI") +
+            result +
+            b("昨日の会話を見る", "go('talk')") +
+            b("ほかの候補を見る", "browse(2)", "light")
+          : head(d[2]) +
+            (s.q
+              ? '<div class="note">次に話すこと　' + s.q + "</div>"
+              : "<p>お客様のつもりで、気になる方を試してください。</p>") +
+            choices +
+            '<div class="row under">' +
+            b("どちらもしっくりこない", "go('hold')") +
+            b("昨日の会話を見る", "go('talk')") +
+            "</div>";
+      } else if (view === "talk") {
+        h =
+          back +
+          head("昨日のリファインメント") +
+          threads +
+          "<p><b>美咲</b>　再注文だと、値段を見ずに買っちゃうかも。</p><p><b>蓮</b>　でも、毎回確認するのは面倒じゃない？</p><p><b>葵</b>　値上がりした時だけならどうかな。</p><hr><b>Relay　話しながら整理しておいたよ。</b>" +
+          linked +
+          result;
+      } else if (view === "detail") {
+        h =
+          top +
+          (tab === 1
+            ? head(d[0]) +
+              '<div class="voice">' +
+              picture(i) +
+              "<div><small>お客さまの声</small><p>「" +
+              d[1] +
+              "」</p></div></div>" +
+              goal +
+              result +
+              (i === 0 ? b("昨日の会話を見る", "go('talk',0,0)") : "")
+            : done
+              ? head(d[s.p + 3]) +
+                b(
+                  '<span class="thumb">' +
+                    picture(i) +
+                    "<span>" +
+                    miniTitles[i] +
+                    "</span></span><span><small>選んだ完成イメージ</small><b>" +
+                    d[s.p + 3] +
+                    '</b><span class="peek">完成イメージを試す　→</span></span>',
+                  "trial(s.p)",
+                  "visualRow",
+                ) +
+                spec(s.p) +
+                context(s.p) +
+                linked
+              : head(d[2]) +
+                "<p>価値の仮説　" +
+                info[i][0] +
+                "のために、" +
+                d[7] +
+                "。</p>" +
+                (s.q ? "<p>保留中　" + s.q + "</p>" : "") +
+                '<div class="demoTitle">完成イメージ<small>2案を試せます</small></div>' +
+                choices +
+                defer +
+                context(null) +
+                linked) +
+          annotations();
+      } else if (view === "trial") {
+        h =
+          back +
+          head(d[a + 3]) +
+          "<small>完成イメージ　・　お客さまになって注文してみよう</small>" +
+          shop() +
+          b("もう一方を試す　→ " + d[4 - a], "trial(1-a)", "light") +
+          (done
+            ? result
+            : b("この案でPBIの下書きを見る", "go('draft')", "primary") + defer);
+      } else if (view === "draft") {
+        h =
+          b("← 試作に戻る", "go('trial')") +
+          "<small>　PBIの下書き</small>" +
+          head(d[a + 3]) +
+          spec(a) +
+          context(a) +
+          '<b>チームで大事にしたいのは？</b><div class="row wrap">' +
+          notes
+            .map((n, j) =>
+              b(
+                (reason === n ? "✓ " : "") + n,
+                "reason=notes[" + j + "];render()",
+                reason === n ? "selected" : "box",
+              ),
+            )
+            .join("") +
+          "</div>" +
+          (reason ? b("PBIに登録する", "decide()", "primary") : "") +
+          defer;
+      } else if (view === "hold") {
+        h =
+          back +
+          head("次に、何を話そうか？") +
+          "<p>" +
+          d[2] +
+          "　この問いは候補に残ります。</p>" +
+          questions
+            .map((x, j) =>
+              row("この理由で保留", x, "decide(questions[" + j + "])"),
+            )
+            .join("") +
+          annotations() +
+          b("2案を見直す", "go('detail',i,2)");
+      } else if (view === "saved") {
+        h =
+          head(done ? "PBIに登録しました" : "問いを残しました") +
+          "<p>" +
+          (done ? "選んだ理由と、もとの要求も一緒に残しました。" : s.q) +
+          "</p>" +
+          result +
+          linked +
+          b("直前の変更を取り消す", "undo()");
+      }
+      if (view === "draft") h += annotations();
+      article.innerHTML = h;
+      if (!persistent)
+        document.querySelector("#status").textContent =
+          "体験版 · この画面を閉じるまで";
+    }
+    function route() {
+      const hash = location.hash;
+      if (hash === "#brew") openRecord(-1, 1);
+      else if (hash === "#paper") openRecord(-1, brewRecord().type);
+      else browse({ "#ideas": 2, "#requests": 1, "#pbi": 3 }[hash] || 0);
+    }
+    window.addEventListener("hashchange", route);
+    route();
+  </script>
+</html>

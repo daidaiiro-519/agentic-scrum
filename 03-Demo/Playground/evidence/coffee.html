@@ -1,0 +1,25 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>珈琲便り｜再注文サンプル</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#293f35;font:15px/1.45 sans-serif}article{width:200px;text-align:center;background:white}header{height:84px;background:linear-gradient(135deg,#fff7e6,#f5e3c6);display:grid;place-items:center}svg{width:62px;height:75px;transform:rotate(-6deg)}h1{font-size:17px;margin:9px 0 0}strong{font:bold 25px Georgia}small{display:block;color:#617468;font-size:13px}aside{height:29px;display:grid;place-items:center}mark{background:#e5f3e8;color:#14614b;border-radius:8px;padding:2px 9px;font-size:14px;font-weight:bold}section{height:48px;display:flex;align-items:center;justify-content:center;gap:10px}button{background:white;border:1px solid #ced9d0;color:#165d48;font:bold 20px sans-serif;border-radius:12px;width:42px;height:37px}button:disabled{opacity:.4}footer{font-size:13px;color:#637469;padding-bottom:10px}
+</style>
+<article><header><svg width="91" height="108" viewBox="0 0 90 110"><ellipse cx="45" cy="100" rx="40" ry="6" fill="#dfc8aa"/><path fill="#bb8352" d="M17 7H75L84 98H6Z"/><path fill="#e1b784" d="M17 10H72L66 24L69 95H8L17 25Z"/><path fill="#cc9967" d="M14 6L76 4L74 17L14 19Z"/><rect x="19" y="33" width="43" height="48" rx="2" fill="#fff5db"/><path fill="#316351" d="M19 72L33 54L39 62L47 51L62 70V81H19Z"/><circle cx="34" cy="45" r="6" fill="#ed9750"/></svg></header><h1>朝のブレンド</h1><small>200g ／ 袋</small><strong></strong><aside><mark></mark></aside><section><button aria-label="減らす">−</button><b></b><button aria-label="増やす">＋</button></section><footer></footer></article>
+<script>
+const params = new URLSearchParams(location.search);
+const previous = [1100,1200,null][Number(params.get('case')) || 0];
+const unit=1200;
+const el = tag => document.querySelector(tag);
+const buttons=document.querySelectorAll('button');
+if(params.get('layout')==='original') el('footer').after(el('aside'));
+let quantity=1;
+function display(){
+ const diff=previous===null?null:(unit-previous)*quantity;
+ el('mark').textContent=diff===null?'前回価格は不明':diff===0?'変更なし':'＋¥'+diff;
+ el('strong').textContent='¥'+(unit*quantity).toLocaleString('ja-JP');
+ el('b').textContent=quantity+'袋';
+ el('footer').textContent=previous===null?'前回の記録なし':'前回 ¥'+(quantity*previous).toLocaleString('ja-JP');
+ buttons[0].disabled=quantity===1;buttons[1].disabled=quantity===2;
+}
+buttons[0].onclick=()=>{quantity--;display()};
+buttons[1].onclick=()=>{quantity++;display()};
+display();
+</script></html>

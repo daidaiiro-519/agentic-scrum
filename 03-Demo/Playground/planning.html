@@ -1,0 +1,6409 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Relay ｜ 月曜のプランニング</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f6f5ef;
+      color: #203c36;
+      font:
+        15px/1.65 system-ui,
+        "Hiragino Sans",
+        sans-serif;
+      margin: 0;
+      padding: 4vh 12px;
+      overflow-wrap: anywhere;
+    }
+    main,
+    footer {
+      max-width: 680px;
+      margin: auto;
+    }
+    main {
+      background: #fffefa;
+      box-shadow: 0 10px 40px #4534190d;
+      border: 1px solid #dedfd5;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    header,
+    nav,
+    .row,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header,
+    footer {
+      padding: 14px 22px;
+    }
+    header b {
+      font: bold 25px Georgia;
+      color: #17493e;
+    }
+    small,
+    footer,
+    summary {
+      color: #66746b;
+      font-size: 13px;
+    }
+    header small,
+    footer button,
+    .row .end {
+      margin-left: auto;
+    }
+    button {
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: #196550;
+      padding: 10px;
+      border-radius: 12px;
+      transition: background 0.15s;
+    }
+    button:hover {
+      background: #edf2e9;
+    }
+    button:active {
+      transform: translateY(1px);
+    }
+    nav {
+      border-bottom: 1px solid #e2e6dc;
+      padding: 0 18px;
+      gap: 0;
+    }
+    nav button {
+      flex: 1;
+      border-radius: 0;
+      border-bottom: 3px solid transparent;
+      color: #64726c;
+      padding: 9px 1px;
+    }
+    nav .on {
+      border-color: #206855;
+      color: #145845;
+    }
+    nav small {
+      margin-left: 5px;
+      font-size: 11px;
+    }
+    article {
+      padding: 24px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0 0 12px;
+    }
+    h1 {
+      font-size: 23px;
+      letter-spacing: -0.04em;
+      line-height: 1.45;
+    }
+    h2 {
+      font-size: 18px;
+    }
+    p {
+      color: #4d5f57;
+    }
+
+    .primary,
+    .primary:hover {
+      background: #17624e;
+      color: white;
+      padding: 13px 20px;
+      width: 100%;
+      margin-top: 12px;
+    }
+    .primary:hover {
+      background: #104737;
+    }
+    .light,
+    .selected {
+      background: #e6f1e8;
+    }
+    .box,
+    .item {
+      display: block;
+      border: 1px solid #dedfd4;
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      margin: 12px 0;
+      width: 100%;
+      text-align: left;
+    }
+    .item:after {
+      content: "›";
+      float: right;
+      font-size: 22px;
+      line-height: 1;
+    }
+    .item small {
+      display: block;
+      font-weight: 400;
+      margin-bottom: 3px;
+    }
+    .note {
+      background: #f5f3e9;
+      padding: 14px;
+      border-radius: 14px;
+      margin: 12px 0;
+    }
+    .note p:last-child {
+      margin-bottom: 0;
+    }
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .choices button {
+      border: 1px solid #d7ded2;
+      text-align: left;
+      padding: 14px;
+    }
+    .choices b {
+      display: block;
+      font-size: 16px;
+    }
+    .choices small {
+      display: block;
+      font-weight: 400;
+      margin: 5px 0;
+    }
+    .choices .selected {
+      border: 2px solid #236650;
+    }
+    .wrap {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .wrap button {
+      font-size: 14px;
+    }
+    .shop {
+      background: #fff9ee;
+      color: #543927;
+      border: 1px solid #e6d8c7;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 16px 0;
+    }
+    .shop button {
+      background: #704229;
+      color: white;
+      padding: 10px 14px;
+    }
+    .shop button.alt {
+      background: white;
+      color: #704229;
+      border: 1px solid #dbccbb;
+    }
+    .shop strong {
+      font-size: 22px;
+    }
+    .shop em {
+      font: 600 14px system-ui;
+      color: #b14118;
+      background: #ffe5cd;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+    .shop .row {
+      gap: 15px;
+    }
+    .shop .row + div {
+      margin-top: 14px;
+    }
+    .shop small {
+      color: #85593e;
+    }
+    .shop button:disabled {
+      opacity: 0.45;
+    }
+    summary {
+      cursor: pointer;
+      padding: 8px 0;
+    }
+    footer {
+      font-size: 12px;
+    }
+    footer button {
+      padding: 5px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #e8e6de;
+      margin: 18px 0;
+    }
+    @media (max-width: 540px) {
+      body {
+        padding: 10px 6px;
+        font-size: 14px;
+      }
+      article {
+        padding: 16px;
+      }
+      header,
+      footer {
+        padding: 10px 14px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+      nav {
+        padding: 0 6px;
+      }
+      .choices button,
+      .shop {
+        padding: 11px;
+      }
+      .choices b {
+        font-size: 14px;
+      }
+      .shop .row {
+        gap: 7px;
+      }
+      .shop button {
+        padding: 9px;
+      }
+      .shop svg {
+        width: 68px;
+      }
+      nav small {
+        margin-left: 3px;
+      }
+      .row {
+        gap: 5px;
+      }
+    }
+    .banner {
+      background: #fff3de;
+      position: relative;
+      isolation: isolate;
+      padding: 19px clamp(15px, 4vw, 25px);
+      min-height: 110px;
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .banner:after {
+      content: "";
+      position: absolute;
+      inset: 0 0 0 49%;
+      background: url(table.png) center center/cover;
+      z-index: -1;
+      mask-image: linear-gradient(90deg, transparent, #000 33%);
+    }
+    .banner b {
+      color: #493224;
+      font:
+        700 21px/1.5 "Yu Mincho",
+        "Noto Serif CJK JP",
+        serif;
+      max-width: 57%;
+    }
+    .banner small {
+      color: #83502e;
+      margin-bottom: 6px;
+    }
+    .pairChoices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0 10px;
+    }
+    .option {
+      align-items: stretch;
+      flex-direction: column;
+      justify-content: start;
+      gap: 9px;
+      text-align: left;
+      padding: 12px;
+      border-radius: 15px;
+      min-width: 0;
+    }
+    .option:hover {
+      border-color: #17624e;
+    }
+    .option .name {
+      font-size: 15px;
+    }
+    .mini {
+      background: #fbf5eb;
+      border-radius: 10px;
+      padding: 14px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 118px;
+      color: #573926;
+    }
+    .mini .bag {
+      width: 64px;
+      height: 76px;
+    }
+    .price {
+      font: bold 21px/1.25 system-ui;
+    }
+    .mini small {
+      display: block;
+      font-size: 11px;
+      color: #765c44;
+      font-weight: 500;
+    }
+    .mock {
+      background: white;
+      padding: 11px;
+      border-radius: 9px;
+      box-shadow: 0 3px 10px #53311217;
+      text-align: center;
+    }
+    .mock div {
+      margin-top: 7px;
+      border-radius: 6px;
+      padding: 3px 12px;
+      background: #72452c;
+      color: white;
+      font-size: 11px;
+    }
+    @media (max-width: 510px) {
+      .pairChoices {
+        gap: 8px;
+      }
+      .option {
+        padding: 8px;
+        gap: 6px;
+      }
+      .option .name {
+        font-size: 13px;
+      }
+      .mini {
+        padding: 5px 3px;
+        gap: 2px;
+        height: 103px;
+        font-size: 12px;
+      }
+      .mini .bag {
+        width: 35px;
+      }
+      .price {
+        font-size: 16px;
+      }
+      .mock {
+        padding: 9px 4px;
+      }
+      .banner b {
+        font-size: 16px;
+      }
+      .banner:after {
+        left: 51%;
+        background-position: 54% center;
+      }
+      .banner {
+        min-height: 96px;
+      }
+    }
+    body {
+      background: #f7f7f3;
+      padding: clamp(10px, 3vw, 26px) 12px;
+      color: #253a31;
+    }
+    header,
+    main,
+    footer {
+      max-width: 668px;
+      margin: auto;
+    }
+    header {
+      padding: 0 4px 12px;
+      font-size: 14px;
+      font-weight: bold;
+      gap: 7px;
+    }
+    header b {
+      font: inherit;
+      color: inherit;
+    }
+    header small {
+      margin: 0;
+      font-size: 12px;
+    }
+    .face {
+      background: url(table.png) 56% 74% / 690% auto;
+      height: 32px;
+      width: 32px;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px white;
+    }
+    main {
+      border-radius: 21px;
+      background: white;
+      border-color: #e8e5db;
+      box-shadow: 0 6px 26px #624a2310;
+    }
+    article {
+      --pad: clamp(15px, 4vw, 25px);
+      padding: var(--pad);
+    }
+    .banner {
+      margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) var(--pad);
+    }
+    .banner small {
+      font-size: 12px;
+    }
+    h1 {
+      font-size: clamp(17px, 3.5vw, 21px);
+      margin-bottom: 6px;
+    }
+    h1 + p {
+      font-size: 13px;
+    }
+    .option {
+      display: flex;
+      border: 1px solid #dce0d6;
+      background: white;
+      font-size: 13px;
+    }
+    .name {
+      color: #253a31;
+    }
+    .mini {
+      width: 100%;
+    }
+    .mini small {
+      margin: 0;
+    }
+    .dot {
+      color: #bc4317;
+      font-size: 12px;
+    }
+    .under {
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .under button {
+      padding: 6px 3px;
+    }
+    .under button:last-child {
+      color: #687267;
+    }
+    nav {
+      border-top: 1px solid #e8e5db;
+      border-bottom: 0;
+      padding: 3px 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.35fr 0.95fr;
+      font-size: 13px;
+    }
+    nav button {
+      border: 0;
+      border-radius: 10px;
+    }
+    nav .on {
+      color: #136b56;
+      background: #eef5ef;
+    }
+    footer {
+      justify-content: center;
+      padding: 9px 0;
+      gap: 12px;
+    }
+    footer button {
+      margin: 0;
+    }
+    @media (max-width: 360px) {
+      .mini .bag {
+        width: 22px;
+      }
+      .mock div {
+        padding: 3px;
+      }
+      .banner b {
+        font-size: 14px;
+      }
+      .banner small,
+      nav small {
+        font-size: 10px;
+      }
+      .name,
+      .under,
+      nav {
+        font-size: 12px !important;
+      }
+      .option {
+        padding: 5px;
+      }
+      .mini {
+        font-size: 11px;
+      }
+      .price {
+        font-size: 14px;
+      }
+    }
+
+    input,
+    textarea,
+    select {
+      font: inherit;
+      color: inherit;
+      display: block;
+      width: 100%;
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px solid #ced8d1;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+    details {
+      padding: 3px 0;
+      border-bottom: 1px solid #eee9df;
+    }
+    summary {
+      font-size: 14px;
+      font-weight: 600;
+      color: #17624e;
+    }
+    details p {
+      font-size: 14px;
+      padding: 5px;
+    }
+    .filters button {
+      padding: 7px;
+      font-size: 13px;
+    }
+    .filters {
+      margin: 8px 0;
+    }
+    #matches .item {
+      margin: 7px auto;
+      padding: 10px 14px;
+    }
+    #matches .row {
+      min-height: 40px;
+    }
+    .note p {
+      white-space: pre-wrap;
+    }
+    .visualRow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+      padding: 9px;
+      margin: 9px 0;
+      border: 1px solid #e1e2d8;
+      border-radius: 16px;
+      color: #233b32;
+      background: #fff;
+    }
+    .visualRow:hover,
+    .option:hover {
+      background: #fffdf7;
+      border-color: #69937b;
+    }
+    .visualRow small,
+    .peek {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .visualRow b {
+      display: block;
+      margin: 2px 0;
+      line-height: 1.45;
+    }
+    .peek {
+      color: #12614c;
+      font-weight: 700;
+    }
+    .thumb {
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 78px;
+      align-items: center;
+      background: #fcf4e6;
+      border-radius: 10px;
+      padding: 3px;
+      color: #844824;
+      font-size: 11px;
+    }
+    .thumb svg {
+      width: 44px;
+      height: 50px;
+    }
+    .demoTitle {
+      display: flex;
+      gap: 10px;
+      font-weight: bold;
+      align-items: center;
+      margin: 12px 0 6px;
+    }
+    .demoTitle small {
+      font-weight: 500;
+      font-size: 12px;
+      color: #547462;
+    }
+    #demo {
+      border: 1px solid #eadecb;
+      padding: 16px;
+      background: linear-gradient(125deg, #fffaf1, #fbefdc);
+      color: #623d24;
+      border-radius: 17px;
+      margin-bottom: 16px;
+    }
+    .scene,
+    .switches {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .scene {
+      margin: 10px 0 14px;
+    }
+    .scene strong {
+      font-size: clamp(16px, 4vw, 22px);
+    }
+    .scene svg {
+      width: 23%;
+      max-width: 86px;
+    }
+    .scene > div {
+      flex: 1;
+      font-size: 13px;
+    }
+    .switches {
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .switches button {
+      font-size: 14px;
+      flex: auto;
+      background: white;
+      color: #774425;
+      border: 1px solid #dfcbb5;
+    }
+    .switches button[aria-pressed="true"],
+    .switches button.light {
+      background: #75432a;
+      color: white;
+    }
+    @media (max-width: 360px) {
+      .visualRow {
+        gap: 8px;
+        padding: 6px;
+      }
+      .thumb {
+        flex-basis: 60px;
+      }
+      .switches button {
+        font-size: 12px;
+      }
+    }
+    .voice,
+    .desk {
+      background: #faf2e3;
+      padding: 16px;
+      border-radius: 16px;
+      margin: 14px 0;
+    }
+    .voice {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      color: #734227;
+    }
+    .voice svg {
+      width: 22%;
+      flex: none;
+    }
+    .voice p {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 4px 0;
+    }
+    .desk {
+      background:
+        repeating-linear-gradient(93deg, #f4e6cf55 0 2px, transparent 2px 16px),
+        linear-gradient(125deg, #f3e6d2, #e5c49a);
+      padding: clamp(10px, 3vw, 26px);
+    }
+    .paper {
+      background: #fffdf5;
+      color: #194b40;
+      padding: 5%;
+      font-size: clamp(13px, 2.4vw, 17px);
+      box-shadow: 0 4px 13px #77491e30;
+    }
+    .imprint {
+      font-size: 0.76em;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #ccc4a9;
+      padding-bottom: 0.6em;
+    }
+    .printTitle {
+      display: flex;
+      align-items: center;
+      gap: 6%;
+      font-family: serif;
+      padding: 0.6em 0;
+    }
+    .printTitle svg {
+      width: 23%;
+    }
+    .printTitle b {
+      font-size: 1.15em;
+    }
+    .printTitle div div {
+      font-size: 1.4em;
+      color: #964623;
+      font-weight: bold;
+    }
+    .instructions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75em;
+      border-top: 1px solid #ccc4a9;
+      padding-top: 0.8em;
+    }
+    .instructions b,
+    .instructions span {
+      display: block;
+      font-size: 0.88em;
+    }
+    .instructions i {
+      font: italic bold 1.15em Georgia;
+      color: #b65d29;
+      margin-right: 0.3em;
+    }
+    .steps .instructions {
+      display: block;
+      border: none;
+      padding: 0;
+    }
+    .steps .instructions > div {
+      padding: 0.6em 0;
+      border-top: 1px solid #ccc4a9;
+      display: flex;
+      gap: 5%;
+    }
+    .steps .instructions b {
+      width: 35%;
+      flex: none;
+      font-size: 1.05em;
+    }
+    .steps .printTitle svg {
+      width: 16%;
+    }
+    .steps .printTitle div div {
+      font: inherit;
+      color: #754728;
+    }
+    @media screen and (max-width: 480px) {
+      .instructions {
+        grid-template-columns: 1fr;
+        gap: 0.4em;
+      }
+      .printTitle div div {
+        font-size: 1.07em;
+      }
+      .steps .instructions > div {
+        display: block;
+      }
+      .steps .instructions b {
+        width: auto;
+      }
+      .steps .printTitle b {
+        font-size: 1em;
+      }
+    }
+    @page {
+      size: 148mm 105mm;
+      margin: 0;
+    }
+    @media print {
+      body:has(.paper) :is(header, footer, nav, article > :not(.desk)) {
+        display: none !important;
+      }
+      body:has(.paper),
+      body:has(.paper) :is(main, article, .desk) {
+        overflow: visible;
+        background: white;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+        border: 0;
+        max-width: none;
+      }
+      .paper {
+        box-shadow: none;
+        width: 148mm;
+        height: 105mm;
+        padding: 8mm;
+        font-size: 12pt;
+        print-color-adjust: exact;
+      }
+    }
+    .thumb {
+      padding: 9px 4px;
+    }
+    .thumb svg {
+      width: 62px;
+      height: 73px;
+    }
+    .visualRow:nth-of-type(2) .thumb {
+      background: #eef3df;
+    }
+    .visualRow:nth-of-type(3) .thumb {
+      background: #f9e5d6;
+    }
+    .visualRow {
+      margin: 12px 0;
+    }
+    .back {
+      padding: 0 0 12px;
+    }
+    .say {
+      margin: 16px 0;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .say .face {
+      flex: none;
+    }
+    .say .human {
+      background-position: 43% 32%;
+      background-size: 495% auto;
+    }
+    .day .say .developer {
+      background-position: 63% 27%;
+      background-size: 590% auto;
+    }
+    .day .bagStepper button:disabled {
+      opacity: 0.4;
+    }
+    .say > div {
+      padding: 8px 14px 12px;
+      background: #f4f5ed;
+      border-radius: 0 15px 15px 15px;
+    }
+    .pick {
+      display: flex;
+      align-items: center;
+      text-align: left;
+      gap: 9px;
+      border: 1px solid #e3e3dc;
+      width: 100%;
+      margin: 8px 0;
+      padding: 13px;
+    }
+    .pick[aria-pressed="true"] {
+      background: #eff6ee;
+      border-color: #83ae95;
+    }
+    .pick small,
+    .line small {
+      margin-left: auto;
+      flex: none;
+    }
+    .pick span {
+      border-radius: 50%;
+      background: #eee;
+      color: #52675b;
+      min-width: 24px;
+      text-align: center;
+    }
+    .pick[aria-pressed="true"] span {
+      background: #24634e;
+      color: white;
+    }
+    .meter {
+      margin: 18px 0 10px;
+    }
+    .track {
+      height: 9px;
+      background: #ebece3;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .track div {
+      height: 100%;
+    }
+    .box p {
+      margin: 6px 0;
+    }
+    .switches button {
+      font-size: 13px;
+    }
+    .line {
+      display: flex;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid #e4e6dd;
+    }
+    .label {
+      display: block;
+      margin: 5px 0;
+    }
+    .primary {
+      margin-bottom: 9px;
+    }
+    @media (max-width: 360px) {
+      .thumb svg {
+        width: 48px;
+        height: 58px;
+      }
+      .thumb {
+        flex-basis: 54px;
+      }
+      .visualRow {
+        font-size: 13px;
+      }
+      .banner small {
+        font-size: 10px;
+      }
+      .banner b {
+        font-size: 15px;
+      }
+    }
+
+    #phase {
+      padding: 14px clamp(15px, 4vw, 25px);
+      background: #f6f9f3;
+      border-bottom: 1px solid #dfe6d9;
+    }
+    #phase .row {
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 14px;
+      color: #235847;
+    }
+    #phase details {
+      border: 0;
+      padding: 0;
+    }
+    #phase summary {
+      font-size: 12px;
+      padding: 5px 0;
+    }
+    #phase p {
+      font-size: 13px;
+      padding: 4px;
+      margin: 4px 0;
+    }
+    #phase .tag {
+      color: #805421;
+      background: #fcebcf;
+      border-radius: 20px;
+      padding: 3px 9px;
+      font-size: 12px;
+    }
+    #phase .topics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-top: 9px;
+    }
+    .topics span {
+      font-size: 13px;
+      text-align: center;
+      color: #617168;
+      border-radius: 9px;
+      padding: 7px 0;
+      background: #e8ede5;
+    }
+    .topics [aria-current] {
+      background: #20614d;
+      color: white;
+      font-weight: bold;
+    }
+    #phase .complete {
+      background: #dfefe2;
+      color: #235847;
+    }
+    .draftGoal {
+      display: flex;
+      gap: 9px;
+      background: #fbf5e9;
+      color: #5c4226;
+      border-radius: 14px;
+      padding: 12px;
+      align-items: center;
+      margin: 12px 0 18px;
+    }
+    .draftGoal svg {
+      width: 47px;
+      height: 55px;
+      flex: none;
+    }
+    .draftGoal small {
+      display: block;
+      color: #83562f;
+      font-size: 12px;
+    }
+    .draftGoal b {
+      font-size: 15px;
+    }
+    .pick small {
+      font-size: 12px;
+    }
+    .muted {
+      color: #5a6961;
+      font-size: 13px;
+    }
+    .back {
+      font-size: 13px;
+    }
+    @media (max-width: 360px) {
+      #phase .row {
+        font-size: 12px;
+      }
+      .topics span {
+        font-size: 12px;
+      }
+    }
+    .ticket {
+      border: 1px solid #dedfd4;
+      border-radius: 15px;
+      padding: 12px 14px;
+      margin: 10px 0;
+    }
+    .ticket .row {
+      justify-content: space-between;
+    }
+    .ticket .end {
+      white-space: nowrap;
+      font-weight: 600;
+      color: #22644e;
+    }
+    .ticket details {
+      border: none;
+      padding: 0;
+    }
+    .ticket summary {
+      font-weight: 500;
+      font-size: 13px;
+    }
+    .ticket p {
+      margin: 2px 0 8px;
+    }
+    .ticket .light {
+      padding: 7px 12px;
+      width: 100%;
+    }
+    .local {
+      font-size: 12px;
+      color: #236950;
+    }
+    .returnBtn {
+      font-size: 12px;
+      padding: 7px;
+    }
+    .views {
+      display: flex;
+      gap: 4px;
+      background: #f1f2ec;
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 16px;
+    }
+    .views button {
+      flex: 1;
+      padding: 8px 0;
+      font-size: 14px;
+      color: #586660;
+    }
+    .views button[aria-pressed="true"] {
+      background: white;
+      color: #145842;
+      box-shadow: 0 1px 5px #3441281c;
+    }
+    .views + .banner {
+      margin: 0 0 14px;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .lanes {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .lanes section {
+      padding: 8px;
+      background: #f3f3ee;
+      border-radius: 14px;
+      --dot: #8d968b;
+    }
+    .lanes section:nth-child(2) {
+      background: #edf2f6;
+      --dot: #577f9b;
+    }
+    .lanes section:nth-child(3) {
+      background: #fff2df;
+      --dot: #c57b27;
+    }
+    .lanes section:nth-child(4) {
+      background: #eaf3eb;
+      --dot: #378260;
+    }
+    .laneHead {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px;
+    }
+    .laneHead i {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--dot);
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+    .tile {
+      background: white;
+      border: 1px solid #283e3019;
+      text-align: left;
+      display: grid;
+      gap: 5px;
+      width: 100%;
+      padding: 12px;
+      margin: 6px 0;
+      color: #294137;
+      box-shadow: 0 2px 5px #352f2606;
+    }
+    .tile small,
+    .tile span {
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .tile span {
+      color: #146550;
+    }
+    .empty {
+      text-align: center;
+      padding: 18px 0;
+      color: #66766b;
+      font-size: 13px;
+    }
+    .lanes .tile {
+      font-size: 14px;
+      padding: 9px;
+    }
+    .lanes .tile small {
+      font-size: 11px;
+    }
+    @media (max-width: 640px) {
+      .lanes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .views button {
+        font-size: 13px;
+      }
+    }
+    @media (min-width: 820px) {
+      body.board main,
+      body.board header,
+      body.board footer {
+        max-width: 910px;
+      }
+    }
+    #homeNav {
+      display: flex;
+      padding: 7px;
+      border-top: 1px solid #e7e7df;
+      gap: 3px;
+    }
+    #homeNav button {
+      flex: 1;
+      color: #60736b;
+      font-size: 14px;
+      padding: 11px 0;
+    }
+    #homeNav button[aria-current] {
+      background: #e7f2e9;
+      color: #125341;
+    }
+    .homeTitle,
+    .goBoard {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .homeTitle {
+      margin: 18px 0 9px;
+      font-size: 15px;
+    }
+    .homeTitle small {
+      border-radius: 12px;
+      background: #f0f3ed;
+      color: #527263;
+      padding: 1px 9px;
+    }
+    .askCard,
+    .reviewRow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      color: #294339;
+    }
+    .askCard {
+      background: #fdf4e5;
+      border: 1px solid #eee1c8;
+      padding: 15px;
+      font-size: 15px;
+      align-items: flex-start;
+    }
+    .askCard .face {
+      flex: none;
+      margin-top: 4px;
+    }
+    .askCard strong {
+      display: block;
+      margin-top: 7px;
+      color: #17614e;
+      font-size: 13px;
+    }
+    .reviewRow {
+      padding: 9px 11px;
+      border: 1px solid #e3e4d8;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .stamp {
+      width: 46px;
+      height: 49px;
+      border-radius: 10px;
+      background: #f7f2e6;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .stamp svg {
+      width: 36px;
+      height: 40px;
+    }
+    .reviewRow small {
+      display: block;
+      font-weight: 400;
+      font-size: 12px;
+    }
+    .reviewRow .end {
+      margin-left: auto;
+    }
+    .goBoard {
+      margin-top: 12px;
+      width: 100%;
+      font-size: 13px;
+      padding: 10px 1px 3px;
+    }
+    .goBoard span:first-child {
+      color: #637267;
+      font-weight: 500;
+    }
+    .quiet {
+      text-align: center;
+      padding: 24px 0;
+    }
+    .quiet svg {
+      width: 80px;
+    }
+    @media (max-width: 360px) {
+      .askCard {
+        font-size: 13px;
+        padding: 11px;
+        gap: 7px;
+      }
+      #homeNav button {
+        font-size: 12px;
+      }
+      .reviewRow {
+        font-size: 13px;
+      }
+    }
+    .why,
+    .conditions {
+      padding: 13px 15px;
+      background: #eff5eb;
+      border-radius: 14px;
+      margin: 12px 0;
+    }
+    .conditions {
+      background: #faf6ee;
+    }
+    .conditions p {
+      margin: 2px 0 8px;
+    }
+    .conditions p:last-child {
+      margin-bottom: 0;
+    }
+    .thumb {
+      justify-content: center;
+      min-height: 78px;
+    }
+    .thumb svg {
+      width: 46px;
+      height: 53px;
+    }
+    .thumb .twobags svg {
+      width: 35px;
+      height: 49px;
+    }
+    .twobags {
+      display: flex;
+      width: 64px;
+      align-items: center;
+      flex: none;
+    }
+    .twobags svg + svg {
+      margin-left: -11px;
+      transform: rotate(8deg);
+    }
+    .ticketPrice {
+      font: bold 16px Georgia;
+      color: #a45027;
+      padding: 9px 1px;
+    }
+    .voice .ticketPrice {
+      white-space: nowrap;
+    }
+    .voice .twobags svg,
+    .scene .twobags svg {
+      width: 35px;
+    }
+    #records .visualRow {
+      margin: 8px 0;
+      padding: 9px;
+    }
+    #records .visualRow:nth-of-type(3n + 2) .thumb {
+      background: #edf4e6;
+    }
+    #records .visualRow:nth-of-type(3n) .thumb {
+      background: #fce7d1;
+    }
+    #records .visualRow b {
+      font-size: 14px;
+    }
+    #records .visualRow .peek {
+      margin-top: 4px;
+    }
+    .under {
+      justify-content: space-between;
+    }
+    .filters {
+      gap: 4px;
+    }
+    .filters button {
+      padding: 7px;
+    }
+    @media (max-width: 355px) {
+      .thumb {
+        flex-basis: 60px;
+      }
+      .thumb .twobags {
+        width: 51px;
+      }
+      .thumb .twobags svg {
+        width: 30px;
+      }
+      .filters button {
+        padding: 5px;
+      }
+    }
+    .ink {
+      vertical-align: middle;
+      flex: none;
+    }
+    .fold {
+      border: 0;
+      border-bottom: 1px solid #eee9df;
+      padding: 0;
+    }
+    .fold summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      list-style: none;
+      padding: 11px 2px;
+      line-height: 1.5;
+    }
+    .fold summary::-webkit-details-marker {
+      display: none;
+    }
+    .fold summary i,
+    .infoLine > .ink {
+      display: grid;
+      place-items: center;
+      background: #e6f1e8;
+      border-radius: 11px;
+      color: #206453;
+    }
+    .fold summary i {
+      width: 34px;
+      height: 34px;
+      flex: none;
+    }
+    .fold:nth-of-type(even) summary i,
+    .infoLine.bulb > .ink,
+    .infoLine.clock > .ink {
+      color: #985525;
+      background: #ffecd1;
+    }
+    .fold summary > .ink {
+      margin-left: auto;
+      width: 17px;
+    }
+    .fold[open] summary > .ink {
+      transform: rotate(180deg);
+    }
+    .inside {
+      padding: 0 2px 14px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .inside > p,
+    .criteria li {
+      position: relative;
+      margin: 0 0 0 9px;
+      border-left: 2px solid #d7e6db;
+      padding: 5px 0 9px 18px;
+    }
+    .inside > p:before,
+    .criteria li:before {
+      content: "";
+      position: absolute;
+      top: 12px;
+      left: -5px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #59927c;
+      box-shadow: 0 0 0 3px white;
+    }
+    .criteria {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+    }
+    .witness,
+    .askTeam,
+    .signal,
+    .pairs > div {
+      padding: 13px;
+      background: #fcf4e6;
+      border-radius: 14px;
+      color: #603f2b;
+    }
+    .witness,
+    .askTeam,
+    .infoLine,
+    .pairs {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .witness > svg {
+      width: 45px;
+      height: 58px;
+      flex: none;
+    }
+    .witness .twobags svg {
+      width: 30px;
+      height: 48px;
+    }
+    .askTeam .face {
+      flex: none;
+    }
+    .inside b,
+    .askTeam b,
+    .infoLine small {
+      display: block;
+    }
+    .witness small,
+    .askTeam small,
+    .signal small,
+    .infoLine small,
+    .pairs small {
+      font-size: 12px;
+      font-weight: 600;
+      color: #736451;
+    }
+    .infoLine {
+      padding: 12px 3px;
+      align-items: flex-start;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .infoLine strong {
+      font-weight: 550;
+    }
+    .infoLine + .infoLine {
+      border-top: 1px dashed #e1ded2;
+    }
+    .infoLine > .ink {
+      padding: 6px;
+      width: 30px;
+      height: 30px;
+      margin-top: 2px;
+    }
+    .infoLine.no > .ink {
+      background: #faebe2;
+      color: #a45032;
+    }
+    .infoLine.link > .ink {
+      background: #eaeff5;
+      color: #51677c;
+    }
+    .conditions {
+      padding: 2px 12px;
+    }
+    .signal {
+      background: #edf5ed;
+      color: #215d49;
+    }
+    .signal b {
+      font-size: 16px;
+      margin-top: 4px;
+    }
+    .pairs {
+      gap: 7px;
+      margin: 9px 0;
+    }
+    .sample svg {
+      height: 37px;
+      width: 30px;
+    }
+    .sample .twobags {
+      justify-content: center;
+      height: 37px;
+    }
+    .sample small,
+    .sample b {
+      display: block;
+    }
+    .pairs.sample > div:first-child {
+      background: #fff;
+    }
+    .pairs > div {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+    }
+    .pairs > div:last-child {
+      background: #eef3ed;
+      color: #245640;
+    }
+    .tile .workArt {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 47px;
+      background: #fcf3e5;
+      border-radius: 12px;
+    }
+    .workArt svg {
+      width: 32px;
+      height: 40px;
+    }
+    #homeNav button .ink {
+      display: block;
+      margin: 0 auto 3px;
+    }
+    .why > .ink {
+      margin-right: 6px;
+      color: #956332;
+    }
+    .why > div {
+      margin-top: 4px;
+    }
+    .views .ink {
+      display: block;
+      margin: 0 auto 3px;
+    }
+    .inside form {
+      background: #f7f7f1;
+      padding: 10px;
+      border-radius: 14px;
+    }
+    .inside form select,
+    .inside form textarea {
+      background: white;
+      max-width: 100%;
+    }
+    @media print {
+      #homeNav {
+        display: none;
+      }
+    }
+    .rev {
+      --pine: #196450;
+      --mint: #e7f3ec;
+      --mist: #f4f7f3;
+      --edge: #d6e2da;
+      --text: #243f36;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .rev .banner {
+      margin: 0 0 12px;
+    }
+    .rev .banner b,
+    .rev .banner small {
+      color: var(--text);
+    }
+    .rev .banner {
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .rev .switches button[aria-pressed="true"],
+    .rev .primary {
+      background: var(--pine);
+      color: white;
+      border-color: var(--pine);
+    }
+    .rev .switches {
+      margin: 8px 0;
+      gap: 5px;
+    }
+    .rev .switches button {
+      background: white;
+      color: var(--pine);
+      border-color: var(--edge);
+      font-size: 13px;
+      padding: 10px 3px;
+      min-width: 0;
+      line-height: 1.45;
+    }
+    .rev .techLead {
+      padding: 10px 0;
+      color: var(--text);
+    }
+    .rev .beans {
+      background: var(--mist);
+      border: 1px solid var(--edge);
+      border-radius: 18px;
+      padding: 4px 10px 10px;
+    }
+    .rev .demoSource {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 9px 0;
+      color: var(--pine);
+      font-size: 12px;
+    }
+    .rev .demoSource b {
+      border: 1px dashed var(--pine);
+      border-radius: 6px;
+      padding: 1px 6px;
+    }
+    .rev .sampleShop {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 4px;
+      color: var(--text);
+      min-height: 111px;
+    }
+    .sampleShop svg {
+      width: 27%;
+      max-width: 95px;
+      height: auto;
+      flex: none;
+      transform: rotate(-5deg);
+    }
+    .rev .newPrice {
+      font: bold 28px Georgia;
+      margin: 1px 0 4px;
+    }
+    .rev .delta {
+      display: inline-block;
+      color: var(--pine);
+      background: var(--mint);
+      padding: 1px 6px;
+      border-radius: 7px;
+    }
+    .rev .priceNote {
+      font-size: 13px;
+    }
+    .rev .decision,
+    .rev .resolved {
+      padding: 11px 12px;
+      background: var(--mint);
+      border-radius: 15px;
+      margin: 12px 0;
+      color: var(--pine);
+    }
+    .rev .say {
+      margin: 0 0 10px;
+      padding: 0;
+      background: transparent;
+    }
+    .rev .decision .switches {
+      margin: 0;
+    }
+    .rev .send {
+      margin: 14px 0;
+      background: #fff4e7;
+      padding: 14px;
+      border-radius: 14px;
+    }
+    .rev .trace {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      padding: 10px 0;
+    }
+    .trace > * {
+      background: #fbf2e5;
+      padding: 9px 5px;
+      border-radius: 8px;
+    }
+    .trace strong {
+      background: #dfefde;
+      color: #125742;
+    }
+    .patch {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 12px;
+    }
+    .patch ins,
+    .patch del {
+      display: block;
+      padding: 8px;
+      background: #e8f4ea;
+      color: #195c3f;
+      text-decoration: none;
+    }
+    .patch del {
+      background: #fff0e8;
+      color: #843722;
+    }
+    .rev .reject {
+      width: 100%;
+      color: var(--pine);
+    }
+    .rev .light {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+    }
+    .rev .face {
+      flex: none;
+    }
+    .rev .signal {
+      margin-top: 10px;
+    }
+    .rev .mapTitle,
+    .rev .sources,
+    .rev .piece {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mapTitle {
+      justify-content: space-between;
+      padding: 8px 0;
+    }
+    .mapTitle small {
+      font-size: 11px;
+    }
+    .circuit {
+      background:
+        radial-gradient(#d9e1d6 0.7px, transparent 1px) 0 0/12px 12px,
+        var(--mist);
+      padding: 4px 12px 14px;
+      border: 1px solid var(--edge);
+      border-radius: 18px;
+    }
+    .circuit .piece {
+      font-size: 12px;
+      line-height: 1.5;
+      background: white;
+      border: 1px solid var(--edge);
+      box-shadow: 0 3px 0 #dfdfd557;
+      color: #59675f;
+      justify-content: center;
+      padding: 9px 4px;
+      font-weight: 500;
+    }
+    .sources .piece {
+      flex: 1;
+    }
+    .piece svg {
+      width: 35px;
+      height: 46px;
+      flex: none;
+    }
+    .piece b {
+      display: block;
+      color: var(--text);
+      font-size: 16px;
+    }
+    .piece em {
+      color: #9b4621;
+      font: bold 12px sans-serif;
+      background: #ffebce;
+      border-radius: 6px;
+      padding: 3px 5px;
+    }
+    .piece.p3 em {
+      color: var(--pine);
+      background: var(--mint);
+    }
+    .piece em:empty {
+      display: none;
+    }
+    .circuit .piece[aria-pressed="true"] {
+      border-color: var(--pine);
+      background: var(--mint);
+      box-shadow: 0 0 0 1px var(--pine);
+    }
+    .circuit .p2 {
+      width: 86%;
+      margin: auto;
+    }
+    .circuit .p2 svg {
+      width: 22px;
+      color: var(--pine);
+    }
+    .circuit .p3 {
+      width: 100%;
+      text-align: left;
+      gap: 14px;
+    }
+    .p3 svg {
+      width: 51px;
+      height: 64px;
+    }
+    .p3 b {
+      font-size: 20px;
+    }
+    .wires {
+      display: block;
+      width: 100%;
+      height: 30px;
+      fill: none;
+      stroke: #588575;
+      stroke-width: 2;
+    }
+    .stem {
+      font: 22px/25px sans-serif;
+      color: #588575;
+      text-align: center;
+    }
+    .insight {
+      border-bottom: 1px solid #ebe8dc;
+      padding: 13px 1px 6px;
+    }
+    .insight .askTeam {
+      background: transparent;
+      padding: 0;
+    }
+    .insight p {
+      margin: 8px 0;
+      font-size: 14px;
+    }
+    .insight .altBtn {
+      padding-left: 0;
+    }
+    .other {
+      background: #faf5e9;
+      padding: 0 14px 14px;
+      border-radius: 14px;
+    }
+    @media (max-width: 360px) {
+      .sources .piece {
+        flex-direction: column;
+      }
+      .circuit {
+        padding: 3px 7px 10px;
+      }
+      .circuit .p2 {
+        width: 99%;
+      }
+      .piece b {
+        font-size: 14px;
+      }
+      .rev .switches button {
+        font-size: 12px;
+      }
+    }
+    .rev .twins {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      max-width: 430px;
+      margin: auto;
+      text-align: center;
+    }
+    .twins > div {
+      min-width: 0;
+      container-type: inline-size;
+    }
+    .twins h3 {
+      font-size: clamp(11px, 8.6cqi, 15px);
+      margin: 6px 0 9px;
+      color: var(--pine);
+    }
+    .twins h3 svg {
+      width: 1.1em;
+      vertical-align: middle;
+    }
+    .twins > div > small {
+      display: block;
+      font-size: clamp(10px, 7.8cqi, 13px);
+      margin: 5px 0;
+    }
+    .draftCoffee,
+    .snapshot {
+      width: 100%;
+      aspect-ratio: 200/279;
+      overflow: hidden;
+      border-radius: 13px;
+      box-shadow:
+        0 0 0 1px var(--edge),
+        0 4px 10px #173f3110;
+      display: block;
+      padding: 0;
+    }
+    .draftCoffee {
+      font: 7.5cqi/1.45 sans-serif;
+    }
+    .draftCoffee > div {
+      background: linear-gradient(135deg, #fff7e6, #f5e3c6);
+      height: 42cqi;
+      display: grid;
+      place-items: center;
+    }
+    .draftCoffee svg {
+      width: 31cqi;
+      height: 37.5cqi;
+      transform: rotate(-6deg);
+    }
+    .draftCoffee b {
+      display: block;
+      font-size: 8.5cqi;
+      margin-top: 4.5cqi;
+    }
+    .draftCoffee small {
+      display: block;
+      font-size: 6.5cqi;
+    }
+    .draftCoffee strong {
+      display: block;
+      font: bold 12.5cqi Georgia;
+    }
+    .draftCoffee section {
+      height: 27cqi;
+      display: flex;
+      justify-content: center;
+      gap: 4cqi;
+      align-items: center;
+      font-weight: bold;
+    }
+    .draftCoffee button {
+      width: 24cqi;
+      height: 22cqi;
+      font-size: 11cqi;
+      border: 1px solid #c9dbcf;
+      padding: 0;
+      background: var(--mint);
+      border-radius: 6cqi;
+    }
+    .draftCoffee button:disabled {
+      background: white;
+      opacity: 0.42;
+    }
+    .draftCoffee mark {
+      display: inline-block;
+      color: var(--pine);
+      font-size: 7cqi;
+      font-weight: bold;
+      background: var(--mint);
+      padding: 1cqi 4cqi;
+      border-radius: 4cqi;
+      margin-top: 3cqi;
+    }
+    .snapshot img,
+    .zoom img {
+      width: 100%;
+      display: block;
+    }
+    .snapshot {
+      cursor: zoom-in;
+    }
+    .zoom {
+      width: min(92vw, 52vh, 430px);
+      border: 0;
+      border-radius: 18px;
+      text-align: center;
+    }
+    .zoom::backdrop {
+      background: #152d27a8;
+    }
+    .proof .match {
+      background: var(--mint);
+      border-radius: 12px;
+      text-align: center;
+      color: var(--pine);
+      padding: 10px 3px;
+      font-size: clamp(12px, 3.4vw, 15px);
+      margin: 9px 0;
+    }
+    .proof .verdict {
+      margin: 14px 0;
+    }
+    .proof .verdict .say {
+      background: #fcf6eb;
+      padding: 12px;
+      border-radius: 15px;
+    }
+    @media (max-width: 365px) {
+      .rev .twins {
+        gap: 7px;
+      }
+      .rev .match {
+        font-size: 11px;
+      }
+    }
+    .rev .casePicker {
+      margin: 14px 0 12px;
+    }
+    .rev .casePicker > b {
+      font-size: 14px;
+    }
+    .rev .casePicker .switches {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.35fr;
+      padding: 4px;
+      border-radius: 14px;
+      background: #eff3ee;
+      gap: 2px;
+      margin: 6px 0;
+    }
+    .rev .casePicker button {
+      height: 42px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      color: #496158;
+      border-radius: 11px;
+    }
+    .rev .casePicker button[aria-pressed="true"] {
+      background: var(--pine);
+      color: white;
+    }
+    .rev .howLink {
+      display: block;
+      margin: auto;
+      padding: 10px 2px;
+      font-size: 14px;
+    }
+    .rev .howLink svg {
+      margin-right: 4px;
+    }
+    .rev .proof .match {
+      margin-bottom: 1px;
+    }
+    .rev .proof .verdict {
+      margin-top: 6px;
+    }
+    @media (max-width: 360px) {
+      .rev .casePicker button {
+        font-size: 12px;
+      }
+    }
+    .day .future {
+      background: #f0f6ed;
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .day .future .askTeam {
+      padding: 0;
+      background: none;
+    }
+    .day .future p,
+    .day .tip {
+      margin: 10px 0;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .day .say {
+      padding: 10px 4px;
+      margin: 4px 0;
+    }
+    .day .cupTrial {
+      padding: 12px;
+      border-radius: 16px;
+      background: #fff7ea;
+      border: 1px solid #efdfc4;
+      margin: 10px 0;
+    }
+    .day .trialRow,
+    .day .bagStepper {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+    .day .trialRow svg {
+      height: 78px;
+      width: 55px;
+    }
+    .day .trialRow small,
+    .day .trialRow strong {
+      display: block;
+    }
+    .day .trialRow strong {
+      font: bold 26px Georgia;
+      margin: 4px 0;
+    }
+    .day .trialRow b {
+      color: #17634f;
+      font-size: 14px;
+    }
+    .day .bagStepper {
+      margin-top: 10px;
+    }
+    .day .bagStepper button {
+      min-width: 44px;
+      background: white;
+      border: 1px solid #deded1;
+      padding: 6px;
+      font-size: 19px;
+    }
+    .day .compareMath {
+      background: #eff5ed;
+      padding: 12px;
+      border-radius: 14px;
+    }
+    .day .homeTitle {
+      margin: 16px 0 10px;
+    }
+    .day .homeTitle small {
+      font-size: 12px;
+    }
+    @media (max-width: 360px) {
+      .day .trialRow svg {
+        width: 40px;
+      }
+      .day .trialRow {
+        gap: 8px;
+      }
+      .day .homeTitle {
+        flex-wrap: wrap;
+      }
+    }
+
+    .cycle .signal b,
+    .cycle .pairs b {
+      display: block;
+    }
+    .cycle .homeTitle {
+      margin-top: 22px;
+    }
+    .cycle .reviewRow {
+      min-height: 80px;
+      padding: 12px;
+    }
+    .cycle .reviewRow.pickedGoal {
+      background: var(--mint);
+      border-color: var(--pine);
+    }
+    .cycle .stamp {
+      flex: none;
+    }
+    .cycle .stamp .twobags svg {
+      width: 30px;
+    }
+    .cycle .future {
+      margin-top: 18px;
+      padding: 16px;
+    }
+    .cycle .future p {
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .cycle .say {
+      margin: 12px 0;
+    }
+    .cycle h2 {
+      font-size: 17px;
+      margin: 20px 0 10px;
+    }
+    .cycle .banner {
+      margin-bottom: 16px;
+    }
+    .cycle .reviewRow b {
+      font-size: 15px;
+    }
+    .cycle .reviewRow small {
+      margin-bottom: 4px;
+    }
+    .portfolio .banner {
+      min-height: 123px;
+    }
+    .portfolio .banner b {
+      font-size: clamp(17px, 4vw, 22px);
+    }
+    .portfolio .homeTitle {
+      margin: 6px 0;
+    }
+    .portfolio .homeTitle button {
+      font-size: 13px;
+    }
+    .portfolio .deskCard {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 13px;
+      margin: 10px 0;
+      padding: 13px 11px;
+      color: #273d35;
+      border: 1px solid #e1e4db;
+      border-radius: 18px;
+      box-shadow: 0 3px 12px #62442408;
+      text-align: left;
+    }
+    .illustr {
+      display: grid;
+      place-items: center;
+      width: 21%;
+      max-width: 95px;
+      flex: none;
+      overflow: hidden;
+      aspect-ratio: 0.83;
+      border-radius: 14px;
+      background: #fbf0dd;
+    }
+    .illustr:has(.face) {
+      background: #e5eee1;
+    }
+    .illustr .face {
+      display: block;
+      width: 46px;
+      height: 46px;
+    }
+    .illustr svg {
+      width: 80%;
+      height: auto;
+    }
+    .illustr svg[viewBox="0 0 320 110"] {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+    .pitch {
+      flex: 1;
+    }
+    .caption {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 14px;
+      gap: 4px;
+    }
+    .caption small {
+      font-size: 11px;
+      background: #edf3e9;
+      color: #35604e;
+      padding: 3px 7px;
+      border-radius: 10px;
+    }
+    .pitch strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.5;
+      margin: 6px 0;
+    }
+    .touch,
+    .deskActions button {
+      color: #17634f;
+      font-size: 13px;
+    }
+    .deskActions {
+      text-align: center;
+      margin: 12px 0;
+    }
+    .walk,
+    .notice,
+    .ideaForm {
+      background: #f7f6ed;
+      padding: 13px;
+      border-radius: 16px;
+      margin: 12px 0;
+    }
+    .walk svg,
+    .walkCapture {
+      display: block;
+      width: 100%;
+      border-radius: 13px;
+      margin: 10px auto;
+    }
+    .walkCapture {
+      max-width: 410px;
+    }
+    .walk b,
+    .walk small,
+    .walk strong {
+      display: block;
+    }
+    .walk b {
+      font-size: 17px;
+    }
+    .walk strong {
+      color: #17634f;
+    }
+    .portfolio h3 {
+      font-size: 15px;
+      margin: 14px 0 4px;
+    }
+    .portfolio .say {
+      padding: 8px 0;
+    }
+    #studioBell {
+      margin-left: auto;
+      position: relative;
+      min-width: 44px;
+      height: 44px;
+    }
+    #studioBell.unread::after {
+      content: "";
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      background: #247459;
+      border-radius: 50%;
+      width: 8px;
+      height: 8px;
+      border: 2px solid white;
+    }
+    #updates {
+      position: fixed;
+      inset: 66px max(12px, calc((100% - 660px) / 2)) auto auto;
+      margin: 0;
+      width: min(348px, 94vw);
+      box-sizing: border-box;
+      padding: 16px;
+      border: 1px solid #dde5dc;
+      border-radius: 20px;
+      color: #223e35;
+      background: white;
+      box-shadow: 0 15px 50px #163b3020;
+    }
+    #updates::backdrop {
+      background: #173b3214;
+    }
+    #updates .row {
+      justify-content: space-between;
+    }
+    #updates .item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border-top: 1px solid #e6ebe2;
+      padding: 15px 8px;
+    }
+    #updates small {
+      display: block;
+      margin-bottom: 5px;
+    }
+    .portfolio .ideaForm select,
+    .portfolio .ideaForm textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      background: white;
+      font: inherit;
+      border: 1px solid #dce3d9;
+      margin-bottom: 10px;
+    }
+    .portfolio .ideaForm textarea {
+      min-height: 120px;
+    }
+    .studioBack {
+      font-size: 13px;
+      padding: 6px 0 12px;
+    }
+    @media (max-width: 360px) {
+      .portfolio .deskCard {
+        padding: 9px;
+        gap: 9px;
+      }
+      .portfolio .illustr .face {
+        width: 34px;
+        height: 34px;
+      }
+      .pitch strong {
+        font-size: 14px;
+      }
+    }
+  </style>
+  <header>
+    <span class="face"></span><b>Agentic Scrum</b
+    ><small>珈琲便り　/　Sprint 13</small>
+    <button
+      hidden
+      id="studioBell"
+      aria-haspopup="dialog"
+      aria-controls="updates"
+      onclick="showUpdates()"
+    >
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 3v-1M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7zM10 21q2 2 4 0"
+        />
+      </svg>
+    </button>
+  </header>
+  <dialog
+    id="updates"
+    aria-label="お知らせ"
+    onclick="if (event.target === this) this.close();"
+  >
+    <div class="row">
+      <strong>お知らせ</strong
+      ><button onclick="this.closest('dialog').close()">閉じる</button>
+    </div>
+    <div id="updateList"></div>
+  </dialog>
+  <main>
+    <section id="phase" aria-label="現在の活動"></section>
+    <article aria-live="polite"></article>
+  </main>
+  <footer>
+    <span id="status">MCP Apps 体験版 · この端末のみ</span
+    ><button onclick="resetDemo()">最初から</button>
+  </footer>
+  <script>
+    const b = (label, act, cls = "") =>
+      '<button class="' +
+      cls +
+      '" onclick="' +
+      act +
+      '">' +
+      label +
+      "</button>";
+    const bag =
+      '<svg width="91" height="108" viewBox="0 0 90 110"><ellipse cx="45" cy="100" rx="40" ry="6" fill="#dfc8aa"/><path fill="#bb8352" d="M17 7H75L84 98H6Z"/><path fill="#e1b784" d="M17 10H72L66 24L69 95H8L17 25Z"/><path fill="#cc9967" d="M14 6L76 4L74 17L14 19Z"/><rect x="19" y="33" width="43" height="48" rx="2" fill="#fff5db"/><path fill="#316351" d="M19 72L33 54L39 62L47 51L62 70V81H19Z"/><circle cx="34" cy="45" r="6" fill="#ed9750"/></svg>';
+    const esc = (x) =>
+      String(x ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    function picture(j) {
+      const parcel =
+        '<path fill="#be8551" d="M9 35h72v58H9z"/><path fill="#edbe86" d="M9 35l15-17h43l14 17z"/><path fill="#dca468" d="M9 35h54v58H9z"/><path fill="#fff0ca" d="M32 35h11v23H32zM32 35l8-17h10l-7 17z"/><path fill="#fff9ef" d="M14 67h27v16H14z"/><path stroke="#936a45" stroke-width="3" d="M18 72h18m-18 6h10"/>';
+      const paper =
+        '<path fill="#fff" stroke="#dbc7ad" stroke-width="2" d="M13 10h64v88l-8-5-8 5-8-5-8 5-8-5-8 5-8-5-8 5z"/><path stroke="#b99c7d" stroke-width="4" d="M24 48h42M24 59h32M24 71h42"/><path stroke="#29644f" fill="none" stroke-width="5" d="m34 27 8 8 14-15"/>';
+      const cal =
+        '<rect x="6" y="18" width="78" height="76" rx="9" fill="#fff" stroke="#dccbaa" stroke-width="2"/><path fill="#bc6039" d="M6 38V26q0-8 8-8h62q8 0 8 8v12z"/><path stroke="#68452f" stroke-linecap="round" stroke-width="6" d="M25 12v12m40-12v12"/><text x="45" y="78" font-size="34" fill="#265c48" text-anchor="middle">' +
+        (j === 14 ? "15" : "12") +
+        "</text>";
+      const bell =
+        '<circle cx="45" cy="57" r="39" fill="#fff1cd"/><circle cx="45" cy="79" r="9" fill="#b66729"/><path fill="#dfa14a" d="M14 76Q23 67 23 51Q23 28 40 27V21H50V27Q67 28 67 51Q67 67 76 76Z"/><circle cx="67" cy="30" r="10" fill="#34755e" stroke="white" stroke-width="3"/>';
+      const art = [3, 14].includes(j)
+        ? cal
+        : [4, 7, 11].includes(j)
+          ? parcel
+          : [9, 12].includes(j)
+            ? paper
+            : [8, 10].includes(j)
+              ? bell
+              : "";
+      return art
+        ? '<svg viewBox="0 0 90 110" aria-hidden="true">' + art + "</svg>"
+        : bag;
+    }
+    const brewer =
+      '<svg viewBox="0 0 120 126" aria-hidden="true"><ellipse cx="58" cy="116" rx="50" ry="6" fill="#dec694"/><path d="M85 76Q116 67 102 92Q94 103 82 99" fill="none" stroke="#216355" stroke-width="7"/><path d="M23 69H91L85 104Q84 114 67 114H44Q30 114 29 105Z" fill="#276455"/><path d="M33 76L37 100" stroke="#80a997" stroke-width="5" stroke-linecap="round"/><path d="M12 27H104L73 62H40Z" fill="#d48749"/><path d="M28 30L47 58M45 31L53 58M63 31L59 58M80 31L66 58" stroke="#f5ce94" stroke-width="3"/><ellipse cx="58" cy="26" rx="46" ry="9" fill="#ffe1b3"/><ellipse cx="58" cy="28" rx="38" ry="6" fill="#643720"/><path d="M32 64H84" stroke="#9a4923" stroke-width="6" stroke-linecap="round"/><path d="M51 19Q44 14 51 7M65 17Q59 11 64 4" fill="none" stroke="#a68b65" stroke-width="3" stroke-linecap="round"/></svg>';
+    function paper() {
+      const steps = [
+        ["粉を入れる", "フィルターに中挽きの粉を12g。"],
+        ["30秒待つ", "お湯30mlで全体を蒸らす。"],
+        ["ゆっくり注ぐ", "残り150mlを2回に分けて注ぐ。"],
+      ];
+      const first = layout === "量から";
+      return (
+        '<div class="paper ' +
+        (first ? "" : "steps") +
+        '"><div class="imprint">珈琲便り　 /　 朝のブレンド <span>01</span></div><div class="printTitle">' +
+        brewer +
+        "<div><b>" +
+        (first ? "一杯分の目安" : "はじめてのドリップ") +
+        '</b><div>粉 12g　お湯 180ml</div></div></div><div class="instructions">' +
+        steps
+          .map(
+            ([a, b], j) =>
+              "<div><b><i>" +
+              (j + 1) +
+              "</i>" +
+              a +
+              "</b><span>" +
+              b +
+              "</span></div>",
+          )
+          .join("") +
+        "</div></div>"
+      );
+    }
+    const goals = [
+      {
+        title: "初めての人が、自分で一杯目を淹れられる",
+        label: "はじめての一杯",
+        voice: "袋を開けたけど、一杯分って何グラム？",
+        signal:
+          "先週、店頭に寄せられた淹れ方の相談は5件。うち3件が粉の量についてでした。",
+        question: "紙の説明だけで、最初の一杯を淹れられるかな？",
+        metric: "初めての方が説明なしで粉と湯を量れるか観察する",
+        art: brewer,
+        items: [
+          [
+            "一杯分の淹れ方カード",
+            40,
+            "A6の紙面を作り、分量の表記を照合",
+            "実寸で印刷し、粉と湯の量が読めるか確認",
+          ],
+          [
+            "袋に挽き方の目印をつける",
+            30,
+            "挽き方別に印刷用ラベルを作成",
+            "実際の袋に貼り、豆と粉を区別できるか確認",
+          ],
+          [
+            "同梱カードの英語版",
+            25,
+            "英語版の紙面を作成し、分量と単位を照合",
+            "英語話者に手順を試してもらう",
+          ],
+        ],
+      },
+      {
+        title: "いつもの豆を迷わず再注文できる",
+        label: "いつもの一杯",
+        voice: "あの豆、名前は思い出せないけど、また飲みたい。",
+        signal:
+          "前回のレビューでは、5人中3人が履歴から商品を探したあと、検索画面に戻りました。",
+        question: "速さと、前回との違いに気づける安心感。どちらを優先しよう？",
+        metric: "履歴から同じ豆を選ぶ時間と、値上げの見落としを観察する",
+        art: bag,
+        items: [
+          [
+            "履歴からもう一度買う",
+            35,
+            "既存の履歴からカートへつなぐ",
+            "在庫切れと二重追加を実機で確認",
+          ],
+          [
+            "前回との価格差を見せる",
+            25,
+            "前回価格と現在価格を比較して表示",
+            "値上げと据え置きの両方を試す",
+          ],
+          [
+            "挽き方を引き継ぐ",
+            30,
+            "直近の設定を初期値にする",
+            "販売終了した挽き方の扱いを確認",
+          ],
+        ],
+      },
+      {
+        title: "大切な人へ安心してコーヒーを贈れる",
+        label: "贈りもの",
+        voice: "開けたとき、値段も一緒に見えてしまわない？",
+        signal:
+          "ギフトを検討した4人のうち2人が、届く箱の中身を購入前に知りたいと話しました。",
+        question: "受け取る人の視点で、開封したときの見え方を確かめよう。",
+        metric: "贈り主が同梱物を正しく予想できたか、開封後に聞く",
+        art: picture(7),
+        items: [
+          [
+            "贈答用の納品書から金額を外す",
+            30,
+            "本人用と贈答用の帳票を分ける",
+            "印刷物に価格が残らないか照合",
+          ],
+          [
+            "包装の仕上がりを見せる",
+            35,
+            "梱包の見本を作成",
+            "見本と実際の包装を見比べる",
+          ],
+          [
+            "メッセージカードを添える",
+            25,
+            "印刷用テンプレートを準備",
+            "長い名前や改行が収まるか確認",
+          ],
+        ],
+      },
+    ];
+    const scopeExample =
+      new URLSearchParams(location.search).get("scene") === "scope";
+    const pullExample =
+      new URLSearchParams(location.search).get("scene") === "pull";
+    const boardExample =
+      new URLSearchParams(location.search).get("scene") === "board";
+    const studioMode =
+      new URLSearchParams(location.search).get("scene") === "studio";
+    const cycleMode =
+      studioMode ||
+      new URLSearchParams(location.search).get("scene") === "goal";
+    if (cycleMode) {
+      document.title = "Relay ｜ 珈琲便り";
+      document.querySelector("header small").textContent = "珈琲便り";
+    }
+    const teamMode =
+      cycleMode ||
+      new URLSearchParams(location.search).get("scene") === "together";
+    const proofMode =
+      teamMode ||
+      new URLSearchParams(location.search).get("scene") === "compare";
+    const insideMode =
+      proofMode ||
+      new URLSearchParams(location.search).get("scene") === "inside";
+    const reviewMode =
+      insideMode ||
+      new URLSearchParams(location.search).get("scene") === "review";
+    const homeExample =
+      reviewMode ||
+      new URLSearchParams(location.search).get("scene") === "home";
+    const key = studioMode
+      ? "relay.studio.v1"
+      : cycleMode
+        ? "relay.goal.v1"
+        : teamMode
+          ? "relay.together.v1"
+          : proofMode
+            ? "relay.compare.v1"
+            : insideMode
+              ? "relay.inside.v1"
+              : reviewMode
+                ? "relay.review.126.v1"
+                : homeExample
+                  ? "relay.home.v1"
+                  : boardExample
+                    ? "relay.sprint13.board"
+                    : pullExample
+                      ? "relay.sprint13.pull"
+                      : "relay.sprint13.planning2" +
+                        (scopeExample ? ".example" : "");
+    const fresh = () => ({
+      step: 0,
+      id: 0,
+      minutes: 60,
+      plans: goals.map(() => ({
+        selected: [false, false, false],
+        custom: "",
+      })),
+      started: false,
+      pulled: [],
+    });
+    let s = fresh(),
+      trial = false,
+      layout = "量から",
+      stored = true;
+    try {
+      const previous = localStorage.getItem(key);
+      if (previous) s = JSON.parse(previous);
+      else if (scopeExample) {
+        s.step = 2;
+        s.minutes = 90;
+      }
+    } catch {
+      stored = false;
+    }
+    if (pullExample && !s.step) {
+      s.step = 3;
+      s.minutes = 90;
+      s.plans[0].selected = [true, true, true];
+    }
+    if (s.step === 4) s.step = 3;
+    s.pulled ??= [];
+    function seedBoard() {
+      s.id = 1;
+      s.step = 5;
+      s.started = true;
+      s.plans[1].selected = [true, true, true];
+      s.work = [
+        { stage: 1, owner: "このPC", mine: true, history: ["このPCでプル"] },
+        {
+          stage: 2,
+          owner: "チームのPC",
+          history: ["成果物が届いた（デモ）", "チームのPCでプル"],
+        },
+        { stage: 0, history: [] },
+      ];
+    }
+    if (boardExample && !s.step) seedBoard();
+    const stages = ["TODO", "進行中", "確認待ち", "完了"];
+    const tabs = ["カンバン", "Inbox", "Outbox"];
+    let tab = Math.max(
+        0,
+        ["board", "inbox", "outbox"].indexOf(location.hash.slice(1)),
+      ),
+      opened = -1,
+      returning = false,
+      alternate = false;
+    let area = 0,
+      discuss = false,
+      pro = 0,
+      peek = false,
+      decision = -1;
+    const sections = [
+      "ホーム",
+      "プロダクト",
+      cycleMode ? "チーム" : "スプリント",
+    ];
+    const answers = ["現在の価格だけを表示する", "前回価格が不明と添える"];
+    const requests = [
+      "名前を忘れた豆をまた買いたい",
+      "値上げに気づいてから買いたい",
+      "前回と同じ挽き方で買いたい",
+    ];
+    function startDay() {
+      if (studioMode)
+        s.studio = {
+          walk: 0,
+          clock: false,
+          time: 0,
+          policy: -1,
+          draft: 0,
+          team: 0,
+          visited: false,
+          both: false,
+          confirm: false,
+          notes: [],
+          log: [],
+        };
+      if (cycleMode)
+        s.cycle = {
+          id: 1,
+          more: false,
+          observed: false,
+          archive: [],
+          decision: "",
+          next: -1,
+        };
+      seedBoard();
+      s.work = [0, 1, 2].map((n) => ({
+        stage: n === 1 ? 1 : 2,
+        mine: n === 1,
+        owner: n === 1 ? "このPC" : "チームのPC",
+        history:
+          n === 1
+            ? ["このPCでプル"]
+            : ["成果物が届いた（デモ）", "チームのPCでプル"],
+      }));
+      if (reviewMode) {
+        s.work[1].stage = 2;
+        s.work[1].history.unshift("成果物が届いた（デモ）");
+        opened = 1;
+      }
+      if (teamMode) {
+        opened = -1;
+        s.work[0] = {
+          stage: 1,
+          mine: true,
+          owner: "このPC",
+          history: ["このPCでプル"],
+        };
+        s.table = {
+          count: 2,
+          variant: 0,
+          basis: null,
+          shared: false,
+          paused: false,
+        };
+      }
+      s.answer = proofMode ? 1 : -1;
+      s.library = {};
+      s.extra = [];
+    }
+    if (homeExample && !s.step) startDay();
+    if (homeExample && !s.library)
+      s.library = s.interest ? { 15: { star: true } } : {};
+    function visit(n) {
+      if (cycleMode) pane = n === 2 ? "team" : "";
+      area = n;
+      current = null;
+      discuss = false;
+      peek = false;
+      switchTab(0);
+      window.scrollTo(0, 0);
+    }
+    function talk() {
+      if (reviewMode) {
+        inspect(1);
+        return;
+      }
+      decision = s.answer;
+      discuss = true;
+      opened = -1;
+      render();
+    }
+    function agree() {
+      s.answer = decision;
+      s.work[1].history.unshift("合意　" + answers[decision]);
+      visit(0);
+    }
+    function dayTable() {
+      const x = record(15),
+        d = s.table;
+      const next = x.num
+        ? "バックログ #" + x.num
+        : d.paused
+          ? "相談の続き"
+          : d.shared
+            ? "POと開発者で相談中"
+            : "POとRelayで探索";
+      return (
+        '<div class="rev day"><div class="banner"><small>水曜日　・　Sprint 13</small><b>いつもの豆を<br>迷わず再注文できる</b></div>' +
+        '<div class="homeTitle"><b>次に届けたいもの</b><small>' +
+        next +
+        "</small></div>" +
+        '<div class="future"><div class="askTeam"><span class="face"></span><div><small>お客様の声から</small><b>「2袋買うときの差額も知りたい」</b></div></div>' +
+        "<p>" +
+        (x.num
+          ? "次のプランニングで検討できます。今週の作業には追加していません。"
+          : d.paused
+            ? "前回と袋数が違うとき、何を比べるかが未決定です。"
+            : d.shared
+              ? "開発者から、袋数が違うときの表示について問いが出ています。"
+              : "今週の価格表示を、まとめ買いでも使えるようにする案です。") +
+        "</p>" +
+        cmd(
+          x.num
+            ? "PBIを見返す"
+            : d.shared
+              ? "相談を続ける"
+              : "Relayと見本を試す",
+          x.num ? "showProduct(2,15)" : "showProduct(1,15)",
+        ) +
+        "</div>" +
+        '<div class="homeTitle"><b>今週のスプリント</b>' +
+        b("全体を見る →", "visit(2)") +
+        "</div>" +
+        [1, 0, 2]
+          .map((n) =>
+            b(
+              '<span class="stamp">' +
+                productImage(n) +
+                "</span><span><small>#" +
+                record(n).num +
+                "　" +
+                (s.work[n].reason && s.work[n].stage === 1
+                  ? "修正中"
+                  : stages[s.work[n].stage]) +
+                "</small><b>" +
+                record(n).title +
+                '</b></span><span class="end">→</span>',
+              "inspect(" + n + ")",
+              "reviewRow",
+            ),
+          )
+          .join("") +
+        "</div>"
+      );
+    }
+    function tableUpdate(changes, top = false) {
+      Object.assign(s.table, changes);
+      variant = s.table.variant;
+      render();
+      if (top) window.scrollTo(0, 0);
+    }
+    function saveChoice() {
+      const d = s.table;
+      if (d.basis == null) return;
+      s.library[15] = { ...s.library[15], variant: d.variant, basis: d.basis };
+      variant = d.variant;
+      drafting = true;
+      d.paused = false;
+      render();
+      window.scrollTo(0, 0);
+    }
+    function tableTalk() {
+      const d = s.table,
+        n = d.count;
+      const base = d.basis === 1 ? 1100 : 1100 * n,
+        delta = n * 1200 - base;
+      const yen = (v) => "¥" + v.toLocaleString("ja-JP");
+      const toggle = options(
+        ["値上げ分", "支払額の差"],
+        d.basis,
+        (i) => "tableUpdate({basis:" + i + ",paused:false})",
+      );
+      const show =
+        '<div class="cupTrial"><div class="trialRow">' +
+        productImage(n === 2 ? 15 : 0) +
+        "<div><small>朝のブレンド　200g</small><strong>" +
+        yen(n * 1200) +
+        "</strong><b>" +
+        (d.basis === 1 ? "前回の支払いより" : "値上げ分") +
+        " ＋" +
+        yen(delta) +
+        "</b>" +
+        (d.variant ? "<small>1袋あたり ＋¥100</small>" : "") +
+        "</div></div>" +
+        '<div class="bagStepper">' +
+        '<button aria-label="1袋に戻す" onclick="tableUpdate({count:1})" ' +
+        (n === 1 ? "disabled" : "") +
+        ">−</button>" +
+        "<b>" +
+        n +
+        " 袋</b>" +
+        '<button aria-label="2袋に増やす" onclick="tableUpdate({count:2})" ' +
+        (n === 2 ? "disabled" : "") +
+        ">＋</button>" +
+        "</div></div>";
+      const headline =
+        '<div class="rev day"><div class="row">' +
+        b("← ホーム", "visit(0)", "back") +
+        '<small class="end">PBI候補　・　案 16</small></div><div class="banner"><small>' +
+        (d.shared ? "リファインメント" : "POとRelayで探索") +
+        "</small><b>まとめ買いの差額を<br>どう伝えよう？</b></div>";
+      if (!d.shared)
+        return (
+          headline +
+          say(
+            "Relay",
+            "「2袋買うときの差額も知りたい」という声です。値上げ分を合計で見せると、買う前に判断できそうですか？",
+          ) +
+          options(
+            ["合計だけ", "1袋分も添える"],
+            d.variant,
+            (i) => "tableUpdate({variant:" + i + "})",
+          ) +
+          show +
+          '<div class="tip">' +
+          ink("talk") +
+          " 前回と袋数が違うときは、何と比べる？ 開発者にも聞いてみましょう。</div>" +
+          cmd(
+            "この見本で開発者と相談する",
+            "tableUpdate({shared:true,count:2},true)",
+          ) +
+          b("あとで続ける", "visit(0)") +
+          box("もとの要求を見る", productRow(record(15), 0)) +
+          "</div>"
+        );
+      return (
+        headline +
+        "<small>POと開発者の対話例　・　同じ見本を確認中</small>" +
+        say(
+          "美咲 ・ PO",
+          "買う前に「いくら余分にかかるか」が伝わってほしいです。",
+        ) +
+        say(
+          "健太 ・ 開発者",
+          "前回は1袋で1,100円。今回は2袋で2,400円です。支払いは1,300円増えますが、値上げは200円分です。",
+        ) +
+        '<div class="compareMath"><b>何の差を伝えたい？</b>' +
+        toggle +
+        (d.basis == null
+          ? "<small>どちらかを選ぶと見本が変わります。</small>"
+          : "<small>" +
+            yen(1200 * n) +
+            " − " +
+            yen(base) +
+            " ＝ " +
+            yen(delta) +
+            "　" +
+            (d.basis ? "前回の支払額と比較" : "同じ袋数で比較") +
+            "</small>") +
+        "</div>" +
+        show +
+        (d.basis == null
+          ? ""
+          : say(
+              "Relay",
+              d.basis
+                ? "数量の違いも含むので、「値上げ」とは呼ばずに「前回の支払いより」と表示します。"
+                : "同じ袋数にそろえれば、値上げ分だけが伝わります。前回の単価がなければ差額は出しません。",
+            ) + cmd("話し合った内容で下書きを見る", "saveChoice()")) +
+        (d.memo ? infoLine("pen", "チームのメモ", esc(d.memo)) : "") +
+        box(
+          "自分の意見も残す",
+          '<form onsubmit="event.preventDefault();tableUpdate({memo:this.words.value.trim()})"><textarea name="words" maxlength="300" aria-label="相談メモ">' +
+            esc(d.memo || "") +
+            "</textarea><button>メモを保存</button></form>",
+        ) +
+        b(
+          "問いを残してホームへ",
+          "tableUpdate({paused:true,basis:null});visit(0)",
+          "light",
+        ) +
+        b(
+          "見本を練り直す",
+          "tableUpdate({shared:false,basis:null,paused:false},true)",
+        ) +
+        "</div>"
+      );
+    }
+    function home(g, inbox, groups, ref) {
+      if (teamMode) return dayTable();
+      if (discuss)
+        return (
+          b("← ホーム", "visit(0)", "back") +
+          "<h1>前回の価格がわからないときは？</h1>" +
+          say(
+            "Relay",
+            "古い履歴には金額がない注文もあります。差額を出せないときの見え方を比べてみましょう。",
+          ) +
+          answers
+            .map(
+              (a, j) =>
+                '<button class="pick" aria-pressed="' +
+                (decision === j) +
+                '" onclick="decision=' +
+                j +
+                ';render()"><span>' +
+                (decision === j ? "✓" : "＋") +
+                "</span>" +
+                a +
+                "</button>",
+            )
+            .join("") +
+          (decision >= 0
+            ? '<div class="shop"><small>お客様に見える表示</small><div class="scene">' +
+              bag +
+              "<div>朝のブレンド　200g<br><strong>¥1,200</strong>" +
+              (decision ? "<br><small>前回価格は不明です</small>" : "") +
+              "</div></div></div>" +
+              cmd("チームの合意を #126 に残す", "agree()")
+            : "") +
+          b("あとで相談する", "visit(0)")
+        );
+      const open = s.answer < 0 && !reviewMode;
+      return (
+        '<div class="banner"><small>水曜日　・　3日目 / 5日</small><b>いつもの豆を<br>迷わず再注文できる</b></div>' +
+        (open
+          ? '<div class="homeTitle"><b>みんなで相談したいこと</b><small>1件</small></div>' +
+            b(
+              '<span class="face"></span><span>前回の価格がわからないとき、<br>どう表示しよう？<strong>一緒に考える　→</strong></span>',
+              "talk()",
+              "askCard",
+            )
+          : "") +
+        (inbox.length
+          ? '<div class="homeTitle"><b>確認できるもの</b><small>' +
+            inbox.length +
+            "件</small></div>" +
+            inbox
+              .map((n) =>
+                b(
+                  '<span class="stamp">' +
+                    productImage(n) +
+                    "</span><span><small>" +
+                    ref(n) +
+                    "　" +
+                    ["注文履歴", "価格表示", "挽き方"][n] +
+                    "</small><b>" +
+                    g.items[n][0] +
+                    '</b></span><span class="end">→</span>',
+                  "inspect(" + n + ")",
+                  "reviewRow",
+                ),
+              )
+              .join("")
+          : "") +
+        (!open && !inbox.length
+          ? '<div class="quiet">' +
+            brewer +
+            "<h2>今、確認するものはありません。</h2><p>相談したことも、確認した結果も記録しました。</p></div>"
+          : "") +
+        b(
+          "<span>" +
+            (groups[1].length
+              ? "作業中　" + groups[1].length + "件"
+              : "完了　" + groups[3].length + "件") +
+            "</span><span>全体を見る　→</span>",
+          "visit(2)",
+          "goBoard",
+        )
+      );
+    }
+    const extra = [
+      [
+        "受取日を選びたい",
+        "配達日を注文時に指定",
+        "受け取れない日の再配達を減らす",
+        "休業日は選べない",
+        "配送",
+        1,
+      ],
+      [
+        "送料を先に知りたい",
+        "商品画面で送料の目安を表示",
+        "支払直前の予想外の出費を防ぐ",
+        "地域を変えると送料も変わる",
+        "配送",
+        0,
+      ],
+      [
+        "豆の鮮度を知りたい",
+        "焙煎日を表示",
+        "飲み切れる量を判断できる",
+        "ロットに対応した焙煎日が見える",
+        "商品",
+        1,
+      ],
+      [
+        "酸味の弱い豆がほしい",
+        "酸味で絞り込む",
+        "好みに合う豆を探しやすくする",
+        "酸味が弱い豆だけが並ぶ",
+        "商品",
+        0,
+      ],
+      [
+        "友人に贈りたい",
+        "ギフト包装を選択",
+        "相手に直接届けられる",
+        "包装代が合計に含まれる",
+        "ギフト",
+        1,
+      ],
+      [
+        "配送の遅れに気づきたい",
+        "出荷遅延を通知",
+        "受け取りの予定を立て直せる",
+        "予定日を過ぎた注文だけに通知する",
+        "配送",
+        2,
+      ],
+      [
+        "領収書がほしい",
+        "履歴から領収書を取得",
+        "経費精算の手間を省く",
+        "決済済みの注文だけで発行できる",
+        "注文",
+        1,
+      ],
+      [
+        "在庫切れの豆をまた買いたい",
+        "再入荷のお知らせを予約",
+        "入荷確認の手間を減らす",
+        "通知予約を取り消せる",
+        "商品",
+        0,
+      ],
+      [
+        "発送前に住所を直したい",
+        "発送前の届け先変更",
+        "誤配送を減らす",
+        "出荷済みの注文は変更できない",
+        "配送",
+        1,
+      ],
+      [
+        "プレゼントに金額を記載したくない",
+        "納品書の金額を非表示",
+        "相手に価格を知らせずに贈れる",
+        "贈答用の納品書に金額が載らない",
+        "ギフト",
+        2,
+      ],
+      [
+        "飲み切れる量を試したい",
+        "少量パックの選択",
+        "初めての豆を気軽に試せる",
+        "100gを選ぶと金額も切り替わる",
+        "商品",
+        1,
+      ],
+      [
+        "定期便を一度休みたい",
+        "次回の配送をスキップ",
+        "余っている豆を無駄にしない",
+        "翌々回の予定は変わらない",
+        "配送",
+        0,
+      ],
+    ];
+    const demos = {
+      3: [
+        "お届け希望日",
+        ["6/12", "6/13", "6/15"],
+        ["12日 午前にお届け", "13日 午前にお届け", "15日 午前にお届け"],
+        "6/14 はお休みです",
+      ],
+      4: [
+        "お届け先",
+        ["東京", "大阪", "北海道"],
+        ["送料 ¥350", "送料 ¥450", "送料 ¥800"],
+        "商品代 ¥1,200",
+      ],
+      5: ["焙煎ロット", ["A01", "B02"], ["焙煎日 6月3日", "焙煎日 6月8日"], ""],
+      6: [
+        "酸味の好み",
+        ["すべて", "弱め", "強め"],
+        ["3種類", "2種類", "1種類"],
+        "",
+      ],
+      7: [
+        "ラッピング",
+        ["なし", "ギフト包装"],
+        ["合計 ¥1,200", "合計 ¥1,500"],
+        "包装料 ＋¥300",
+      ],
+      8: [
+        "出荷予定を過ぎたら",
+        ["通知しない", "通知する"],
+        ["通知はオフです", "出荷が遅れています"],
+        "6/12 時点の注文状況",
+      ],
+      9: [
+        "注文履歴",
+        ["決済済み", "決済待ち"],
+        ["領収書　¥1,200", "決済後に発行できます"],
+        "",
+      ],
+      10: [
+        "夕暮れブレンド",
+        ["再入荷を知らせる", "予約を取り消す"],
+        ["ただいま品切れです", "通知を予約しました"],
+        "",
+      ],
+      11: [
+        "届け先の変更",
+        ["発送前", "出荷済み"],
+        ["東京都 渋谷区", "変更できません"],
+        "",
+      ],
+      12: [
+        "贈り物の納品書",
+        ["通常", "金額を隠す"],
+        ["小計　¥1,200", "価格の記載なし"],
+        "",
+      ],
+      13: ["内容量", ["200g", "100g"], ["¥1,200", "¥650"], ""],
+      14: [
+        "毎月の定期便",
+        ["次回をスキップ", "元に戻す"],
+        ["次回 6月15日", "次回 7月15日"],
+        "",
+      ],
+    };
+    const miniTitles = [
+      "＋¥100",
+      "中挽き",
+      "履歴",
+      "6/12",
+      "送料 ¥350",
+      "6/3 焙煎",
+      "酸味 ●○○",
+      "＋¥300",
+      "出荷遅延",
+      "¥1,200",
+      "再入荷",
+      "届け先",
+      "金額なし",
+      "100g",
+      "6月休み",
+    ];
+    const bubble =
+      '<svg viewBox="0 0 90 100" aria-hidden="true"><path d="M9 22Q9 12 22 12H68Q82 12 82 26V59Q82 72 68 72H46L24 89L26 72H21Q9 72 9 59Z" fill="#e9b474"/><path d="M24 34H67M24 49H54" stroke="#fff8e8" stroke-width="6" stroke-linecap="round"/></svg>';
+    function changeDemo(n) {
+      choice = n;
+      document.querySelector("#demo").innerHTML = demoBody();
+    }
+    function demoBody(i = current) {
+      const [name, labels, results, caption] = demos[i],
+        k = choice;
+      const select = labels
+        .map(
+          (l, n) =>
+            '<button aria-pressed="' +
+            (n === k) +
+            '" onclick="changeDemo(' +
+            n +
+            ')">' +
+            l +
+            "</button>",
+        )
+        .join("");
+      const toggle = [10, 14].includes(i);
+      const controls = toggle
+        ? b(labels[k], "changeDemo(" + (1 - k) + ")", "light")
+        : select;
+      const details = {
+        4: ["合計 ¥1,550", "合計 ¥1,650", "合計 ¥2,000"][k],
+        6: ["朝のブレンド ・ 深煎り ・ モカ", "朝のブレンド ・ 深煎り", "モカ"][
+          k
+        ],
+        8: k ? "6/10 予定の豆のみお知らせ" : "6/10 発送予定　未出荷",
+        12: "朝のブレンド　1袋",
+        14: k ? "6月はお休み　→　7月はお届け" : "6月も7月もお届け",
+      };
+      return (
+        "<small>珈琲便り　 /　" +
+        name +
+        '</small><div class="scene">' +
+        picture(i) +
+        '<div aria-live="polite"><strong>' +
+        results[k] +
+        "</strong><div>" +
+        (details[i] || caption) +
+        '</div></div></div><div class="switches">' +
+        controls +
+        "</div>"
+      );
+    }
+    const sectionsP = ["要求", "PBI候補", "PBI"];
+    const contextData = [
+      [
+        "同じ豆を探す人",
+        "商品名を覚えていなくても、履歴から迷わず買える",
+        "在庫のある豆だけを1回追加でき、連打しても重複しない",
+        "朝のブレンドを選ぶと同じ豆が1袋入る。在庫切れなら追加できない。",
+        "販売終了した豆をいつまで履歴に残す？",
+        "代替商品の提案",
+        "検索に戻らずに再注文できた割合",
+        "購入履歴と在庫情報",
+      ],
+      [
+        "同じ豆を再注文する人",
+        "価格の変化を知った上で購入を決められる",
+        "追加前に前回価格・今回価格・差額を表示し、同額なら差額を強調しない",
+        "1,100円から1,200円なら＋100円。1,200円のままなら「変更なし」。",
+        "前回価格が不明なとき、どう表示する？",
+        "クーポンや定期便の比較",
+        "値上げに気づけた割合と追加までの時間",
+        "以前の注文の単価",
+      ],
+      [
+        "前回の挽き方を忘れた人",
+        "いつもの挽き方で間違えずに注文できる",
+        "前回の挽き方を選択済みにし、変更後の設定をカートに反映する",
+        "前回は中挽き。豆のままに切り替えれば、中挽きはカートに残らない。",
+        "選べなくなった挽き方をどう伝える？",
+        "器具からの自動提案",
+        "挽き方の変更依頼の割合",
+        "挽き方の在庫と購入履歴",
+      ],
+    ];
+    const specifics = [
+      [
+        "留守がちな購入者",
+        "最短日は地域ごとに変える？",
+        "時間帯の変更",
+        "再配達率",
+        "配送カレンダー",
+      ],
+      [
+        "遠方に住む購入者",
+        "離島の追加料金は含める？",
+        "海外配送",
+        "送料表示後の離脱率",
+        "地域別送料表",
+      ],
+      [
+        "鮮度を気にする人",
+        "複数ロットのときは？",
+        "賞味期限の予測",
+        "鮮度についての問い合わせ率",
+        "焙煎記録",
+      ],
+      [
+        "苦味が好みの人",
+        "酸味の尺度は伝わる？",
+        "自動推薦",
+        "好みの豆に辿り着けた割合",
+        "味の評価データ",
+      ],
+      [
+        "贈り主",
+        "複数商品をまとめて包む？",
+        "のし対応",
+        "包装の選択間違い率",
+        "包装料金表",
+      ],
+      [
+        "到着を待つ人",
+        "何日遅れで通知する？",
+        "住所変更",
+        "遅延に関する問い合わせ率",
+        "出荷予定日",
+      ],
+      [
+        "仕事用に購入した人",
+        "宛名を変更できる？",
+        "再発行",
+        "領収書発行の成功率",
+        "決済履歴",
+      ],
+      [
+        "売り切れの豆を待つ人",
+        "通知の有効期限は？",
+        "自動注文",
+        "再入荷後の購入率",
+        "入荷情報",
+      ],
+      [
+        "転居した人",
+        "梱包済みの場合は？",
+        "発送後の転送",
+        "住所の入力ミスによる返品率",
+        "出荷ステータス",
+      ],
+      [
+        "贈り主",
+        "複数の配送先にも適用する？",
+        "包装の指定",
+        "金額が見えてしまった件数",
+        "納品書テンプレート",
+      ],
+      [
+        "新しい豆を試したい人",
+        "全銘柄で選べる？",
+        "量り売り",
+        "初めての銘柄を注文した割合",
+        "容量別の商品価格",
+      ],
+      [
+        "豆が余った定期会員",
+        "いつまで取り消せる？",
+        "解約",
+        "スキップ後の継続率",
+        "定期便の予定表",
+      ],
+    ];
+    let current = null,
+      variant = 0,
+      choice = 0,
+      drafting = false;
+    const lists = () =>
+      sectionsP.map(() => ({ q: "", filter: "すべて", limit: 5 }));
+    let filters = lists();
+    function libraryData() {
+      const records = requests.map((req, j) => ({
+        id: j,
+        req,
+        title: goals[1].items[j][0],
+        topic: "再注文",
+        num: [128, 126, 127][j],
+        facts: contextData[j],
+      }));
+      records.push(
+        {
+          id: 15,
+          req: "2袋買うときの差額も知りたい",
+          title: "まとめ買いの値上げをどう伝える？",
+          topic: "再注文",
+          facts: [
+            "同じ豆をまとめ買いする人",
+            "合計の値上がりを購入前に把握できる",
+            "数量を変えると合計価格と前回からの差額が更新される",
+            "1袋の差額が100円なら、2袋で＋200円と表示する。",
+            "単価と合計の両方を見たい？",
+            "別の豆の組み合わせ",
+            "2袋分の差額を正しく答えられた割合",
+            "単品の差額表示 #126",
+          ],
+        },
+        {
+          id: 16,
+          req: "初めてでも一杯の分量を知りたい",
+          title: "豆の袋に淹れ方カードを添える",
+          topic: "同梱物",
+          facts: [
+            "初めて豆を買った人",
+            "スマホを出さずに一杯目を淹れられる",
+            "A6片面に粉12g・お湯180mlと注ぐ順序が収まり、文字が切れない",
+            "最初に30ml注ぎ、30秒後に残り150mlを注ぐ。",
+            "量と手順、どちらから読む？",
+            "別の抽出器具への対応",
+            "説明なしで淹れられた割合",
+            "印刷見本と器具",
+          ],
+        },
+      );
+      extra.forEach(([req, title, value, rule, topic, k], index) => {
+        const id = index + 3,
+          [who, q, exclude, metric, dependency] = specifics[index],
+          demo = demos[id];
+        records.push({
+          id,
+          req,
+          title,
+          topic,
+          num: k === 1 ? 126 + id : null,
+          hold: k === 2,
+          facts: [
+            who,
+            value,
+            rule,
+            demo[1].map((l, j) => l + " → " + demo[2][j]).join(" ／ "),
+            q,
+            exclude,
+            metric,
+            dependency,
+          ],
+        });
+      });
+      s.extra.forEach((req, j) =>
+        records.unshift({ id: 100 + j, req, topic: "チームの声" }),
+      );
+      return records.map((x) => {
+        const a = s.library[x.id] || {},
+          active = x.id < 3;
+        const num = x.num || a.num;
+        if (teamMode && x.id === 15 && a.basis != null) {
+          x.title = a.basis
+            ? "前回の支払額との差を見せる"
+            : "同じ袋数で値上げ分を見せる";
+          x.facts[1] = a.basis
+            ? "袋数が変わっても前回よりいくら多く払うか分かる"
+            : "袋数の違いを除いて値上げ分が分かる";
+          x.facts[2] =
+            (a.basis
+              ? "前回の支払額と今回の合計を比べ、「前回の支払いより」と表示。"
+              : "前回の単価と今回の単価の差に、今回の袋数を掛けて表示。") +
+            (a.variant ? "1袋あたりの値上げ分も添える。" : "") +
+            "前回の単価が不明なら差額は表示しない。";
+          x.facts[4] = "前回1袋、今回2袋なら何を比べる？";
+          x.facts[6] = a.basis
+            ? "支払額の増加分を正しく答えられた割合"
+            : x.facts[6];
+          if (a.basis) x.facts[7] = "前回の購入金額と単価";
+        }
+        return {
+          ...x,
+          a,
+          active,
+          num,
+          type: num ? 2 : x.facts ? 1 : 0,
+          status: active
+            ? stages[s.work[x.id].stage]
+            : num
+              ? "バックログ"
+              : !x.facts
+                ? "未整理"
+                : (a.hold ?? x.hold)
+                  ? "保留中"
+                  : "検討中",
+        };
+      });
+    }
+    function record(id) {
+      return libraryData().find((x) => x.id === id);
+    }
+    function patchRecord(id, changes) {
+      s.library[id] = { ...s.library[id], ...changes };
+      render();
+    }
+    function showProduct(t, id = null) {
+      area = 1;
+      pro = t;
+      current = id;
+      opened = -1;
+      choice = 0;
+      variant = id == null ? 0 : record(id).a.variant || 0;
+      drafting = false;
+      alternate = false;
+      peek = false;
+      discuss = false;
+      render();
+      window.scrollTo(0, 0);
+    }
+    function listId(x, t) {
+      return t === 0
+        ? "R-" + String(x.id + 1).padStart(2, "0")
+        : t === 1
+          ? "案 " + (x.id + 1)
+          : "#" + x.num;
+    }
+    function productImage(id) {
+      if (id === 16)
+        return '<svg viewBox="0 0 90 110" aria-hidden="true"><rect x="14" y="13" width="68" height="88" rx="6" fill="#d8b585"/><rect x="8" y="7" width="68" height="88" rx="6" fill="#fffdf3" stroke="#c59865" stroke-width="2"/><path d="M26 30h26v9a13 12 0 0 1-26 0Z" fill="#2e6d54"/><path d="M51 32h5a6 6 0 1 1-5 10" stroke="#2e6d54" stroke-width="4" fill="none"/><path d="M35 16l2 7m7-7 2 7M20 61h44M20 71h34M20 81h40" stroke="#be8750" stroke-width="4" stroke-linecap="round"/></svg>';
+      if (id >= 100) return bubble;
+      if (id === 15) return '<span class="twobags">' + bag + bag + "</span>";
+      if (id === 2) return brewer;
+      if (id === 1) return priceArt;
+      return picture(id);
+    }
+    function productRow(x, t) {
+      const subtitle =
+        t === 0
+          ? ["背景を見る", "要求と候補を見る", "関連するPBIを見る"][x.type]
+          : t === 1
+            ? "完成イメージを試す"
+            : "条件と見本を見る";
+      const label =
+        x.id === 15
+          ? "2袋"
+          : x.id === 16
+            ? "A6"
+            : x.id < 3
+              ? ["履歴", "差額", "中挽き"][x.id]
+              : miniTitles[x.id] || "新着";
+      return b(
+        '<span class="thumb">' +
+          productImage(x.id) +
+          "<span>" +
+          label +
+          "</span></span><span><small>" +
+          (x.a.star ? "★ " : "") +
+          listId(x, t) +
+          "　" +
+          x.topic +
+          " ・ " +
+          x.status +
+          "</small><b>" +
+          esc(t ? x.title : x.req) +
+          '</b><span class="peek">' +
+          subtitle +
+          "　→</span></span>",
+        "showProduct(" + t + "," + x.id + ")",
+        "visualRow",
+      );
+    }
+    function productMatches() {
+      const f = filters[pro],
+        q = f.q.trim().normalize("NFKC").toLowerCase();
+      const all = libraryData().filter(
+        (x) =>
+          (!pro || x.type === pro) &&
+          (f.filter === "すべて" ||
+            (f.filter === "保存済み"
+              ? x.a.star
+              : f.filter === "今週"
+                ? x.active
+                : [x.status, x.topic].includes(f.filter))) &&
+          [
+            x.req,
+            x.title,
+            x.topic,
+            x.status,
+            ...(x.facts || []),
+            listId(x, 0),
+            x.num ? "#" + x.num : "",
+            ...(x.a.notes || []),
+          ]
+            .join(" ")
+            .normalize("NFKC")
+            .toLowerCase()
+            .includes(q),
+      );
+      if (pro === 2)
+        all.sort(
+          (x, y) => Number(y.active) - Number(x.active) || x.num - y.num,
+        );
+      return (
+        "<small>" +
+        all.length +
+        " 件</small>" +
+        all
+          .slice(0, f.limit)
+          .map((x) => productRow(x, pro))
+          .join("") +
+        (!all.length
+          ? b("条件をクリア", "filters[pro]=lists()[0];render()", "light")
+          : all.length > f.limit
+            ? b(
+                "もっと見る　残り" + (all.length - f.limit) + "件",
+                "filters[pro].limit+=5;render()",
+                "light",
+              )
+            : "")
+      );
+    }
+    function addRequest(form) {
+      const text = form.words.value.trim();
+      if (!text) return;
+      s.extra.push(text);
+      filters[0] = lists()[0];
+      showProduct(0, 99 + s.extra.length);
+    }
+    function addNote(form) {
+      const note = form.words.value.trim();
+      if (note)
+        patchRecord(current, {
+          notes: [
+            ...(record(current).a.notes || []),
+            form.kind.value + "　" + note,
+          ],
+        });
+    }
+    function previewOf(x) {
+      const id = x.id;
+      if (x.active) return output(id);
+      if (id === 15 || id === 16) {
+        const label =
+          id === 15
+            ? ["合計を強調", "単価も併記"]
+            : ["量から見る", "手順から見る"];
+        const switches = x.num
+          ? "<small>選んだ案　" + label[variant] + "</small>"
+          : options(label, variant, (n) => "variant=" + n + ";render()");
+        if (id === 16) {
+          layout = variant ? "手順から" : "量から";
+          return (
+            switches +
+            '<div class="desk">' +
+            paper() +
+            "</div>" +
+            b("A6で印刷する", "window.print()", "light")
+          );
+        }
+        const q = peek ? 2 : 1;
+        return (
+          switches +
+          '<div class="shop"><div class="scene">' +
+          productImage(peek ? 15 : 0) +
+          "<div>朝のブレンド　" +
+          q +
+          "袋<br><strong>¥" +
+          (1200 * q).toLocaleString("ja-JP") +
+          "</strong><br>" +
+          (teamMode && x.a.basis
+            ? "前回の支払いより ＋¥" + (1200 * q - 1100).toLocaleString("ja-JP")
+            : "値上げ分 ＋¥" + q * 100) +
+          (variant ? "<br><small>1袋あたり ＋¥100</small>" : "") +
+          "</div></div>" +
+          b(peek ? "1袋に戻す" : "2袋にする", "peek=!peek;render()") +
+          "</div>"
+        );
+      }
+      return '<div id="demo">' + demoBody(id) + "</div>";
+    }
+    function registerItem() {
+      const x = record(current);
+      if (!x || x.type !== 1) return;
+      const num =
+        1 + Math.max(140, ...libraryData().map((row) => row.num || 0));
+      s.library[current] = { ...x.a, num, variant, hold: false };
+      filters[2] = lists()[0];
+      showProduct(2, current);
+    }
+    const strokes = {
+      scope:
+        "M12 21a9 9 0 1 1 0-18 9 9 0 1 1 0 18M12 17a5 5 0 1 1 0-10 5 5 0 1 1 0 10M12 12l8-8",
+      talk: "M5 4h14q2 0 2 2v9q0 2-2 2h-8l-6 4v-4q-2 0-2-2V6q0-2 2-2M8 9h8m-8 4h5",
+      chart: "M3 4v16h18M8 16v-5m5 5V6m5 10V9",
+      list: "M6 4h12q2 0 2 2v13q0 2-2 2H6q-2 0-2-2V6q0-2 2-2M8 9l1 1 2-2m3 1h2m-8 6 1 1 2-2m3 1h2",
+      pen: "M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4",
+      clock: "M12 21a9 9 0 1 1 0-18 9 9 0 1 1 0 18M12 7v6l4 2",
+      link: "M10 7l2-2a5 5 0 0 1 7 7l-2 2m-3 3-2 2a5 5 0 0 1-7-7l2-2m1 4 7-7",
+      home: "M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",
+      cup: "M3 9h14v5a7 6 0 0 1-14 0zM17 10h2a3 3 0 0 1-3 6M7 3l1 3m4-3 1 3",
+      flag: "M5 21V4q4-2 8 0t7 0v10q-4 2-8 0t-7 0",
+      yes: "M4 12l5 5L20 6",
+      no: "M5 12h14",
+      down: "M6 9l6 6 6-6",
+      bulb: "M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4",
+    };
+    function ink(key) {
+      return (
+        '<svg class="ink" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+        strokes[key] +
+        '"/></svg>'
+      );
+    }
+    const priceArt =
+      '<svg aria-hidden="true" viewBox="0 0 90 110"><ellipse cx="43" cy="98" rx="34" ry="5" fill="#dcc8aa"/><path d="M49 20 80 25 84 57 44 96Q38 101 33 96L8 71Q2 65 8 60Z" fill="#c27644"/><path d="M46 17 78 22 81 51 41 91Q36 96 31 91L6 66Q2 62 7 57Z" fill="#ffcf84"/><circle cx="63" cy="36" r="7" fill="#895437"/><path d="M63 35C66 7 96 3 81 26" stroke="#79523b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M25 45 37 60 49 45M37 60v18M25 60h24M25 68h24" stroke="#7b4429" stroke-width="5" fill="none" stroke-linecap="round"/></svg>';
+    function infoLine(key, label, body) {
+      return (
+        '<div class="infoLine ' +
+        key +
+        '">' +
+        ink(key) +
+        "<div><small>" +
+        label +
+        "</small><strong>" +
+        body +
+        "</strong></div></div>"
+      );
+    }
+    function box(title, body) {
+      const key = /PR |設計/.test(title)
+        ? "link"
+        : /検証/.test(title)
+          ? "chart"
+          : /背景|ゴール/.test(title)
+            ? "scope"
+            : /問い|声/.test(title)
+              ? "talk"
+              : /価値/.test(title)
+                ? "chart"
+                : /追記|追加|言葉/.test(title)
+                  ? "pen"
+                  : /記録|時間/.test(title)
+                    ? "clock"
+                    : "list";
+      return (
+        '<details class="fold"><summary><i>' +
+        ink(key) +
+        "</i><span>" +
+        title +
+        "</span>" +
+        ink("down") +
+        '</summary><div class="inside">' +
+        body +
+        "</div></details>"
+      );
+    }
+    function definitions(x) {
+      const [who, value, rule, example, q, exclude, metric, dep] = x.facts;
+      const decided = x.id === 1 && s.answer >= 0;
+      const scope =
+        '<div class="witness">' +
+        productImage(x.id) +
+        "<div><small>" +
+        who +
+        "</small><b>「" +
+        esc(x.req) +
+        "」</b></div></div>" +
+        infoLine(
+          "yes",
+          "今回の範囲",
+          teamMode && x.id === 15
+            ? x.title
+            : x.id === 15
+              ? variant
+                ? "合計と1袋あたりの差額を並べる"
+                : "袋数に合わせて合計の差額を見せる"
+              : x.title,
+        ) +
+        infoLine("no", "今回は対象外", exclude) +
+        infoLine("link", "前提になるもの", dep);
+      const question =
+        '<div class="askTeam"><span class="face"></span><div><small>チームに聞きたいこと</small><b>' +
+        q +
+        "</b></div></div>";
+      const decision =
+        teamMode && x.id === 15 && x.a.basis != null
+          ? infoLine(
+              "yes",
+              "POと開発者の対話から",
+              x.a.basis
+                ? "数量の違いも含めた支払額を比べる"
+                : "同じ数量にそろえ、値上げ分だけを比べる",
+            )
+          : decided
+            ? infoLine("yes", "合意済み", answers[s.answer])
+            : infoLine("clock", "未決定", "次の対話で確認する");
+      const signal =
+        '<div class="signal"><small>確かめたい指標</small><b>' +
+        metric +
+        "</b></div>" +
+        '<div class="pairs"><div><small>変更前</small><b>未計測</b></div><span>→</span><div><small>変更後</small><b>未計測</b></div></div>' +
+        "<small>同じ条件で計測し、変化を比べます。</small>";
+      const backlog =
+        '<div class="signal">' +
+        ink("flag") +
+        " プロダクトゴール<b>また飲みたい一杯に出会える</b></div>" +
+        '<div class="pairs"><div><small>順序</small><b>' +
+        (x.active ? "今週の表示順 " + (x.id + 1) : "POと相談中") +
+        "</b></div><div><small>サイズ</small><b>" +
+        (x.active ? [3, 2, 2][x.id] + " ポイント（例）" : "未見積もり") +
+        "</b></div></div>" +
+        '<b>チーム共通の完成の定義（例）</b><ul class="criteria"><li>相互レビューを終えている</li><li>利用場面で動作と読みやすさを確認した</li><li>利用者に提供できる状態になっている</li></ul>';
+      return (
+        '<div class="conditions">' +
+        infoLine(
+          "list",
+          "受け入れ条件" + (x.num && !drafting ? "" : "の案"),
+          rule +
+            (decided
+              ? "<br>前回価格がない時は「" + answers[s.answer] + "」。"
+              : ""),
+        ) +
+        (x.id === 15
+          ? '<div class="pairs sample"><div>' +
+            productImage(0) +
+            "<small>1袋</small><b>＋100円</b></div><span>→</span><div>" +
+            productImage(15) +
+            "<small>2袋</small><b>＋" +
+            (teamMode && x.a.basis ? "1,300" : "200") +
+            "円</b></div></div>"
+          : infoLine("bulb", "具体例", example.split(" ／ ").join("<br>"))) +
+        "</div>" +
+        box("背景と対象範囲", scope) +
+        (x.id === 1 && !decided
+          ? question +
+            b("ホームで相談する", "area=0;talk();window.scrollTo(0,0)", "light")
+          : box("未解決の問い・決定事項", question + decision)) +
+        box("価値をどう確かめる？", signal) +
+        (x.num || drafting ? box("バックログ情報と完成の定義", backlog) : "")
+      );
+    }
+    function product() {
+      const data = libraryData(),
+        f = filters[pro];
+      if (current === null) {
+        const controls = [
+          "すべて",
+          "保存済み",
+          ...[
+            ["再注文", "未整理"],
+            ["検討中", "保留中"],
+            ["今週", "バックログ"],
+          ][pro],
+        ];
+        return (
+          '<div class="banner"><small>プロダクトゴール</small><b>また飲みたい<br>一杯に出会える</b></div><div class="views">' +
+          sectionsP
+            .map(
+              (t, j) =>
+                '<button aria-pressed="' +
+                (pro === j) +
+                '" onclick="showProduct(' +
+                j +
+                ')">' +
+                ink(["talk", "bulb", "list"][j]) +
+                t +
+                " " +
+                data.filter((x) => !j || x.type === j).length +
+                "</button>",
+            )
+            .join("") +
+          "</div>" +
+          (pro === 0
+            ? box(
+                "＋ 要求を追加",
+                '<form onsubmit="event.preventDefault();addRequest(this)"><textarea name="words" aria-label="要求" maxlength="180" required placeholder="困ったことをひと言"></textarea><button>追加する</button></form>',
+              )
+            : "") +
+          '<input type="search" aria-label="一覧を検索" placeholder="名前・番号・内容で検索" value="' +
+          esc(f.q) +
+          '" oninput="filters[pro].q=this.value;filters[pro].limit=5;document.getElementById(\'records\').innerHTML=productMatches()"><div class="row wrap filters">' +
+          controls
+            .map((t) =>
+              b(
+                t,
+                "filters[pro].filter='" + t + "';filters[pro].limit=5;render()",
+                f.filter === t ? "selected" : "",
+              ),
+            )
+            .join("") +
+          '</div><section id="records">' +
+          productMatches() +
+          "</section>"
+        );
+      }
+      const x = record(current),
+        a = x.a;
+      if (teamMode && pro === 1 && x.id === 15 && !drafting) return tableTalk();
+      let h =
+        '<div class="row under">' +
+        b("← " + sectionsP[pro] + "一覧", "showProduct(pro)") +
+        b(
+          a.star ? "★ 保存済み" : "☆ 保存",
+          "patchRecord(current,{star:!record(current).a.star})",
+        ) +
+        "</div><small>" +
+        listId(x, pro) +
+        "　" +
+        x.topic +
+        " ・ " +
+        x.status +
+        "</small><h1>" +
+        esc(pro ? x.title : x.req) +
+        "</h1>";
+      if (!pro) {
+        h +=
+          '<div class="voice">' +
+          productImage(x.id) +
+          "<div><small>" +
+          (x.facts ? x.facts[0] : "チームが追加した要求") +
+          "</small><p>「" +
+          esc(x.req) +
+          "」</p></div></div>";
+        if (x.type)
+          h +=
+            "<b>期待する変化</b><p>" +
+            x.facts[1] +
+            "。</p><b>関連する" +
+            sectionsP[x.type] +
+            "</b>" +
+            productRow(x, x.type);
+        else
+          h += say(
+            "Relay",
+            "誰が、どんなときに困っていますか？　気づいたことを追記できます。",
+          );
+      } else {
+        h +=
+          '<div class="why">' +
+          ink(x.num ? "flag" : "bulb") +
+          "<small>" +
+          (x.num ? "狙う価値" : "価値の仮説") +
+          "</small><div>" +
+          x.facts[0] +
+          "が、" +
+          x.facts[1] +
+          "。</div></div>";
+        if (!drafting)
+          h +=
+            '<div class="demoTitle">完成イメージ <small>操作できる見本</small></div>' +
+            previewOf(x);
+        else
+          h +=
+            '<div class="note">PBIの下書き ・ 登録前です。' +
+            (current === 15
+              ? variant
+                ? "単価も併記"
+                : "合計を強調"
+              : current === 16
+                ? variant
+                  ? "手順から見る"
+                  : "量から見る"
+                : "") +
+            "</div>";
+        if (teamMode && current === 15)
+          h += infoLine(
+            "talk",
+            "相談の記録",
+            "前回は1袋で1,100円。今回は2袋で2,400円。" +
+              (a.basis
+                ? "支払額の差は＋1,300円。"
+                : "同じ2袋で比べると値上げ分は＋200円。"),
+          );
+        if (teamMode && current === 15 && s.table.memo)
+          h += infoLine("pen", "チームのメモ", esc(s.table.memo));
+        h += definitions(x);
+        if (!x.num)
+          h += drafting
+            ? cmd("バックログに登録する", "registerItem()") +
+              b("案を見直す", "drafting=false;render();window.scrollTo(0,0)")
+            : cmd(
+                "この案でPBIの下書きを見る",
+                "drafting=true;render();window.scrollTo(0,0)",
+              ) +
+              b(
+                x.status === "保留中" ? "検討に戻す" : "保留にする",
+                "patchRecord(current,{hold:record(current).status!=='保留中'})",
+              );
+        else if (x.active)
+          h += cmd("スプリントで作業を見る", "inspect(current)");
+        else h += '<p class="muted">バックログに登録済み ・ 今週の対象外</p>';
+        h += "<hr><small>もとの要求</small>" + productRow(x, 0);
+      }
+      return (
+        h +
+        (a.notes || [])
+          .map(
+            (t, j) =>
+              '<div class="note">' +
+              esc(t) +
+              b("取り消す", "removeNote(" + j + ")") +
+              "</div>",
+          )
+          .join("") +
+        box(
+          "＋ 自分の言葉で追記",
+          '<form onsubmit="event.preventDefault();addNote(this)"><select name="kind" aria-label="種類"><option>気づき</option><option>別の案</option><option>未解決の問い</option><option>受け入れ条件の案</option></select><textarea name="words" aria-label="追記" maxlength="300" required></textarea><button>追記する</button></form>',
+        )
+      );
+    }
+    function removeNote(j) {
+      s.library[current].notes.splice(j, 1);
+      render();
+    }
+    function switchTab(k) {
+      tab = k;
+      opened = -1;
+      returning = false;
+      trial = alternate = false;
+      render();
+    }
+    function inspect(n) {
+      if (teamMode) exploring = false;
+      if (reviewMode && n === 1) scenario = 0;
+      opened = n;
+      window.scrollTo(0, 0);
+      returning = false;
+      trial = alternate = false;
+      render();
+    }
+    function changeWork(n, next, reason = "") {
+      const task = s.work[n];
+      if (!s.started || !task || !s.plans[s.id].selected[n]) return;
+      const old = task.stage;
+      if (![[1], [0, 2], [1, 3], [2]][old].includes(next)) return;
+      if (next === 1) {
+        task.mine = true;
+        task.reason = reason;
+        if (!reason) task.owner = "このPC";
+      }
+      if (next === 0) {
+        task.mine = false;
+        task.owner = "";
+      }
+      task.stage = next;
+      task.history.unshift(
+        next === 0
+          ? "共有TODOに戻した"
+          : next === 1
+            ? reason
+              ? "差し戻し ・ " + reason
+              : "このPCでプル"
+            : next === 2
+              ? old === 3
+                ? "完了を取り消した"
+                : "成果物が届いた（デモ）"
+              : "チームで確認して完了",
+      );
+      returning = false;
+      trial = alternate = false;
+      render();
+    }
+    function output(n) {
+      if (homeExample && n === 1 && s.answer >= 0)
+        return (
+          '<div class="shop"><small>成果物の見本</small><div class="scene">' +
+          bag +
+          "<b>¥1,200<br>" +
+          (alternate
+            ? s.answer
+              ? "前回価格は不明です"
+              : ""
+            : "前回より＋¥100") +
+          "</b></div>" +
+          b(
+            alternate ? "履歴ありに戻す" : "価格不明を試す",
+            "alternate=!alternate;render()",
+          ) +
+          "</div>"
+        );
+      if (s.id === 0 && n === 0)
+        return '<div class="desk">' + paper() + "</div>";
+      const labels = [
+        [
+          [],
+          ["中挽き　/　ペーパー用", "豆のまま　/　ミル用", "表示を切り替える"],
+          [
+            "12 g coffee · 180 ml water",
+            "Bloom for 30 seconds, then pour the remaining water.",
+            "次の手順",
+          ],
+        ],
+        [
+          ["朝のブレンド　200g", "✓ カートに1袋追加済み", "もう一度買う"],
+          [
+            "前回 ¥1,100<br>今回 ¥1,200　＋¥100",
+            "前回 ¥1,200<br>今回 ¥1,200　変更なし",
+            "据え置きも試す",
+          ],
+          ["前回と同じ中挽き", "豆のままに変更", "挽き方を変える"],
+        ],
+        [
+          [
+            "贈答用の箱",
+            "納品書　朝のブレンド 1袋<br>金額の記載なし",
+            "開ける",
+          ],
+          ["通常の包装", "リボン付き包装　＋¥300", "ギフト包装にする"],
+          ["いつもありがとう", "お誕生日、おめでとう！", "文面を変える"],
+        ],
+      ][s.id][n];
+      return (
+        '<div class="shop"><small>成果物の見本　/　珈琲便り</small><div class="scene">' +
+        (s.id === 2 && alternate && n === 0 ? picture(12) : goals[s.id].art) +
+        "<b>" +
+        labels[+alternate] +
+        "</b></div>" +
+        b(alternate ? "元に戻す" : labels[2], "alternate=!alternate;render()") +
+        "</div>"
+      );
+    }
+    let dev = true,
+      scenario = 0,
+      proposed = 1;
+    const fixes = [
+      "前回価格がない理由をわかりやすく",
+      "値上げを色だけに頼らず伝える",
+      "値下げのケースも検証する",
+    ];
+    function reviewAction(action, n) {
+      const w = s.work[1];
+      if (action === "view") dev = !!n;
+      if (action === "try") scenario = n;
+      if (action === "propose") {
+        scenario = 2;
+        proposed = n;
+      }
+      if (action === "value") {
+        w.value = !w.value;
+        w.history.unshift(
+          w.value ? "要求との一致を確認" : "価値の確認を取り消し",
+        );
+      }
+      if (action === "revisit" && w.stage === 2) {
+        proposed = s.answer;
+        scenario = 2;
+        s.answer = -1;
+        w.value = false;
+        w.history.unshift("履歴なしの表示を再検討");
+      }
+      if (action === "choose" && w.stage === 2) {
+        s.answer = proposed;
+        scenario = 2;
+        w.history.unshift("合意 ・ " + answers[proposed]);
+        w.value = false;
+      }
+      if (action === "send" && w.stage === 2) {
+        returning = false;
+        w.value = false;
+        w.issue = n;
+        w.reason = fixes[n];
+        w.stage = 1;
+        w.mine = true;
+        w.history.unshift("差し戻し ・ " + w.reason);
+      }
+      if (action === "receive" && w.stage === 1) {
+        w.updates ??= [];
+        if (!w.updates.includes(w.issue)) w.updates.push(w.issue);
+        if (w.issue === 0) {
+          proposed = 1;
+          s.answer = -1;
+        }
+        scenario = [2, 0, 3][w.issue];
+        w.stage = 2;
+        w.reason = "";
+        w.history.unshift("修正版が到着 ・ " + fixes[w.issue]);
+      }
+      if (action === "approve" && dev && s.answer >= 0 && w.stage === 2) {
+        w.stage = 3;
+        w.history.unshift("変更を承認 ・ チームの完成の定義を確認");
+      }
+      if (action === "undo" && w.stage === 3) {
+        w.stage = 2;
+        w.history.unshift("承認を取り消し");
+      }
+      render();
+      if (["send", "receive", "approve", "undo", "choose"].includes(action))
+        window.scrollTo(0, 0);
+    }
+    let exploring = insideMode,
+      part = 2,
+      compare = false;
+    function focusPart(id) {
+      part = id;
+      compare = false;
+      render();
+      const panel = root.querySelector(".insight");
+      if (panel.getBoundingClientRect().bottom > innerHeight)
+        panel.scrollIntoView({ block: "nearest" });
+    }
+    function lens(i) {
+      exploring = i === 1;
+      dev = i === 2;
+      returning = false;
+      render();
+      window.scrollTo(0, 0);
+    }
+    function addTopic() {
+      const w = s.work[1];
+      w.topics ??= [];
+      if (!w.topics.includes(part)) {
+        w.topics.push(part);
+        w.history.unshift("次の対話で相談 ・ " + stories[part][3]);
+      }
+      render();
+    }
+    const stories = [
+      [
+        "注文履歴",
+        "なぜ、今の価格から逆算しないの？",
+        "購入時の単価は注文ごとの記録です。今の価格を代わりに使うと、値上げがあっても差額がゼロに見えます。",
+        "古い注文の単価を復元できる？",
+        "当時の明細から補う",
+        "元の明細が残っていれば復元できます。割引や税の扱いまで一致するか確認が必要です。",
+      ],
+      [
+        "商品情報",
+        "カートに入れる時に価格が変わったら？",
+        "ここで見ているのは画面を開いた時点の価格です。開いたまま値段が変わる場合の案内は、今回の変更に含めていません。",
+        "注文中の価格変更をどう伝える？",
+        "追加する直前に再取得",
+        "最新の価格を見せられます。通信待ちが増えるので、変更時にだけ再確認を求める案もあります。",
+      ],
+      [
+        "差額の計算",
+        "どうして画面側で計算するの？",
+        "前回と今回の単価は、すでに画面に届いています。差し引くだけなら、新しい通信もデータの保存もいりません。",
+        "別の画面でも差額を使う予定は？",
+        "APIで差額を返す",
+        "複数のアプリで計算ルールを共有できます。APIの変更や、古いアプリとの互換性の確認が必要です。",
+      ],
+      [
+        "再注文画面",
+        "どうしてカートに入れる前に見せるの？",
+        "「値上げに気づいてから買いたい」という声が出発点です。追加するか決める場所に、差額を添えます。",
+        "金額と割合、どちらが伝わりやすい？",
+        "値上げ率も表示する",
+        "価格帯が違う豆を比べやすくなります。一方、表示が増え、前回が0円のときは割合を出せません。",
+      ],
+    ];
+    function insidePanel(
+      labels,
+      price,
+      missing,
+      showNote,
+      explanation,
+      updates,
+      history,
+      done,
+    ) {
+      const w = s.work[1],
+        data = stories[part],
+        saved = w.topics?.includes(part);
+      const node = (i, art, content) =>
+        '<button class="piece p' +
+        i +
+        '" aria-pressed="' +
+        (part === i) +
+        '" onclick="focusPart(' +
+        i +
+        ')">' +
+        art +
+        "<span>" +
+        content +
+        "</span></button>";
+      const wires =
+        '<svg class="wires" viewBox="0 0 300 32" preserveAspectRatio="none" aria-hidden="true"><path d="M74 0v7q0 7 8 7h136q8 0 8-7V0M150 14v15m-5-6 5 6 5-6"/></svg>';
+      const two = proofMode && packs === 2;
+      if (two && !missing) price = scenario === 0 ? "2,200" : "2,400";
+      const shown = two ? "2,400" : "1,200";
+      const money = [two ? "＋¥200" : "＋¥100", "変更なし", "", "−¥100"][
+        scenario
+      ];
+      const detail =
+        part === 2 && missing
+          ? [
+              "なぜ「変更なし」と言えないの？",
+              "前回が不明な場合と、前回も同じ価格だった場合では意味が違います。記録がなければ差額の計算を止めます。",
+            ]
+          : data.slice(1, 3);
+      return (
+        '<div class="mapTitle"><b>価格はどこから来る？</b><small>各部分をタップ</small></div>' +
+        '<div class="circuit">' +
+        (proofMode
+          ? priceCases()
+          : options(labels, scenario, (i) => "reviewAction('try'," + i + ")")) +
+        '<div class="sources">' +
+        node(
+          0,
+          picture(9),
+          "注文履歴<b>" + (missing ? "記録なし" : "¥" + price) + "</b>",
+        ) +
+        node(1, priceArt, "商品情報<b>¥" + shown + "</b>") +
+        "</div>" +
+        wires +
+        node(
+          2,
+          ink("link"),
+          "<em>今回追加</em> 差額の計算<b>" +
+            (missing
+              ? "前回が不明 → 計算しない"
+              : shown +
+                " − " +
+                price +
+                " = " +
+                [two ? "200" : "100", "0", "", "−100"][scenario] +
+                "円") +
+            "</b>",
+        ) +
+        '<div class="stem">↓</div>' +
+        node(
+          3,
+          bag,
+          "再注文画面 ・ 朝のブレンド" +
+            (two ? " 2袋" : "") +
+            "<b>¥" +
+            shown +
+            "　<em>" +
+            (missing
+              ? ""
+              : updates.includes(1) && !scenario
+                ? "100円 値上げ"
+                : money) +
+            "</em></b>" +
+            (missing && showNote ? "<small>" + explanation + "</small>" : ""),
+        ) +
+        "</div>" +
+        '<div class="insight" aria-live="polite"><div class="askTeam"><span class="face"></span><div><small>Relay　/　' +
+        data[0] +
+        "</small><b>" +
+        detail[0] +
+        "</b></div></div><p>" +
+        detail[1] +
+        "</p>" +
+        b(
+          compare ? "− 閉じる" : "＋ 別の案を見る",
+          "compare=!compare;render()",
+          "altBtn",
+        ) +
+        (compare
+          ? '<div class="other">' +
+            infoLine("bulb", "別の案", data[4]) +
+            "<div>" +
+            data[5] +
+            "</div><hr><b>" +
+            data[3] +
+            "</b>" +
+            (saved
+              ? '<div class="resolved">✓ チームの記録に残しました</div>'
+              : b("次の対話に残す", "addTopic()", "light")) +
+            "</div>"
+          : "") +
+        "</div>" +
+        (proofMode
+          ? b("← 比較に戻る", "lens(0)", "light")
+          : cmd(
+              done ? "承認の記録を見る" : "実装と変更点を見る →",
+              "lens(2)",
+            )) +
+        history
+      );
+    }
+    const proof = {
+      source:
+        "b3b30edc7c8998595b54873d18a44fcbc48958afb3d86f9b25bb06e8e86c02ab",
+      results: {
+        "current-0-1": "＋¥100",
+        "current-0-2": "＋¥200",
+        "current-1-1": "変更なし",
+        "current-1-2": "変更なし",
+        "current-2-1": "前回価格は不明",
+        "current-2-2": "前回価格は不明",
+        "original-0-1": "＋¥100",
+        "original-0-2": "＋¥200",
+        "original-1-1": "変更なし",
+        "original-1-2": "変更なし",
+        "original-2-1": "前回価格は不明",
+        "original-2-2": "前回価格は不明",
+      },
+    };
+    const proofImages = {};
+    let packs = 1;
+    function proofStep(step) {
+      const w = s.work[1];
+      if (step === "return") {
+        w.stage = 1;
+        w.reason = "差額を見本の位置に戻す";
+        w.history.unshift("差し戻し ・ " + w.reason);
+      }
+      if (step === "fix") {
+        w.stage = 2;
+        w.revised = true;
+        w.reason = "";
+        w.history.unshift("修正版を再確認 ・ 差額を前回価格の下に移動");
+      }
+      if (step === "accept") {
+        if (studioMode) {
+          if (
+            !confirm(
+              "珈琲便りのPR #42を承認してマージしますか？ デモ内のみの操作です。",
+            )
+          )
+            return;
+          s.studio.log.unshift("珈琲便り ・ PR #42 をマージ");
+        }
+        w.stage = 3;
+        w.history.unshift(w.revised ? "修正版を承認" : "価格直下の表示を承認");
+      }
+      if (step === "undo") {
+        w.stage = 2;
+        w.history.unshift("承認を取り消し");
+      }
+      if (step === "restore") {
+        w.revised = false;
+        w.history.unshift("初回の実装を再表示");
+      }
+      render();
+      root.querySelector(".verdict")?.scrollIntoView({ block: "nearest" });
+    }
+    function priceCases() {
+      return (
+        '<div class="casePicker" role="group" aria-label="確認するケース"><b>確認するケース</b>' +
+        options(
+          ["値上げ", "据え置き", "前回価格不明"],
+          scenario,
+          (i) =>
+            "scenario=" +
+            i +
+            ";render();root.querySelector('.casePicker button[aria-pressed=true]').focus({preventScroll:true})",
+        ) +
+        "</div>"
+      );
+    }
+    function evidencePanel(w, history) {
+      const version = w.revised ? "original" : "current",
+        key = version + "-" + scenario + "-" + packs;
+      const photo = proofImages[key] || "evidence/" + key + ".png",
+        actual = proof.results[key];
+      const expected = ["＋¥" + 100 * packs, "変更なし", "前回価格は不明"][
+        scenario
+      ];
+      const prev =
+        scenario === 2
+          ? "前回の記録なし"
+          : "前回 ¥" + ([1100, 1200][scenario] * packs).toLocaleString("ja-JP");
+      const total = "¥" + (1200 * packs).toLocaleString("ja-JP");
+      const old = w.stage === 3;
+      const outcome = w.revised
+        ? "差額を前回価格の下に戻しました。"
+        : "差額を合計金額のすぐ下に移しました。";
+      const sample =
+        '<div class="draftCoffee"><div>' +
+        bag +
+        "</div><b>朝のブレンド</b><small>200g ／ 袋</small><strong>" +
+        total +
+        '</strong><section><button aria-label="1袋に減らす" onclick="packs=1;render()" ' +
+        (packs === 1 ? "disabled" : "") +
+        ">−</button>" +
+        packs +
+        '袋<button aria-label="2袋に増やす" onclick="packs=2;render()" ' +
+        (packs === 2 ? "disabled" : "") +
+        ">＋</button></section><small>" +
+        prev +
+        "</small><mark>" +
+        expected +
+        "</mark></div>";
+      const shot =
+        '<button class="snapshot" aria-label="実装キャプチャを拡大" onclick="root.querySelector(\'dialog\').showModal()"><img src="' +
+        photo +
+        '" alt="実装結果 ' +
+        total +
+        " " +
+        actual +
+        '"></button>';
+      const zoom =
+        '<dialog class="zoom" aria-label="実装キャプチャ"><small>サンプル実装 ・ ' +
+        packs +
+        '袋</small><img src="' +
+        photo +
+        '" alt="' +
+        total +
+        " " +
+        actual +
+        '"><form method="dialog"><button>閉じる</button></form></dialog>';
+      const details = box(
+        "受け入れ条件と撮影記録",
+        ["値上げを伝える", "同額なら変更なし", "不明な単価は推測しない"]
+          .map((x, i) =>
+            infoLine(
+              "yes",
+              x,
+              "1袋　" +
+                proof.results[version + "-" + i + "-1"] +
+                "　／　2袋　" +
+                proof.results[version + "-" + i + "-2"],
+            ),
+          )
+          .join("") +
+          "<small>サンプル実装 coffee.html<br>SHA-256　" +
+          proof.source.slice(0, 12) +
+          "…<br>Chromium ・ 幅390px ・ 商品部分を撮影<br>カートや決済は検証の対象外です。</small>",
+      );
+      const finish = old
+        ? '<div class="resolved">✓ 承認済み ・ カンバンに反映しました</div>' +
+          (cycleMode
+            ? b("ゴールについて話す", "cycleOpen('review')", "light")
+            : b("カンバンを見る", "visit(2)", "light")) +
+          b("承認を取り消す", "proofStep('undo')")
+        : w.stage === 1
+          ? infoLine("clock", "差し戻しました", "差額を前回価格の下に戻す") +
+            cmd("修正版の到着を再現", "proofStep('fix')")
+          : say(
+              "Relay",
+              outcome +
+                (w.revised
+                  ? "合意した見本と見比べてください。"
+                  : "買う前に値上げに気づきやすいのは、どちらでしょう？"),
+            ) +
+            cmd(
+              w.revised ? "修正版を承認する" : "今の実装で承認する",
+              "proofStep('accept')",
+            ) +
+            (w.revised
+              ? b("初回の実装と見比べる", "proofStep('restore')", "light")
+              : b(
+                  "見本の位置に戻すよう差し戻す",
+                  "proofStep('return')",
+                  "light",
+                ));
+      return (
+        '<div class="proof">' +
+        priceCases() +
+        '<div class="twins"><div><h3>' +
+        ink("bulb") +
+        " 合意した見本</h3>" +
+        sample +
+        "<small>＋ − で袋数を変更</small></div><div><h3>" +
+        ink("list") +
+        (w.revised ? " 修正版の記録" : " 実装キャプチャ") +
+        "</h3>" +
+        shot +
+        "<small>タップで拡大</small></div></div>" +
+        zoom +
+        '<div class="match" aria-live="polite">' +
+        (expected === actual
+          ? ink("yes") + " <b>期待どおり</b>　" + actual
+          : "要確認　期待 " + expected + " ／ 実測 " + actual) +
+        "</div>" +
+        b(ink("link") + " 差額を計算する仕組みを見る →", "lens(1)", "howLink") +
+        '<div class="verdict">' +
+        finish +
+        "</div>" +
+        details +
+        history +
+        "<small>架空のPBI ・ サンプル実装を撮影。判断はこのデモ内だけに反映されます。</small></div>"
+      );
+    }
+    function reviewPanel() {
+      const w = s.work[1],
+        done = w.stage === 3,
+        waiting = w.stage === 1,
+        pending = s.answer < 0,
+        updates = w.updates || [];
+      const act = (a, n = 0) => "reviewAction('" + a + "'," + n + ")";
+      const explanation = updates.includes(0)
+        ? "過去の注文に価格の記録がないため、差額を表示できません。"
+        : "前回価格は不明です";
+      const extra = updates.includes(2);
+      const view = proofMode
+        ? ""
+        : insideMode
+          ? options(
+              ["見本を試す", "仕組み", "変更を確認"],
+              exploring ? 1 : dev ? 2 : 0,
+              (i) => "lens(" + i + ")",
+            )
+          : options(["PO ・ 使い心地", "開発者 ・ 品質"], +dev, (i) =>
+              act("view", i),
+            );
+      const history =
+        box(
+          "チームの記録",
+          w.history.map((x) => "<p>" + esc(x) + "</p>").join(""),
+        ) + b("PBIの詳細を見る →", "showProduct(2,1)");
+      const head =
+        '<div class="rev"><div class="row">' +
+        (proofMode && exploring
+          ? b("← 比較に戻る", "lens(0)", "back")
+          : b("← ホーム", "visit(0)", "back")) +
+        '<small class="end">Sprint 13　/　体験デモ</small></div><div class="banner"><small>#126　・　' +
+        (done
+          ? "完了"
+          : waiting
+            ? "修正中"
+            : pending
+              ? "相談 1件"
+              : "確認待ち") +
+        "</small><b>前回との価格差を<br>見せる</b></div>";
+      if (proofMode && !exploring)
+        return head + view + evidencePanel(w, history) + "</div>";
+      if (waiting && !proofMode)
+        return (
+          head +
+          infoLine("clock", "スレッド 2 に差し戻しました", esc(w.reason)) +
+          say("Relay", "修正後の見本と、変更した箇所をまとめてお届けします。") +
+          cmd("修正版の到着を再現", act("receive")) +
+          history +
+          "</div>"
+        );
+      const missing = scenario === 2,
+        showNote = pending ? proposed : s.answer;
+      const price = ["1,100", "1,200", "", "1,300"][scenario];
+      const labels = [
+        "値上げ",
+        "据え置き",
+        insideMode ? "単価なし" : "履歴なし",
+      ];
+      if (extra) labels.push("値下げ");
+      if (insideMode && exploring)
+        return (
+          head +
+          view +
+          insidePanel(
+            labels,
+            price,
+            missing,
+            showNote,
+            explanation,
+            updates,
+            history,
+            done,
+          ) +
+          "</div>"
+        );
+      const preview =
+        '<div class="beans"><div class="demoSource"><b>再現デモ</b>サンプルデータで動く見本です</div>' +
+        options(labels, scenario, (i) => act("try", i)) +
+        '<div class="sampleShop" aria-live="polite">' +
+        bag +
+        '<div><small>朝のブレンド　200g</small><div class="newPrice">¥1,200</div>' +
+        (missing
+          ? showNote
+            ? '<div class="priceNote">' + explanation + "</div>"
+            : ""
+          : "<small>前回 ¥" +
+            price +
+            '</small> <b class="delta">' +
+            [
+              updates.includes(1) ? "100円 値上げ" : "＋¥100",
+              "変更なし",
+              "",
+              "−¥100",
+            ][scenario] +
+            "</b>") +
+        "</div></div></div>";
+      const question = pending
+        ? '<div class="decision">' +
+          say(
+            "Relay",
+            "古い注文には価格の記録がありません。差額は推測せず、どう伝えましょう？",
+          ) +
+          options(
+            ["価格だけ表示", "説明を添える"],
+            missing ? proposed : -1,
+            (i) => act("propose", i),
+          ) +
+          (missing ? cmd("この表示で合意する", act("choose")) : "") +
+          "</div>"
+        : '<div class="resolved">' +
+          ink("yes") +
+          " 合意済み　" +
+          answers[s.answer] +
+          (done ? "" : b("見直す", act("revisit"))) +
+          "</div>";
+      const logic =
+        '<div class="trace"><span>注文履歴</span>→<strong>差額計算</strong>→<span>再注文</span></div>';
+      const implementation =
+        box(
+          "設計と影響範囲",
+          logic +
+            infoLine(
+              "scope",
+              "変更した場所",
+              "表示の直前に購入時の単価と現在価格を比較",
+            ) +
+            infoLine(
+              "link",
+              "API・DB",
+              "既存の注文データを参照。書き込みやスキーマ変更なし",
+            ) +
+            infoLine(
+              "yes",
+              "過去データ",
+              "単価が欠けていれば計算しない。0円は有効な価格として扱う",
+            ),
+        ) +
+        box(
+          "PR #42 ・ コード差分（例）",
+          '<small>reorder/price.ts　・　表示ロジック</small><pre class="patch"><del>− return current - previous</del><ins>+ if (previous == null) {\n+   return null\n+ }\n+ return current - previous</ins></pre><small>reorder/card.ts　・　差額がない場合</small><pre class="patch"><ins>+ if (delta === null) {\n+   return ' +
+            (showNote ? "missingPriceNote" : '""') +
+            "\n+ }</ins></pre><small>抜粋 ・ " +
+            (pending ? "選んだ案のプレビュー" : "合意した表示") +
+            "</small>",
+        );
+      const checks = box(
+        "検証結果 ・ " + (extra ? "129 / 129" : "128 / 128") + " 成功（例）",
+        infoLine(
+          "yes",
+          "自動テスト",
+          "価格差・欠損・0円・再注文の回帰テスト" +
+            (extra ? "・値下げを追加" : ""),
+        ) +
+          infoLine("yes", "静的解析・セキュリティ検査", "新規の指摘なし") +
+          infoLine("chart", "応答時間 p95（同条件）", "82ms → 85ms（＋3ms）") +
+          "<small>架空のPRのサンプル値です。</small>",
+      );
+      const spec = box(
+        "受け入れ条件 ・ " + (pending ? "3 / 4 合意" : "4 / 4 合意"),
+        [
+          "追加前に今回価格を表示",
+          "前回と違う金額なら差額を表示",
+          "同額なら「変更なし」と表示",
+          pending ? "前回価格が不明な場合を相談" : answers[s.answer],
+        ]
+          .map((a, i) =>
+            infoLine(
+              i === 3 && pending ? "clock" : "yes",
+              "条件 " + (i + 1),
+              a,
+            ),
+          )
+          .join(""),
+      );
+      const lead = dev
+        ? '<div class="techLead">' +
+          ink("link") +
+          " <b>PR #42</b>　表示処理のみ変更<br><small>API・DB 変更なし　/　自動検証 成功（例）</small></div>"
+        : '<div class="techLead">' +
+          ink("talk") +
+          " <b>「値上げに気づいてから買いたい」</b><br><small>カートに入れる前に、金額の違いに気づけますか？</small></div>";
+      const send = returning
+        ? '<div class="send"><b>どこを直してほしい？</b>' +
+          fixes
+            .map((x, i) =>
+              updates.includes(i) ? "" : b(x + "　→", act("send", i), "light"),
+            )
+            .join("") +
+          b("やめる", "returning=false;render()") +
+          "</div>"
+        : b(
+            "差し戻す",
+            "returning=true;render();document.querySelector('.send').scrollIntoView({block:'center'})",
+            "reject",
+          );
+      const complete = done
+        ? '<div class="signal">' +
+          ink("yes") +
+          " 変更を承認しました<b>スプリントで完了に移動しました</b>" +
+          b("カンバンを見る →", "visit(2)") +
+          b("承認を取り消す", act("undo")) +
+          "</div>"
+        : "";
+      const approval = dev
+        ? pending
+          ? b(
+              "前回価格が不明なときの表示を決める ↑",
+              "reviewAction('try',2);document.querySelector('.beans').scrollIntoView({block:'center'})",
+              "light",
+            )
+          : box(
+              "完成の定義を確認して承認",
+              '<ul class="criteria"><li>設計と実装を相互レビューした</li><li>実際の利用場面で表示を確かめた</li><li>検証結果を確認し、提供できると判断した</li></ul>' +
+                "<small>承認の練習です。実際のPRには反映されません。</small>" +
+                cmd("変更を承認して完了にする（デモ）", act("approve")),
+            )
+        : !pending
+          ? b(
+              w.value ? "✓ 要求と一致 ・ 取り消す" : "要求と一致すると記録",
+              act("value"),
+              "light",
+            ) + "<small>設計と実装の確認後に変更を承認できます。</small>"
+          : "";
+      return (
+        head +
+        view +
+        complete +
+        (updates.length
+          ? infoLine(
+              "yes",
+              "修正済み",
+              updates.map((i) => fixes[i]).join(" ／ "),
+            )
+          : "") +
+        lead +
+        preview +
+        question +
+        (dev
+          ? implementation + checks + spec
+          : spec + implementation + checks) +
+        (w.value ? "<small>✓ 要求との一致を確認済み</small>" : "") +
+        (done ? "" : approval + (updates.length < 3 ? send : "")) +
+        history +
+        "</div>"
+      );
+    }
+
+    let pane = "",
+      nominee = -1;
+    const learning = [
+      [
+        "初めての方がカードを見て、ひとりで一杯淹れられる",
+        "4人のうち3人が、説明なしで一杯淹れられました。",
+        "粉の量はすぐ分かったけど、タイマーが必要だとは思わなかった。",
+        "時間の目安を絵で伝えてみる",
+        "道具を変えてもう一度試す",
+        "別の器具でも2人が一杯淹れられました。1人は時間をスマホで測りました。",
+      ],
+      [
+        "前回の豆を自分で見つけ、価格の変化にも気づける",
+        "5人全員が同じ豆を見つけ、4人が値上げに気づきました。",
+        "同じ豆はすぐ見つかったよ。2袋にしたら、いくら高くなるんだろう？",
+        "まとめ買いの見本を試す",
+        "もう一度、買う様子を観察する",
+        "追加の2人はどちらも値上げに気づきました。1人は2袋分の値上げ幅を自分で計算しました。",
+      ],
+      [
+        "贈り主が箱に金額が入らないと分かり、安心して贈れる",
+        "4人中3人が、届く箱の中身を正しく説明できました。",
+        "値札がないのは分かったけど、納品書には金額が載るのかな？",
+        "納品書の見本を確かめる",
+        "開封の様子を一緒に見る",
+        "開封した2人は、納品書の金額が非表示になっていることを確認できました。",
+      ],
+    ];
+    learning.push([
+      "袋数が変わっても支払額の差と値上げ分を区別できる",
+      "4人のうち3人が、2袋分の値上げ幅を説明できました。",
+      "前より払う分と、値上げ分って違うんだね。",
+      "まとめ買いの見本を試す",
+      "袋数を変えて試す",
+      "もう一度試した2人は、前回と同じ袋数にそろえて比較できました。",
+    ]);
+    const experiments = [
+      [
+        "設計の前に例外を探す",
+        "Agent に「履歴がない場合」などを先に挙げてもらう",
+        "仕様の見落としによる手戻り",
+      ],
+      [
+        "比較用の見本を残す",
+        "レビュー用の Skill に、変更前後の同じ場面を撮る手順を加える",
+        "確認にかかった時間",
+      ],
+    ];
+    function cycleOpen(page) {
+      pane = page;
+      area = page === "team" || page === "board" ? 2 : 0;
+      current = null;
+      opened = -1;
+      tab = 0;
+      discuss = false;
+      returning = false;
+      render();
+      window.scrollTo(0, 0);
+    }
+    function cycleChoice(step) {
+      const c = s.cycle;
+      if (step === "trial") {
+        c.starting = false;
+        cycleOpen("review");
+        return;
+      }
+      if (step === "continue") {
+        c.more = true;
+        c.next = -1;
+        cycleOpen("");
+        return;
+      }
+      if (step === "observe") {
+        c.observed = true;
+        cycleOpen("review");
+        return;
+      }
+      if (step === "finish" || step === "pivot") {
+        c.decision = step;
+        c.next = 0;
+        cycleOpen("retro");
+        return;
+      }
+      if (step === "cancel") {
+        c.decision = "";
+        cycleOpen("review");
+        return;
+      }
+      if (step === "next") {
+        nominee = -1;
+        cycleOpen("next");
+        return;
+      }
+      if (step === "begin" && nominee !== c.id && nominee >= 0) {
+        c.archive.unshift({
+          id: c.id,
+          outcome: c.decision,
+          change: c.next,
+          observed: c.observed,
+        });
+        c.id = nominee;
+        c.starting = true;
+        c.more = false;
+        c.observed = false;
+        c.decision = "";
+        c.next = -1;
+        nominee = -1;
+        cycleOpen("");
+      }
+    }
+    function cyclePage() {
+      const themes = [
+        ...goals,
+        {
+          label: "まとめ買い",
+          title: "まとめ買いでも支払う金額に納得できる",
+          voice: "2袋買うときの差額も知りたい。",
+          art: productImage(15),
+        },
+      ];
+      const c = s.cycle,
+        i = c.id,
+        facts = learning[i],
+        prior = c.archive[0];
+      const title = [
+        "初めての人が、自分で<br>一杯目を淹れられる",
+        "いつもの豆を<br>迷わず再注文できる",
+        "大切な人へ安心して<br>コーヒーを贈れる",
+        "まとめ買いでも<br>支払額に納得できる",
+      ];
+      const wrap = (body) => '<div class="rev day cycle">' + body + "</div>";
+      const hero = (k, label) =>
+        '<div class="banner"><small>' +
+        label +
+        "</small><b>" +
+        title[k] +
+        "</b></div>";
+      const back = b("← ホーム", "visit(0)", "back");
+      const card = (art, small, name, act) =>
+        b(
+          '<span class="stamp">' +
+            art +
+            "</span><span><small>" +
+            small +
+            "</small><b>" +
+            name +
+            '</b></span><span class="end">→</span>',
+          act,
+          "reviewRow",
+        );
+      const open = (id) => "showProduct(record(" + id + ").type," + id + ")";
+      const seed = [16, 15, 12, 15][i];
+      const moreCard = card(
+        productImage(seed),
+        record(seed).num ? "バックログ" : "PBI候補",
+        facts[3],
+        open(seed),
+      );
+      const prompt = (step) => "cycleChoice('" + step + "')";
+      const study = infoLine("scope", "こんな姿を確かめたい", facts[0]);
+      const chosen = experiments[c.next];
+      if (pane === "team")
+        return wrap(
+          "<h1>チームで育てる</h1>" +
+            hero(i, "いまのゴール") +
+            study +
+            cmd(
+              c.starting
+                ? "利用者と試してみる（デモ）"
+                : c.decision
+                  ? "振り返りを続ける"
+                  : "利用者の声を見て話す",
+              c.starting
+                ? prompt("trial")
+                : c.decision
+                  ? "cycleOpen('retro')"
+                  : "cycleOpen('review')",
+            ) +
+            (prior
+              ? infoLine("bulb", "試していること", experiments[prior.change][1])
+              : "") +
+            "<hr>" +
+            card(
+              bag,
+              "作業を見渡す",
+              "再注文のカンバンを開く",
+              "cycleOpen('board')",
+            ) +
+            "<h2>これまでのゴール</h2>" +
+            (c.archive
+              .map((entry) =>
+                box(
+                  themes[entry.id].label +
+                    " ・ " +
+                    (entry.outcome === "finish" ? "達成" : "方向転換"),
+                  infoLine("flag", "目指したこと", themes[entry.id].title) +
+                    infoLine(
+                      "talk",
+                      "観察したこと",
+                      learning[entry.id][entry.observed ? 5 : 1],
+                    ) +
+                    infoLine(
+                      "bulb",
+                      "次に試すこと",
+                      experiments[entry.change][1],
+                    ),
+                ),
+              )
+              .join("") || "<small>振り返ったことが、ここに残ります。</small>"),
+        );
+      if (pane === "review")
+        return wrap(
+          back +
+            hero(i, "ゴールについて話そう") +
+            study +
+            '<div class="signal"><small>利用者と試した記録 ・ 架空の例</small><b>' +
+            facts[1] +
+            "</b></div>" +
+            say("利用者の声", "「" + facts[2] + "」") +
+            (c.observed
+              ? infoLine("chart", "追加で分かったこと", facts[5])
+              : "") +
+            "<h2>チームとして、どう感じた？</h2>" +
+            cmd("もう少し確かめたい", prompt("continue")) +
+            b("ゴールを達成した ・ 振り返る", prompt("finish"), "light") +
+            b("目指す方向を変えたい", prompt("pivot")) +
+            box("関連する見本を開く", moreCard),
+        );
+      if (pane === "retro")
+        return wrap(
+          back +
+            hero(
+              i,
+              c.decision === "finish" ? "ゴール達成！" : "方向を見直そう",
+            ) +
+            "<h2>次は、どう進めたい？</h2>" +
+            '<div class="pairs"><div><small>手戻り</small><b>3件</b></div><div><small>うち仕様の見落とし</small><b>2件</b></div></div>' +
+            say(
+              "Relay",
+              "今回は例外の見落としが2件ありました。見本を探すのにも時間がかかりました。どちらから試しましょう？",
+            ) +
+            "<small>振り返り用の架空データ</small>" +
+            options(
+              ["Agent の指示", "レビュー Skill"],
+              c.next,
+              (j) => "s.cycle.next=" + j + ";render()",
+            ) +
+            infoLine("bulb", chosen[0], chosen[1]) +
+            infoLine("chart", "次に比べるもの", chosen[2]) +
+            cmd("この工夫を持って次のゴールへ", prompt("next")) +
+            b("判断を見直す", prompt("cancel")),
+        );
+      if (pane === "next")
+        return wrap(
+          b("← 振り返りに戻る", "cycleOpen('retro')", "back") +
+            "<h1>次は、誰に何を届けたい？</h1>" +
+            themes
+              .map((z, j) =>
+                j === i
+                  ? ""
+                  : b(
+                      '<span class="stamp">' +
+                        z.art +
+                        "</span><span><small>" +
+                        z.label +
+                        "</small><b>" +
+                        z.title +
+                        '</b></span><span class="end">' +
+                        (j === nominee ? "✓" : "→") +
+                        "</span>",
+                      "nominee=" + j + ";render()",
+                      "reviewRow" + (j === nominee ? " pickedGoal" : ""),
+                    ),
+              )
+              .join("") +
+            (nominee < 0
+              ? say(
+                  "Relay",
+                  "気になる案を開くと、お客様の声と確かめ方が見られます。",
+                )
+              : say("お客様の声", "「" + themes[nominee].voice + "」") +
+                infoLine("scope", "どう確かめる？", learning[nominee][0]) +
+                cmd("このゴールで始める", prompt("begin"))) +
+            b("いったんホームへ", "visit(0)"),
+        );
+      const lead = c.starting
+        ? [
+            "最初に確かめたいこと",
+            facts[0],
+            "利用者と試してみる（デモ）",
+            prompt("trial"),
+          ]
+        : c.decision
+          ? [
+              "振り返りの続き",
+              c.decision === "finish"
+                ? "達成を喜んだら、次に試す工夫を一緒に選びましょう。"
+                : "今回の学びを次のゴールに持っていきましょう。",
+              "振り返りを続ける",
+              "cycleOpen('retro')",
+            ]
+          : c.more && !c.observed
+            ? [
+                "もう少し確かめたいこと",
+                facts[0],
+                facts[4] + "（デモ）",
+                prompt("observe"),
+              ]
+            : [
+                "利用者の声が届きました",
+                "「" + facts[2] + "」",
+                "ゴールについて話す",
+                "cycleOpen('review')",
+              ];
+      return wrap(
+        hero(i, "いま、みんなで目指すこと") +
+          '<div class="future"><div class="askTeam"><span class="face"></span><b>' +
+          lead[0] +
+          "</b></div><p>" +
+          lead[1] +
+          "</p>" +
+          cmd(lead[2], lead[3]) +
+          "</div>" +
+          (c.more && !c.observed
+            ? b("いまの情報で話し合う", "cycleOpen('review')")
+            : "") +
+          '<div class="homeTitle"><b>' +
+          (i === 1 ? "できあがったもの" : "まず試したいこと") +
+          "</b></div>" +
+          (i === 1
+            ? card(
+                priceArt,
+                s.work[1].stage === 3
+                  ? "承認済み"
+                  : s.work[1].reason
+                    ? "修正中"
+                    : "見本と実装を比較",
+                "前回との価格差を見せる",
+                "inspect(1)",
+              )
+            : moreCard) +
+          '<div class="homeTitle"><b>次のゴールの種</b></div>' +
+          (i === 1
+            ? card(
+                productImage(15),
+                record(15).num
+                  ? "バックログ"
+                  : s.table.shared
+                    ? "相談の続き"
+                    : "お客様の声から",
+                "まとめ買いの差額も知りたい",
+                open(15),
+              )
+            : card(
+                themes[i === 2 ? 0 : 2].art,
+                "お客様の声から",
+                themes[i === 2 ? 0 : 2].voice,
+                open(i === 2 ? 16 : 12),
+              )) +
+          (prior
+            ? box(
+                "前のゴールから持ってきた工夫",
+                infoLine(
+                  "bulb",
+                  "試していること",
+                  experiments[prior.change][1],
+                ),
+              )
+            : ""),
+      );
+    }
+    function workspace(goalCard, check, meter) {
+      if (
+        cycleMode &&
+        opened < 0 &&
+        (area === 0 || (area === 2 && pane !== "board"))
+      )
+        return cyclePage();
+      const g = goals[s.id],
+        ids = [0, 1, 2].filter((n) => s.plans[s.id].selected[n]);
+      const groups = stages.map((_, j) =>
+        ids.filter((n) => s.work[n].stage === j),
+      );
+      const inbox = groups[2],
+        outbox = ids.filter((n) => s.work[n].mine && s.work[n].stage === 1);
+      const ref = (n) =>
+        "#" +
+        [
+          [120, 121, 122],
+          [128, 126, 127],
+          [133, 134, 135],
+        ][s.id][n];
+      const tile = (n) => {
+        const w = s.work[n];
+        return b(
+          '<span class="workArt">' +
+            (s.id === 1 ? productImage(n) : g.art) +
+            "</span><small>" +
+            ref(n) +
+            "　" +
+            (w.stage === 1 && w.reason ? "修正中" : stages[w.stage]) +
+            "</small><b>" +
+            g.items[n][0] +
+            "</b><span>" +
+            (w.stage === 0
+              ? "プルする →"
+              : w.stage === 1
+                ? "進み具合を見る →"
+                : w.stage === 2
+                  ? "成果物を確認 →"
+                  : "記録を見る →") +
+            "</span>",
+          "inspect(" + n + ")",
+          "tile",
+        );
+      };
+      let h =
+        '<div class="views">' +
+        tabs
+          .map(
+            (l, j) =>
+              '<button aria-pressed="' +
+              (j === tab) +
+              '" onclick="switchTab(' +
+              j +
+              ')">' +
+              l +
+              (j ? " " + [ids, inbox, outbox][j].length : "") +
+              "</button>",
+          )
+          .join("") +
+        "</div>";
+      if (cycleMode && area === 2) h = b("← チームへ", "visit(2)", "back");
+      if (homeExample && area !== 2) {
+        if (opened < 0)
+          return area === 0 ? home(g, inbox, groups, ref) : product();
+        h = "";
+      }
+      if (reviewMode && opened === 1) return reviewPanel();
+      if (opened >= 0) {
+        const n = opened,
+          w = s.work[n],
+          x = g.items[n],
+          k = w.stage;
+        h +=
+          b(
+            "← " + (homeExample && area !== 2 ? sections[area] : tabs[tab]),
+            "inspect(-1)",
+            "back",
+          ) +
+          "<div><small>" +
+          ref(n) +
+          "　" +
+          stages[k] +
+          (w.owner ? "　/　" + w.owner + " ・ スレッド " + (n + 1) : "") +
+          "</small></div><h1>" +
+          x[0] +
+          "</h1>";
+        if (homeExample && n === 1)
+          h +=
+            s.answer < 0
+              ? b("未解決の相談を見る", "area=0;talk()", "light")
+              : '<div class="note">合意した表示　' +
+                answers[s.answer] +
+                "</div>";
+        if (homeExample)
+          h += b("PBIの詳細を見る", "showProduct(2," + n + ")", "light");
+        if (w.reason)
+          h += '<div class="note">差し戻し理由　' + esc(w.reason) + "</div>";
+        if (k < 2) h += "<p>" + x[2] + "</p>";
+        else h += output(n);
+        h +=
+          '<div class="note"><small>チームで確かめること</small><div>' +
+          x[3] +
+          "</div></div>";
+        if (!k) h += cmd("このPCでプル", "changeWork(" + n + ",1)");
+        if (k === 1 && !(homeExample && n === 1 && s.answer < 0))
+          h +=
+            '<p class="muted">Outbox で結果を待っています。</p>' +
+            cmd("成果物の到着を再現（デモ）", "changeWork(" + n + ",2)") +
+            (!w.reason ? b("TODOに戻す", "changeWork(" + n + ",0)") : "");
+        if (k === 2) {
+          h += '<p class="muted">共有Inbox ・ 手が空いた人が確認できます。</p>';
+          if (!returning)
+            h +=
+              cmd("確認して完了にする", "changeWork(" + n + ",3)") +
+              b("差し戻す", "returning=true;render()");
+          else
+            h +=
+              "<b>どこを直してほしい？</b>" +
+              [
+                "条件を満たしていない",
+                "見た目を調整したい",
+                "例外時の動作を見直したい",
+              ]
+                .map((v) => b(v, "changeWork(" + n + ",1,'" + v + "')", "pick"))
+                .join("") +
+              b("やめる", "returning=false;render()");
+        }
+        if (k === 3) h += b("完了を取り消す", "changeWork(" + n + ",2)");
+        return (
+          h +
+          box(
+            "やりとりの記録",
+            w.history.map((x) => "<p>" + esc(x) + "</p>").join("") ||
+              "まだありません。",
+          )
+        );
+      }
+      if (tab === 0) {
+        h +=
+          (cycleMode ? "<h2>再注文のカンバン</h2>" : goalCard) +
+          '<div class="lanes">' +
+          groups
+            .map(
+              (list, j) =>
+                '<section><div class="laneHead"><i></i>' +
+                stages[j] +
+                "　" +
+                list.length +
+                "</div>" +
+                (list.map(tile).join("") || '<div class="empty">なし</div>') +
+                "</section>",
+            )
+            .join("") +
+          "</div>";
+      } else {
+        const list = tab === 1 ? inbox : outbox;
+        h +=
+          '<div class="banner"><small>' +
+          (tab === 1 ? "チームの確認待ち" : "私が依頼した作業") +
+          "</small><b>" +
+          (tab === 1
+            ? "みんなで確認<br>できるもの"
+            : "返事を待って<br>いるもの") +
+          "</b></div><p>" +
+          (tab === 1
+            ? "誰でも成果物を開いて、確認や差し戻しができます。"
+            : "自分がプル、または差し戻した作業です。成果物が届くと共有Inboxに移ります。") +
+          "</p>" +
+          (list.map(tile).join("") ||
+            '<div class="empty">今はありません。</div>') +
+          b("カンバンを見る", "switchTab(0)", "light");
+      }
+      return (
+        h +
+        '<p class="muted">デモ ・ 実際のPC同期やAI実行はありません。</p>' +
+        (cycleMode
+          ? ""
+          : box("金曜日に確かめること", check) + box("確認時間の目安", meter)) +
+        (homeExample
+          ? ""
+          : b(
+              "合意前に戻す（デモ）",
+              "if(confirm('進捗をリセットして計画案に戻りますか？')){opened=-1;tab=0;s.started=false;s.work=null;s.pulled=[];go(3)}",
+            ))
+      );
+    }
+    const root = document.querySelector("article");
+    const go = (n) => {
+      s.step = n;
+      trial = false;
+      render();
+      window.scrollTo(0, 0);
+    };
+    function resetDemo() {
+      if (confirm("このデモの体験を最初からやり直しますか？")) {
+        if (cycleMode) {
+          pane = "";
+          nominee = -1;
+        }
+        if (studioMode) room = "desk";
+        s = fresh();
+        current = null;
+        filters = lists();
+        opened = -1;
+        tab = 0;
+        if (boardExample) seedBoard();
+        if (homeExample) {
+          startDay();
+          if (reviewMode) {
+            scenario = 0;
+            proposed = 1;
+            returning = false;
+            dev = location.hash !== "#po";
+            if (insideMode) {
+              exploring = !proofMode && location.hash !== "#try";
+              if (proofMode) packs = 1;
+              dev = exploring;
+              part = 2;
+              compare = false;
+            }
+          }
+          area = pro = 0;
+          discuss = false;
+        }
+        go(s.step);
+      }
+    }
+    function see(n) {
+      s.id = n;
+      layout = "量から";
+      go(1);
+    }
+    const cmd = (label, act) => b(label, act, "primary");
+    const back = (label, n) => b("← " + label, "go(" + n + ")", "back");
+
+    const say = (who, msg) =>
+      '<div class="say"><span class="face ' +
+      (who === "Relay"
+        ? ""
+        : who.startsWith("健太")
+          ? "human developer"
+          : "human") +
+      '"></span><div><small>' +
+      who +
+      "</small><div>" +
+      msg +
+      "</div></div></div>";
+    function options(labels, v, action) {
+      return (
+        '<div class="switches">' +
+        labels
+          .map(
+            (l, n) =>
+              '<button aria-pressed="' +
+              (v === n) +
+              '" onclick="' +
+              action(n) +
+              '">' +
+              l +
+              "</button>",
+          )
+          .join("") +
+        "</div>"
+      );
+    }
+    function editGoal(form) {
+      s.plans[s.id].custom = form.words.value.trim();
+      render();
+    }
+    function changeTrial() {
+      trial = !trial;
+      document.getElementById("try").innerHTML = demo();
+    }
+    function demo() {
+      if (s.id === 0)
+        return (
+          '<div class="desk">' +
+          paper() +
+          "</div>" +
+          b(
+            "もう一案を試す　↔",
+            "layout=layout==='量から'?'手順から':'量から';render()",
+            "light",
+          )
+        );
+      if (s.id === 1)
+        return (
+          '<div class="shop"><small>珈琲便り　/　前回のご注文</small><div class="scene">' +
+          bag +
+          "<div><b>朝のブレンド　200g</b><br>前回 ¥1,100<br><strong>¥1,200</strong> <em>＋¥100</em></div></div>" +
+          (trial
+            ? "✓ カートに1袋追加しました　" +
+              b("取り消す", "changeTrial()", "alt")
+            : b("もう一度買う", "changeTrial()")) +
+          "</div>"
+        );
+      return (
+        '<div class="shop"><small>珈琲便り　/　贈りもの</small><div class="scene">' +
+        (trial ? picture(12) : picture(7)) +
+        "<div><strong>" +
+        (trial ? "お届け内容" : "お届けする箱") +
+        "</strong><br>朝のブレンド　200g" +
+        (trial ? "<br>納品書に金額の記載なし" : "<br>ギフト包装つき") +
+        "</div></div>" +
+        b(trial ? "箱を閉じる" : "受け取る人として開ける", "changeTrial()") +
+        "</div>"
+      );
+    }
+    function showPhase() {
+      const topic = s.step <= 1 ? 0 : s.step - 1;
+      const label = s.started
+        ? "スプリントバックログ"
+        : "スプリントプランニング";
+      const status = s.started ? "計画後" : s.step === 3 ? "合意前" : "相談中";
+      const guide =
+        "<details><summary>スクラムの中で今どこ？</summary>" +
+        "<p><b>リファインメント</b>　要求を掘り下げ、PBIの価値や条件を具体化します。スプリント中も随時続きます。</p>" +
+        "<p><b>スプリントプランニング</b>　ここからスプリントが始まります。チームでゴールを考え、開発者がPOと相談してPBIを選び、実現方法を計画します。3つの話題は行き来できます。</p>" +
+        "<p><b>プランニング後</b>　ゴール・選んだPBI・実現計画がスプリントバックログです。開発者はデイリースクラムでゴールへの進み具合を確認し、必要に応じて計画を調整します。</p>" +
+        "<p><b>レビューと振り返り</b>　関係者と成果を確かめて次を考え、チームで仕事の進め方や品質の改善を話し合います。</p></details>";
+      document.querySelector("#phase").innerHTML =
+        '<div class="row"><b>' +
+        label +
+        '</b><span class="tag ' +
+        (s.started ? "complete" : "") +
+        '">' +
+        status +
+        "</span></div>" +
+        (topic < 3
+          ? '<div class="topics">' +
+            ["ゴール", "PBI選び", "実現方法"]
+              .map(
+                (x, n) =>
+                  "<span " +
+                  (n === topic ? 'aria-current="step"' : "") +
+                  ">" +
+                  x +
+                  "</span>",
+              )
+              .join("") +
+            "</div>"
+          : "") +
+        guide;
+    }
+    function persistState() {
+      try {
+        localStorage.setItem(key, JSON.stringify(s));
+      } catch {
+        stored = false;
+      }
+    }
+    function render() {
+      document.body.classList.toggle(
+        "board",
+        s.started && tab === 0 && opened < 0,
+      );
+      if (s.started && !s.work)
+        s.work = [0, 1, 2].map((n) =>
+          s.pulled.includes(n)
+            ? {
+                stage: 1,
+                owner: "このPC",
+                mine: true,
+                history: ["このPCでプル"],
+              }
+            : { stage: 0, history: [] },
+        );
+
+      showPhase();
+      if (studioMode) updateBell();
+      persistState();
+      const g = goals[s.id],
+        p = s.plans[s.id],
+        name = esc(p.custom || g.title);
+      const picks = g.items.filter((_, n) => p.selected[n]),
+        sum = picks.reduce((t, x) => t + x[1], 0),
+        diff = s.minutes - sum;
+      const meter =
+        '<div class="meter"><div class="row"><b>チームの確認時間</b><span class="end">' +
+        sum +
+        " / " +
+        s.minutes +
+        ' 分</span></div><div class="track"><div style="width:' +
+        Math.min(100, (sum * 100) / s.minutes) +
+        "%;background:" +
+        (diff < 0 ? "#c97540" : "#31755e") +
+        '"></div></div><small>' +
+        (diff < 0
+          ? -diff + "分超えています。何を次に回しましょう？"
+          : diff
+            ? "あと" + diff + "分。手直しの余裕も考えよう。"
+            : "予定ぴったり。手直しの余裕はありますか？") +
+        "</small></div>";
+      const checks = [
+        [
+          "初めての人が一杯分を量れるか",
+          "未開封の袋で豆と粉を見分けられるか",
+          "英語で手順が伝わるか",
+        ],
+        [
+          "履歴から同じ豆を選ぶまでの時間",
+          "値上げに気づいた人の割合",
+          "挽き方の選び間違いの有無",
+        ],
+        [
+          "受け取る側に金額が見えないか",
+          "実際の包装が期待と合うか",
+          "贈り主の言葉が欠けずに届くか",
+        ],
+      ];
+      const check = checks[s.id].filter((_, j) => p.selected[j]).join("、");
+      const heading = "<h1>" + name + "</h1>";
+      const tasks = picks
+        .map(
+          (x) =>
+            '<section class="ticket"><b>' +
+            x[0] +
+            "</b>" +
+            box(
+              "作業と確認のポイント",
+              "<p>" +
+                x[2] +
+                "</p><small>チームで確認</small><p>" +
+                x[3] +
+                "</p>",
+            ) +
+            "</section>",
+        )
+        .join("");
+      const goalCard =
+        '<div class="draftGoal">' +
+        g.art +
+        "<div><small>スプリントゴール" +
+        (s.started ? "" : "案") +
+        "</small><b>" +
+        name +
+        "</b></div></div>";
+      let h = "";
+      if (!s.step) {
+        h =
+          '<div class="banner"><small>月曜日　朝のプランニング</small><b>今週、誰に何を<br>届けようか？</b></div><h1>スプリントゴールの候補</h1><p>先週の声から、3つの案を用意しました。</p>' +
+          goals
+            .map((x, n) =>
+              b(
+                '<span class="thumb">' +
+                  x.art +
+                  "</span><span><small>" +
+                  ["A", "B", "C"][n] +
+                  "　" +
+                  x.label +
+                  "</small><b>" +
+                  esc(s.plans[n].custom || x.title) +
+                  '</b><span class="peek">完成イメージを試す　→</span></span>',
+                "see(" + n + ")",
+                "visualRow",
+              ),
+            )
+            .join("") +
+          box(
+            "先週の声を並べてみる",
+            goals
+              .map((x) => "<p><b>" + x.label + "</b><br>" + x.signal + "</p>")
+              .join("") + "<small>体験用の架空データです。</small>",
+          );
+      } else if (s.step === 1) {
+        h =
+          back("3案を比べる", 0) +
+          heading +
+          "<p>「" +
+          g.voice +
+          '」</p><div id="try">' +
+          demo() +
+          "</div>" +
+          say("美咲", g.question) +
+          box(
+            "この案が出た背景",
+            g.signal + "<br><small>体験用の架空データです。</small>",
+          ) +
+          box(
+            "自分たちの言葉にする",
+            '<form onsubmit="event.preventDefault();editGoal(this)"><textarea name="words" aria-label="ゴール" maxlength="90">' +
+              name +
+              "</textarea><button>ゴール案を更新</button></form>",
+          ) +
+          cmd("この案でPBIを選んでみる", "go(2)");
+      } else if (s.step === 2) {
+        h =
+          back("ゴール案に戻る", 1) +
+          '<h1>今週、どのPBIに取り組む？</h1><div class="draftGoal">' +
+          g.art +
+          "<div><small>スプリントゴール案</small><b>" +
+          name +
+          "</b></div></div>" +
+          '<div class="row"><b>ゴールに関係するPBI</b><small class="end">仮選択 ' +
+          picks.length +
+          '件</small></div><div class="muted">タップで追加・取り消しができます。</div>' +
+          g.items
+            .map(
+              (x, n) =>
+                '<button class="pick" aria-pressed="' +
+                p.selected[n] +
+                '" onclick="s.plans[s.id].selected[' +
+                n +
+                "]=!s.plans[s.id].selected[" +
+                n +
+                '];render()"><span>' +
+                (p.selected[n] ? "✓" : "＋") +
+                "</span><b>" +
+                x[0] +
+                "</b><small>" +
+                (p.selected[n] ? "仮選択" : "") +
+                "</small></button>",
+            )
+            .join("") +
+          (picks.length
+            ? cmd("この" + picks.length + "件の作業案を確認する", "go(3)")
+            : '<p class="muted">まずは、ゴールに欠かせないものを1つ選んでみましょう。</p>') +
+          box(
+            "チームの確認時間を試算する" +
+              (diff < 0 ? "（目安を超えています）" : ""),
+            meter +
+              "<p>今週、成果物の確認に使えそうな時間は？</p>" +
+              options(
+                ["45分", "60分", "90分"],
+                [45, 60, 90].indexOf(s.minutes),
+                (n) => "s.minutes=" + [45, 60, 90][n] + ";render()",
+              ) +
+              "<p>Relayの試算例です。開発や手直しの時間は含みません。</p>" +
+              g.items
+                .map(
+                  (x, n) =>
+                    "<p>" +
+                    (p.selected[n] ? "✓ " : "") +
+                    x[0] +
+                    " ・ " +
+                    x[1] +
+                    "分<br>" +
+                    x[3] +
+                    "</p>",
+                )
+                .join(""),
+          );
+      } else if (!s.started) {
+        h =
+          back("PBIを選び直す", 2) +
+          "<h1>この内容で着手できそう？</h1>" +
+          goalCard +
+          "<p>合意すると、選んだ" +
+          picks.length +
+          "件が共有TODOに並びます。担当はプルしたときに決まります。</p>" +
+          tasks +
+          box("ゴールをどう確かめる？", check) +
+          box("確認時間の目安", meter) +
+          cmd(
+            "合意してプランニングを終える",
+            "s.started=true;s.pulled=[];s.work=null;tab=0;opened=-1;go(5)",
+          );
+      } else {
+        h = workspace(goalCard, check, meter);
+      }
+      const expanded =
+        s.step === 2 &&
+        root.querySelector(".pick") &&
+        root.querySelector("details[open]");
+      if (homeExample) {
+        document.querySelector("#phase").hidden = true;
+        document.body.classList.toggle(
+          "board",
+          area === 2 &&
+            tab === 0 &&
+            opened < 0 &&
+            (!cycleMode || pane === "board"),
+        );
+        if (!document.querySelector("#homeNav"))
+          root.insertAdjacentHTML("afterend", '<div id="homeNav"></div>');
+        document.querySelector("#homeNav").innerHTML = sections
+          .map(
+            (x, j) =>
+              "<button " +
+              (j === area ? 'aria-current="page"' : "") +
+              ' onclick="visit(' +
+              j +
+              ')">' +
+              ink(["home", "cup", "flag"][j]) +
+              x +
+              "</button>",
+          )
+          .join("");
+      }
+      const viewKey = [area, pro, current, opened, tab, s.step].join("/");
+      const keep =
+        root.dataset.view === viewKey
+          ? [...root.querySelectorAll("details[open] summary")].map(
+              (el) => el.textContent,
+            )
+          : [];
+      root.dataset.view = viewKey;
+      if (cycleMode) {
+        h = h
+          .replace("Sprint 13　/　体験デモ", "珈琲便り　/　デモ")
+          .replace("スプリントで作業を見る", "作業の詳細を見る")
+          .replace("今週の対象外", "ゴールへの追加は未定")
+          .replace("今週の表示順", "再注文の表示順")
+          .replace(">今週</button>", ">再注文の作業</button>")
+          .replace("共有Inbox", "チームで確認")
+          .replace(
+            "Outbox で結果を待っています。",
+            "作業の結果を待っています。",
+          )
+          .replace(
+            "承認済み ・ カンバンに反映しました",
+            "この変更は承認済みです",
+          );
+      }
+      if (studioMode) {
+        document.title = "Relay ｜ プロダクト一覧";
+        document.querySelector("header b").textContent = "Relay";
+        document.querySelector("header small").textContent =
+          room === "coffee" ? "珈琲便り" : "POのワークスペース";
+        document.querySelector("#homeNav").style.display =
+          room === "coffee" ? "" : "none";
+        h =
+          room === "coffee"
+            ? b("← プロダクト一覧", "deskGo('desk')", "studioBack") + h
+            : studioPage();
+        if (room === "coffee" && opened === 1 && !exploring) {
+          h = h
+            .replace(
+              "この変更は承認済みです",
+              "PR #42 をマージしました（デモ）",
+            )
+            .replace("今の実装で承認する", "承認してマージ（デモ）")
+            .replace("修正版を承認する", "修正版を承認してマージ（デモ）")
+            .replace("承認を取り消す", "デモを承認前に戻す");
+        }
+      }
+      root.innerHTML = h;
+      for (const el of root.querySelectorAll("details"))
+        if (keep.includes(el.querySelector("summary").textContent))
+          el.open = true;
+      if (expanded) root.querySelector("details").open = true;
+      document.querySelector("#status").textContent =
+        "架空のチームで体験 ・ " + (stored ? "このブラウザのみ" : "保存なし");
+    }
+    let room = "desk";
+    function studioUpdates() {
+      const m = s.studio,
+        rows = [];
+      if (m.walk === 2 && m.visited && m.policy !== 0)
+        rows.push([
+          m.both ? "revision" : "delivery",
+          "walk",
+          "よりみち",
+          m.both ? "修正版を確認する" : "散歩道の提案を確認する",
+        ]);
+      if (m.policy < 0)
+        rows.push(["policy", "relay", "Relay", "通知の方針を相談する"]);
+      if (s.work[1].stage === 2)
+        rows.push([
+          "coffee",
+          "review",
+          "珈琲便り",
+          "PR #42 ・ 価格差の表示を確認する",
+        ]);
+      return rows;
+    }
+    function updateBell() {
+      const m = s.studio,
+        bell = document.querySelector("#studioBell");
+      m.seen ??= [];
+      const rows = studioUpdates();
+      for (const [id, to] of rows) {
+        if (
+          (room === to ||
+            (room === "coffee" && opened === 1 && to === "review")) &&
+          !m.seen.includes(id)
+        )
+          m.seen.push(id);
+      }
+      const unread = rows.some(([id]) => !m.seen.includes(id));
+      bell.hidden = false;
+      bell.classList.toggle("unread", unread);
+      bell.setAttribute(
+        "aria-label",
+        unread ? "お知らせ（未読あり）" : "お知らせ",
+      );
+    }
+    function showUpdates() {
+      const dialog = document.querySelector("#updates"),
+        list = document.querySelector("#updateList");
+      list.replaceChildren();
+      for (const [id, to, project, action] of studioUpdates()) {
+        const button = document.createElement("button");
+        button.className = "item";
+        button.innerHTML = "<small>" + project + "</small>" + action;
+        button.onclick = () => {
+          dialog.close();
+          deskGo(to);
+        };
+        list.append(button);
+        if (!s.studio.seen.includes(id)) s.studio.seen.push(id);
+      }
+      if (!list.children.length)
+        list.textContent = "今はお知らせがありません。";
+      dialog.showModal();
+      updateBell();
+      persistState();
+    }
+    function deskGo(to) {
+      const m = s.studio;
+      if (m.walk === 2 && ["relay", "coffee", "review"].includes(to))
+        m.visited = true;
+      room = to === "review" ? "coffee" : to;
+      if (to === "review") {
+        area = 0;
+        inspect(1);
+      } else visit(0);
+    }
+    function deskStep(patch) {
+      Object.assign(s.studio, patch);
+      render();
+      window.scrollTo(0, 0);
+    }
+    function deskCard(id, art, title, status, question, cta) {
+      return b(
+        '<span class="illustr">' +
+          art +
+          '</span><span class="pitch"><span class="caption">' +
+          title +
+          "<small>" +
+          status +
+          "</small></span><strong>" +
+          question +
+          '</strong><span class="touch">' +
+          cta +
+          " →</span></span>",
+        "deskGo('" + id + "')",
+        "deskCard",
+      );
+    }
+    function studioPage() {
+      const m = s.studio,
+        w = m.walk,
+        coffee = s.work[1],
+        merged = coffee.stage === 3;
+      const home = b("← プロダクト一覧", "deskGo('desk')", "back");
+      const log = box(
+        "判断の記録",
+        m.log.map((v) => "<p>" + v + "</p>").join("") ||
+          "<small>選んだ方針や判断をここに残します。</small>",
+      );
+      const walkArt =
+        '<svg viewBox="0 0 320 110" aria-hidden="true"><rect width="320" height="110" fill="#f9e1af"/><circle cx="220" cy="42" r="28" fill="#fff5cf"/><path d="M0 60Q49 24 101 50T189 65L320 65V91H0" fill="#96b6a1"/><path d="M0 65H320V110H0" fill="#74b4b2"/><path d="M175 72h85m-56 8h32m-54 9h77m-55 6h28" stroke="#ffeac2" stroke-width="3" stroke-linecap="round"/><path d="M320 35q-32 9-67 36l67 6M0 37l66 13 96 36-28 24H0" fill="#326c58"/><path d="M0 72Q92 62 148 110H0" fill="#8fa95d"/><path d="M35 110Q120 95 58 76L85 78Q122 94 76 110Z" fill="#ffdeaa"/><path d="M19 82l16-57 17 57M0 82l7-46 15 46" fill="#184c42"/><g id="tower"><path d="M100 73l5-47h12l5 51Z" fill="#fff7e2"/><path d="M104 43h14l1 9h-16zm-4-16 11-10 11 10Z" fill="#bf6245"/><path d="M104 29h14v9h-14z" fill="#294f4e"/></g><path d="M148 21q6-1 8 4 2-5 8-4m8 12q5-2 7 3 2-5 7-3" fill="none" stroke="#4c6259" stroke-width="2"/></svg>';
+      const go = (state, msg) =>
+        "s.studio.log.unshift('" + msg + "');deskStep({walk:" + state + "})";
+      const wait = w === 2 && m.visited,
+        done = w === 4;
+      const status = [
+        "見本が届きました",
+        "PBI #18",
+        wait ? "確認待ち" : "開発中",
+        "確認待ち",
+        "マージ済み",
+      ][w];
+      const trip = deskCard(
+        "walk",
+        walkArt.replace("<svg", '<svg preserveAspectRatio="xMidYMid slice"'),
+        "よりみち",
+        status,
+        w === 0
+          ? "電車を待つ間に、どこまで歩ける？"
+          : m.both
+            ? "往復時間と帰着時刻を一緒に表示"
+            : "待ち時間に合う散歩道を提案",
+        [
+          "見本を試す",
+          "開発の進め方を決める",
+          wait ? "届いた実装を見る" : "進み具合を見る",
+          "実装を確認する",
+          "判断を振り返る",
+        ][w],
+      );
+      const relay = deskCard(
+        "relay",
+        '<span class="face"></span>',
+        "Relay",
+        m.policy < 0 ? "設計の相談" : "方針を決定",
+        m.policy < 0
+          ? "ベルに何を残す？"
+          : m.policy
+            ? "相談と完成をベルにまとめる"
+            : "相談だけをベルにまとめる",
+        m.policy < 0 ? "選択肢を見る" : "方針を見直す",
+      );
+      const cup = deskCard(
+        "review",
+        bag,
+        "珈琲便り",
+        merged ? "マージ済み" : coffee.stage === 1 ? "修正中" : "PR #42",
+        "前回との価格差を見せる",
+        merged
+          ? "記録を見る"
+          : coffee.stage === 1
+            ? "修正内容を見る"
+            : "見本と実装を比べる",
+      );
+      const headline =
+        '<div class="banner"><small>人が決める、AIとつくる</small><b>今日はどれから<br>始めますか？</b></div>';
+      const banner = (name, tag) =>
+        '<div class="banner"><small>' +
+        tag +
+        "</small><b>" +
+        name +
+        "</b></div>";
+      const wrap = (inner) =>
+        '<div class="rev day portfolio">' + inner + "</div>";
+      if (room === "desk")
+        return wrap(
+          headline +
+            '<div class="homeTitle"><b>あなたのプロダクト</b>' +
+            b(ink("pen") + " 要求を残す", "deskGo('notes')") +
+            "</div>" +
+            trip +
+            relay +
+            cup +
+            '<div class="deskActions">' +
+            b(
+              ink("flag") + " 珈琲便りのゴールと振り返り →",
+              "deskGo('coffee')",
+            ) +
+            "</div>" +
+            box(
+              "要求メモ ・ " + m.notes.length + "件",
+              m.notes
+                .map(
+                  (n) =>
+                    "<p><b>" + n.project + "</b><br>" + esc(n.text) + "</p>",
+                )
+                .join("") ||
+                "<small>思いついたことをプロダクト別に残せます。</small>",
+            ) +
+            log,
+        );
+      if (room === "notes")
+        return wrap(
+          home +
+            '<h1>どんなことを叶えたい？</h1><form class="ideaForm" onsubmit="event.preventDefault();if(this.words.value.trim()){s.studio.notes.unshift({project:this.project.value,text:this.words.value.trim()});deskGo(\'desk\')}"><select aria-label="プロダクト" name="project"><option>よりみち</option><option>Relay</option><option>珈琲便り</option></select><textarea aria-label="要求メモ" required maxlength="300" name="words" placeholder="気づいたことをひと言"></textarea><small>メモはこのデモに保存されます。自動生成はありません。</small><button class="primary">要求メモを保存</button></form>',
+        );
+      if (room === "relay") {
+        const r = m.draft;
+        return wrap(
+          home +
+            banner("Relay", "開発者からの相談") +
+            say(
+              "健太 ・ 開発者",
+              "作業中に割り込まないよう、お知らせはベルにまとめます。どこまで残しますか？",
+            ) +
+            options(
+              ["相談だけ", "完成も残す"],
+              r,
+              (i) => "s.studio.draft=" + i + ";render()",
+            ) +
+            infoLine(
+              "link",
+              "お知らせの扱い",
+              r
+                ? "相談と完成をベルに残します。画面には表示しません。"
+                : "ベルには相談だけを残します。完成したものはプロダクト一覧で確認できます。",
+            ) +
+            (m.policy === r
+              ? '<div class="resolved">✓ この方針を記録しました</div>'
+              : cmd(
+                  "この方針を開発チームに伝える",
+                  "s.studio.log.unshift('Relay ・ " +
+                    (r ? "完成も残す" : "相談だけ残す") +
+                    "');deskStep({policy:" +
+                    r +
+                    "})",
+                )) +
+            b("一覧に戻る", "deskGo('desk')", "light"),
+        );
+      }
+      const time = m.time,
+        minutes = time ? 26 : 12,
+        mode = m.both ? "both" : m.clock ? "clock" : "length";
+      const style = m.both
+        ? "往復時間と帰着時刻"
+        : m.clock
+          ? "帰着時刻"
+          : "往復時間";
+      const choices = options(
+        ["15分", "30分"],
+        time,
+        (i) => "s.studio.time=" + i + ";render()",
+      );
+      const scene =
+        '<div class="walk">' +
+        choices +
+        (time
+          ? walkArt
+          : walkArt.replace('id="tower"', 'id="tower" style="display:none"')) +
+        "<b>" +
+        (time ? "白い灯台を巡る道" : "海沿いの小径") +
+        "</b><small>" +
+        (time ? "駅 → 灯台 → 駅" : "駅 → 海辺 → 駅") +
+        "</small><strong>" +
+        (m.clock ? "14:" + minutes + "ごろ帰着" : "往復 " + minutes + "分") +
+        "</strong></div>";
+      const intro = home + banner("よりみち", status);
+      const rule =
+        infoLine(
+          "scope",
+          "届けたい価値",
+          "電車に間に合う散歩道を、駅で迷わず選べる。",
+        ) +
+        infoLine(
+          "list",
+          "受け入れ条件",
+          "15分なら海辺、30分なら灯台。待ち時間内に駅へ戻れる道を選び、" +
+            style +
+            "を表示。",
+        ) +
+        infoLine("no", "今回の対象外", "現在地の取得、実際の列車時刻との連携");
+      if (w === 0)
+        return wrap(
+          intro +
+            "<h1>次の電車まで、少し歩ける？</h1>" +
+            say(
+              "Relay",
+              "14時に駅を出る想定です。待ち時間を変えて、どの案なら安心して出発できるか試してみましょう。",
+            ) +
+            scene +
+            "<h3>何が分かると安心？</h3>" +
+            options(
+              ["歩く時間", "駅に戻る時刻"],
+              +m.clock,
+              (i) => "s.studio.clock=" + i + ";render()",
+            ) +
+            box("この案の受け入れ条件", rule) +
+            cmd(
+              "この案をPBIにする",
+              go(1, "よりみち ・ " + style + "でPBIを登録"),
+            ) +
+            b("案のまま残して戻る", "deskGo('desk')"),
+        );
+      const brief = box("PBI #18 ・ 要求と受け入れ条件", rule);
+      if (w === 1)
+        return wrap(
+          intro +
+            "<h1>駅に戻れる散歩道を提案する</h1>" +
+            rule +
+            box("合意した見本", scene) +
+            "<h3>誰とつくる？</h3>" +
+            options(
+              ["AIに任せる", "開発者とAI"],
+              m.team,
+              (i) => "s.studio.team=" + i + ";render()",
+            ) +
+            "<small>設計と実装を任せます。マージはあなたが決めます。</small>" +
+            cmd(
+              "この内容で開発を始める",
+              go(2, "よりみち ・ " + (m.team ? "開発者とAI" : "AI") + "に依頼"),
+            ) +
+            b("見本を練り直す", "deskStep({walk:0})") +
+            b("あとで始める", "deskGo('desk')"),
+        );
+      if (w === 2 && !wait)
+        return wrap(
+          intro +
+            infoLine(
+              "clock",
+              m.team ? "開発者とAIで作業中" : "AIが作業中",
+              m.both
+                ? "表示を2つ並べて再確認します。"
+                : "待ち時間で候補を絞る仕組みを作ります。",
+            ) +
+            brief +
+            b("プロダクト一覧に戻る", "deskGo('desk')", "light") +
+            "<small>デモでは、別のプロダクトを開くと作業が進みます。</small>" +
+            b("完成まで進める（デモ）", "deskStep({visited:true})", "light"),
+        );
+      const key = "walk-" + mode + "-" + time,
+        src = proofImages[key] || "evidence/" + key + ".png";
+      const actual =
+        '<img class="walkCapture" src="' +
+        src +
+        '" alt="よりみちの実装キャプチャ ' +
+        minutes +
+        '分のコース">';
+      const confirmation = m.confirm
+        ? '<div class="notice">' +
+          infoLine(
+            "flag",
+            "よりみち ・ PR #8",
+            "この内容でマージしますか？ 実際のGitHubには反映されません。",
+          ) +
+          cmd("マージを確定（デモ）", go(4, "よりみち ・ PR #8 をマージ")) +
+          b("まだ決めない", "deskStep({confirm:false})") +
+          "</div>"
+        : "";
+      return wrap(
+        intro +
+          "<h1>駅に戻れる散歩道を提案する</h1>" +
+          "<small>PR #8 ・ サンプル実装の撮影記録</small>" +
+          choices +
+          actual +
+          '<div class="resolved">✓ ' +
+          (time ? "30分の待ち時間に往復26分" : "15分の待ち時間に往復12分") +
+          " ・ " +
+          (time ? "4" : "3") +
+          "分の余裕</div>" +
+          (m.both
+            ? infoLine(
+                "yes",
+                "修正したところ",
+                "往復時間と帰着時刻を両方表示しました。",
+              )
+            : "") +
+          box("最初に合意した見本を試す", scene) +
+          brief +
+          box(
+            "仕組みと検証結果",
+            infoLine(
+              "link",
+              "サンプル実装",
+              "ボタンで固定のコースを選び、14時に所要時間を加えて表示します。",
+            ) +
+              infoLine(
+                "yes",
+                "ブラウザで確認",
+                "15分と30分の両方でコース名と時間を確認。歩く速さや乗車の余裕は未検証です。",
+              ),
+          ) +
+          (done
+            ? '<div class="resolved">✓ マージ済み ・ 次は駅で迷わず選べたかを確かめましょう。</div>' +
+              b("一覧に戻る", "deskGo('desk')", "light")
+            : confirmation ||
+              cmd(
+                "マージへ進む",
+                's.studio.confirm=true;render();root.querySelector(".notice").scrollIntoView({block:"center"})'.replaceAll(
+                  '"',
+                  "'",
+                ),
+              ) +
+                (!m.both
+                  ? b(
+                      "両方の時間を見せてほしい ・ 差し戻す",
+                      "deskStep({both:true,walk:2,visited:false})",
+                      "light",
+                    )
+                  : "") +
+                b("判断を保留する", "deskGo('desk')")) +
+          log,
+      );
+    }
+    function openSection() {
+      if (teamMode) {
+        exploring = false;
+        dev = false;
+        scenario = 0;
+        if (location.hash === "#idea") showProduct(record(15).type, 15);
+        else visit(0);
+        return;
+      }
+      if (reviewMode) {
+        dev = location.hash !== "#po";
+        if (insideMode) {
+          exploring = !proofMode && location.hash !== "#try";
+          if (proofMode) packs = 1;
+          dev = exploring;
+          part = 2;
+          compare = false;
+        }
+        proposed = s.answer < 0 ? 1 : s.answer;
+        inspect(1);
+        return;
+      }
+      if (location.hash === "#detail") {
+        const row = record(15);
+        showProduct(row.type, 15);
+        const scope = root.querySelector(".fold");
+        scope.open = true;
+        scope.scrollIntoView({ block: "center" });
+        return;
+      }
+      const tabIndex = ["#product", "#ideas", "#pbi"].indexOf(location.hash);
+      if (tabIndex >= 0) showProduct(tabIndex);
+      else render();
+    }
+    if (homeExample) {
+      window.addEventListener("hashchange", openSection);
+      openSection();
+    } else render();
+  </script>
+</html>
