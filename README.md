@@ -1,5 +1,7 @@
 # Agentic Scrum ｜ いつものチャットで、プロダクトを育てる
 
+[珈琲便りの5つの世界を見比べる](02-Concept/worlds/README.md) ・ [設計の経緯](04-History/Dialogue/FromRelay.md) ・ [4つの価値と12の原則（草案）](04-History/Dialogue/Principles.md) ・ [名称の検討](04-History/Dialogue/Naming.md)
+
 [Go 製ローカル検証版の起動・ビルド手順](LOCAL-GO.md)　｜　MCP Apps から候補を保留・採用し、SQLite のイベント履歴から復元します。
 
 [構想から試作までの対話記録（発言と応答要約）](04-History/Dialogue/README.md) ・ [一週間の漫画を読む](04-History/Dialogue/Agentic-Scrum.pdf) ・ [発言87以降の試作と対話](04-History/Dialogue/PO.md)
