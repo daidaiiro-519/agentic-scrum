@@ -1,5 +1,7 @@
 # Agentic Scrum ができるまで
 
+> **検討当時の記録** ｜ [現在のJamlow](../../CURRENT.md) ・ [現行の9原則](../../02-Concept/Jamlow/Principles.md)
+
 [続編｜設計判断と検証](FromRelay.md) ・ [原則の草案](Principles.md) ・ [名前を探す過程](Naming.md) ・ [5つの世界](../../02-Concept/worlds/README.md)
 
 「チャット上でUIを構成して確認」したい。最初の相談が、チームで実物を囲み、次に何を試すかを自分たちで決める体験に変わるまでの記録です。

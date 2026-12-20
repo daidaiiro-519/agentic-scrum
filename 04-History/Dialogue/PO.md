@@ -1,5 +1,7 @@
 # 発言87の続き ｜ 試作を使いながら変わったこと
 
+> **検討当時の記録** ｜ [現在のJamlow](../../CURRENT.md) ・ [現行の9原則](../../02-Concept/Jamlow/Principles.md)
+
 [前の対話記録](README.md) ｜ [現在の判断と未決事項](../../01-Guide/07-PO-Experience.md) ｜ [試作の入口](../../03-Demo/Playground/README.md)
 
 ここからは話題ごとの要約です。引用は本人の発言から抜粋し、個人のスクリーンショットや一時的なプレビューURLは含めていません。

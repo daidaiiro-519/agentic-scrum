@@ -1,5 +1,7 @@
 # チャット内の道具から、チームで探究する文化へ
 
+> **検討当時の記録** ｜ [現在のJamlow](../../CURRENT.md) ・ [現行の9原則](../../02-Concept/Jamlow/Principles.md)
+
 [対話の起点](README.md) ｜ [前回の記録](PO.md) ｜ [5つの世界を見比べる](../../02-Concept/worlds/README.md) ｜ [試作の台帳](../Iterations/README.md)
 
 ここまでの対話を論点順にまとめた議事録。引用は会話中の言葉。全文の逐語録や機能の完成宣言ではない。正式名は保留。Agentic Scrum はリポジトリ名、Relay は試作時の呼称。以下の「僕ら」はこの構想を一緒に考える人とAIを指す。
