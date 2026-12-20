@@ -1,6 +1,16 @@
-# Agentic Scrum ｜ いつものチャットで、プロダクトを育てる
+# Jamlow ｜ もっと、プロダクトの話をしよう。
 
-[珈琲便りの5つの世界を見比べる](02-Concept/worlds/README.md) ・ [設計の経緯](04-History/Dialogue/FromRelay.md) ・ [4つの価値と12の原則（草案）](04-History/Dialogue/Principles.md) ・ [名称の検討](04-History/Dialogue/Naming.md)
+Jamlow（ジャムロー）は、いつものチャットで仲間やAIと試作を囲み、利用者に何を届けるかを考えるためのプロダクトです。名前には、仲間と即興で創る **Jam** と、夢中で取り組む **Flow** を重ねました。
+
+[プロダクト構想](02-Concept/Jamlow/01-Product.png) ・ [AIと共創する9つの原則](02-Concept/Jamlow/02-Principles.png) ・ [原則の全文](02-Concept/Jamlow/Principles.md) ・ [2枚の絵と全文をダウンロード（ZIP）](02-Concept/Jamlow/Jamlow.zip)
+
+<a href="02-Concept/Jamlow/01-Product.png"><img src="02-Concept/Jamlow/01-Product.png" width="360" alt="袋の絵でコーヒーを選ぶ見本をチャットで試すチーム"></a> <a href="02-Concept/Jamlow/02-Principles.png"><img src="02-Concept/Jamlow/02-Principles.png" width="360" alt="JamlowのAIと共創する9つの原則"></a>
+
+## これまでの構想と試作
+
+以前の資料やデモには、当時の名称「Agentic Scrum」「Relay」を残しています。
+
+[珈琲便りの5つの世界を見比べる](02-Concept/worlds/README.md) ・ [設計の経緯](04-History/Dialogue/FromRelay.md) ・ [4つの価値と12の原則（旧草案）](04-History/Dialogue/Principles.md) ・ [名称の検討](04-History/Dialogue/Naming.md)
 
 [Go 製ローカル検証版の起動・ビルド手順](LOCAL-GO.md)　｜　MCP Apps から候補を保留・採用し、SQLite のイベント履歴から復元します。
 
