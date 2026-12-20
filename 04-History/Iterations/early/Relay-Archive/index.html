@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay ｜ 構想と資料のアーカイブ</title>
+<style id="style">
+:root{color-scheme:light dark;--bg:#f6f5f0;--surface:#fff;--text:#16283e;--muted:#516277;--line:#dadfe2;--primary:#174ac1;--secondary:#19447b;--success:#11604c;--caution:#aa420b;--risk:#a33437;--surface-muted:#edf3ff;--radius:19px;--shadow:0 10px 30px #233d6010}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1823;--surface:#172535;--text:#f2f5ff;--muted:#b9c7d5;--line:#415467;--primary:#a0c4ff;--surface-muted:#223a56;--success:#8cdfc0;--caution:#ffac78;--risk:#ffb5bd}}
+*{box-sizing:border-box}body{font:15px/1.72 system-ui,"Yu Gothic UI",sans-serif;color:var(--text);background:var(--bg);margin:0}main{margin:auto;max-width:1120px;padding:30px 28px}header,.row,.tabs{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding-bottom:12px}.brand{font-size:26px;font-weight:900;letter-spacing:-1px;border-bottom:4px solid #ff8037;line-height:1.1}small,footer,.sub{font-size:13px;color:var(--muted)}h1{font-size:clamp(23px,3vw,34px);margin:26px 0 5px;line-height:1.4;letter-spacing:-.04em}p{margin:7px 0 14px}h2{font-size:18px;margin:0 0 10px}h3{font-size:16px;margin:14px 0 0}button{font:inherit;cursor:pointer;border-radius:10px;padding:8px 13px;background:var(--surface);border:1px solid var(--line);color:var(--text);font-size:14px;font-weight:600}button:hover,button:focus-visible{border-color:var(--primary);outline:2px solid var(--primary);outline-offset:1px}.primary{background:#154cca;border-color:#154cca;color:white}button[aria-pressed=true]{background:var(--surface-muted);color:var(--primary);border-color:var(--primary)}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:34px;align-items:start;margin-top:23px}.grid>*{min-width:0}.chat{background:var(--surface);border:1px solid var(--line);padding:20px;border-radius:var(--radius);box-shadow:var(--shadow)}.me{background:var(--surface-muted);margin:15px 0 14px auto;padding:9px 16px;max-width:96%;width:fit-content;border-radius:18px 18px 3px 18px}.tabs{justify-content:flex-start;gap:7px}.chat>p{margin:6px 0 12px}iframe{display:block;width:100%;height:320px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.tag{font-weight:750;color:var(--caution);font-size:13px;letter-spacing:.04em}aside{padding-top:8px}ol{padding-left:22px;margin:14px 0}li{padding:0 0 12px 5px}li::marker{color:var(--primary);font-weight:700}code{font-size:13px;overflow-wrap:anywhere;color:var(--primary)}.note{background:var(--surface-muted);padding:14px 17px;border-radius:12px}.bottom{border-top:1px solid var(--line);margin-top:25px;padding-top:18px}a{color:var(--primary)}footer{margin-top:24px}
+body.widget{background:var(--surface);padding:0}.inside{padding:16px}.inside h2{font-size:20px;margin:6px 0}.preview{background:var(--bg);border-radius:10px;margin:14px 0;padding:13px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.price{font-size:21px;line-height:1.5}.bag{height:79px;width:61px;border-radius:6px;background:#ef7429;box-shadow:inset 0 8px #b1450b,inset 0 -13px #33765d;color:#1e2026;font-weight:900;text-align:center;padding:16px 0;font-size:15px;transform:rotate(-4deg)}.field{display:block;padding:11px 0;border-bottom:1px solid var(--line)}.good{color:var(--success);font-weight:bold}textarea{display:block;width:100%;font:inherit;min-height:70px;padding:6px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;margin:6px 0 12px}
+@media(max-width:780px){main{padding:16px 12px}.grid{grid-template-columns:1fr;gap:10px}.chat{padding:12px}.inside{padding:12px}button{padding:8px 10px}.price{font-size:18px}.preview{gap:10px;padding:10px}}
+@media print{body{background:white;color:black}button{display:none}.grid{display:block}.chat,aside,.bottom{box-shadow:none;break-inside:avoid}iframe{border:0}}
+</style>
+<style>
+main{max-width:1020px}h1{font-size:clamp(26px,4vw,44px)}.lead{max-width:740px;font-size:16px}.cover{display:grid;grid-template-columns:1.1fr 1fr;gap:25px;align-items:center;margin:30px 0}.cover img,figure img{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+a{overflow-wrap:anywhere;text-underline-offset:4px}.cta{background:#194fc0;color:white;display:inline-block;border-radius:10px;padding:11px 15px;text-decoration:none;font-weight:600;margin:7px 4px 7px 0}.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}figure{margin:0}figcaption{margin-top:7px;font-size:14px}section{margin:36px 0}section>h2{font-size:24px}summary{font-weight:700;font-size:17px;padding:17px 0;cursor:pointer}details{border-top:1px solid var(--line)}details[open] summary{color:var(--primary)}article{border-radius:14px;background:var(--surface);padding:16px clamp(15px,5vw,56px) 30px;margin-bottom:25px;line-height:1.9}article p{max-width:800px}article h3{font-size:21px;margin-top:27px}blockquote{margin:15px 0;padding:8px 22px;border-left:3px solid #f67c29;background:var(--bg)}blockquote p{margin:0}li{padding-bottom:7px}nav{display:flex;gap:14px;flex-wrap:wrap}.row a{text-decoration:none}
+@media(max-width:740px){.cover{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}.cover h1{margin-top:0}}
+@media print{.cta{color:black;background:none}details{break-inside:auto}}
+</style></head><body><main id="top">
+<header><strong class="brand">Relay</strong><nav aria-label="資料の目次"><a href="#aws">AWS構成</a><a href="#book">一枚絵</a><a href="#read">読み物</a><a href="#archive">原資料と旧版</a></nav><small>2026.12.13</small></header>
+<div class="cover"><div><div class="tag">AGENTIC SCRUM　/　構想と試作</div><h1>いつものチャットで、<br>プロダクトを育てる。</h1>
+<p class="lead">要求を伝え、動く試作を触り、届いた成果を確かめる。チームが同じPBIを、それぞれの会話から見られるようにする構想です。</p>
+<a class="cta" href="03-Demo/Relay-Inbox.html">Inbox の画面遷移を試す →</a>　<a href="03-Demo/Relay-MCP.html">MCP Apps の仕組み</a>　<a href="02-Concept/Relay-v2.pdf">第2版 PDF</a><p class="sub">「いつもの豆を再購入」から、実物の比較や拡大、承認・差し戻しを試せます。どちらのデモもオフラインで動きます。</p></div>
+<a href="02-Concept/01-Product.png"><img src="02-Concept/01-Product.png" alt="第2版の1枚目。チャット内のRelayで再購入の実物を試す"></a></div>
+<section id="aws"><h2>AWS構成と2つの頼み方</h2><p><a href="06-AWS/relay.yaml" download>CloudFormation テンプレート</a>　／　<a href="06-AWS/README.md">導入手順</a>　／　<a href="06-AWS/test_local.py" download>ローカルテスト</a></p><details><summary>AWSに展開して読み取り専用Inboxを試す</summary><article style="overflow-wrap:anywhere"><style>pre{white-space:pre-wrap;overflow-wrap:anywhere}table{width:100%;table-layout:fixed;text-align:left}td,th{vertical-align:top;padding:4px}</style><h3 id="relay-をチームの-aws-で試す">Relay をチームの AWS で試す</h3>
+<p>同じテンプレートをチームごとに使い、各メンバーは同じスタックの接続先を利用します。個々のPCにスタックを作る必要はありません。</p>
+<p><strong>これは読み取り専用の接続検証版です。</strong> Lambda
+のコードと簡易な Inbox の HTML を relay.yaml
+に同梱しました。S3への事前アップロードや npm
+ビルドは不要です。以前の操作デモで見せた承認・差し戻し、PBI登録、agent-coordinator
+への委譲は未実装です。SQS、常駐サーバー、生成AIのAPIは使いません。</p>
+<h4 id="1-展開モードを選ぶ">1　展開モードを選ぶ</h4>
+<table>
+<thead>
+<tr class="header">
+<th>パラメーター</th>
+<th>Team（既定）</th>
+<th>Sample（任意）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>認証</td>
+<td>Cognito。管理者が招待したメンバー向け</td>
+<td>なし。URLを知る人は誰でも呼び出せる</td>
+</tr>
+<tr class="even">
+<td>データ</td>
+<td>スタック専用のDynamoDBから先頭20件。初期は空</td>
+<td>固定の架空データ2件。DB、Cognitoを作らない</td>
+</tr>
+<tr class="odd">
+<td>用途</td>
+<td>1チームでの認証・データ取得検証</td>
+<td>チャットでカードが描画されるかの確認</td>
+</tr>
+</tbody>
+</table>
+<p>どちらもインターネットから到達できる HTTPS
+エンドポイントです。呼び出し、ログ、DB等は課金対象になり得ます。Sampleに実データを入れないでください。モードごとに異なるスタック名を使い、既存TeamをSampleへ変更しないでください。既存の認証設定が削除されます。</p>
+<h4
+id="2-チームの管理者が一度だけ行うこと">2　チームの管理者が一度だけ行うこと</h4>
+<p>AWS CloudFormation の「スタックの作成」で <strong>relay.yaml</strong>
+を直接アップロードします。例は東京リージョンです。モードとスタック名を選び、IAMロールの作成内容を確認してから展開します。CLIを使う場合はこのフォルダで次のコマンドを実行します。どちらか一方で十分です。</p>
+<pre class="sh"><code>aws cloudformation deploy --region ap-northeast-1 --stack-name relay-team --template-file relay.yaml --capabilities CAPABILITY_IAM --parameter-overrides AccessMode=Team
+aws cloudformation describe-stacks --region ap-northeast-1 --stack-name relay-team --query &#39;Stacks[0].Outputs&#39; --output table</code></pre>
+<p>出力の <strong>McpUrl</strong> が両ホストで使う接続先です。末尾の
+/mcp
+までそのまま使います。ブラウザのアドレス欄から開くとGETは405です。MCPの通信にはPOSTを使います。Teamで認証前のPOSTが401になるのは想定どおりです。</p>
+<h4 id="3-chatgpt-と-claude-に接続する">3　ChatGPT と Claude
+に接続する</h4>
+<p>利用プランや管理者設定で独自のリモートMCP接続とMCP
+Apps表示が許可されていることを先に確認します。</p>
+<ol type="1">
+<li>ChatGPTのアプリ／コネクタ作成画面、またはClaudeのカスタムコネクタ追加画面で、表示名
+Relay、URLに McpUrl
+を設定します。画面名や登録の単位はホストごとに変わります。</li>
+<li><strong>Sample</strong>
+は認証なしを選び、手順5へ進みます。<strong>Team</strong>
+はOAuthを選びます。接続先ホストが示す正確なHTTPSリダイレクトURIを控えます。推測した共通URLは使いません。</li>
+<li>同じスタックを更新し、1つ目のホストのURIを CallbackURL、2つ目を
+SecondCallbackURL
+に指定します。片方だけでも構いません。登録前はそのホストのクライアントが作られず、サインインできません。Cognitoの該当ユーザープールでメンバーを招待します。</li>
+<li>出力の FirstClientId または SecondClientId
+と、Cognito管理画面の対応するクライアントシークレットをホストの事前登録設定に入力します。シークレットはZIP・会話・ソースに書き込みません。認可コードフロー、スコープ
+relay/inbox.read、リソースは McpUrl
+です。許可したメンバー全員が同じInboxを読めます。</li>
+<li>各自が接続し「RelayでチームのInboxを開いて」と依頼します。ツール名は
+relay_inbox
+です。対応した画面では項目を開いて詳細を読めます。テキストだけでも一覧の取得を確認できます。</li>
+</ol>
+<p><strong>実機で確認が必要な点</strong>　これは事前登録したOAuthクライアントを使う試案です。動的クライアント登録やCIMD専用のフローは実装していません。MCPの保護リソース情報は
+/.well-known/oauth-protected-resource/mcp とルート配下に提供します。API
+Gatewayの401は標準応答です。ホストによる発見、CognitoのメタデータとPKCE、アクセストークンの
+aud が McpUrl
+になるリソース指定、要求スコープ、再認可時の互換性を確認してください。ホストが事前登録やこの方式を使えない場合は認証の仲介が別途必要です。認証を外してチーム用データを公開しないでください。</p>
+<h4 id="4-teamの表示用データ">4　Teamの表示用データ</h4>
+<p>認証を確認したら、管理者が出力 InboxTable
+のテーブルへ次の架空の1件を登録できます。例は DynamoDB の型付き JSON
+形式です。Lambdaには Query だけを許可しています。</p>
+<pre class="json"><code>{
+  &quot;pk&quot;: {&quot;S&quot;: &quot;INBOX&quot;},
+  &quot;sk&quot;: {&quot;S&quot;: &quot;PBI 01&quot;},
+  &quot;title&quot;: {&quot;S&quot;: &quot;いつもの豆を再購入&quot;},
+  &quot;note&quot;: {&quot;S&quot;: &quot;追加前に価格差に気づけるか確認してください。&quot;}
+}</code></pre>
+<h4 id="5-検査と後片付け">5　検査と後片付け</h4>
+<ul>
+<li>Python 3.10以上で <code>python test_local.py</code>
+を実行できます。AWS接続なしでLambdaの通知、ツール、UIリソース、権限不足の拒否、模擬DB取得を確認します。実際のJWT署名検証はAPI
+Gateway側で行います。</li>
+<li><code>cfn-lint -r ap-northeast-1 -t relay.yaml</code>
+で静的に検査できます。実環境での展開、ホストの認証やUI表示の保証はありません。ステートレスなJSON応答のみで、SSEは提供しません。</li>
+<li>検証終了後はホストの接続を解除し、不要になった検証スタックを確認して削除します。ユーザープールとロググループも削除されます。DynamoDBテーブルはデータ保護のため残り、料金がかかる場合があります。出力のテーブル名を控え、データが不要な場合に限って別途削除します。</li>
+</ul>
+<h4 id="参考資料">参考資料</h4>
+<ul>
+<li><a href="https://developers.openai.com/plugins/build/auth">OpenAI
+のOAuthとリダイレクトURI</a></li>
+<li><a
+href="https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html">Cognitoの認可エンドポイントとresource指定</a></li>
+<li><a
+href="https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html">API
+GatewayのJWTオーソライザー</a></li>
+<li><a
+href="https://modelcontextprotocol.io/extensions/apps/overview">MCP Apps
+の概要</a></li>
+</ul>
+</article></details><p>朝にまとめて任せる（B）と、特定のPBIを選んで依頼する（C）は、どちらのチャットでも併用する想定です。SQSの常時ポーリングは使わず、各PCで起動したコーディネータが着手時と作業完了時に次の候補を取得します。</p><figure><a href="02-Concept/06-AWS.png"><img src="02-Concept/06-AWS.png" alt="チャットで依頼し、各PCで目的別スレッドを実行。AWSでプロジェクトデータを共有する構成案"></a><figcaption>点線の端末連携は未検証です。各ホストからMCPサーバーへ接続する経路は図では省略しています。AWS側はAPI Gatewayを入口に、Cognitoで認証し、LambdaからDynamoDBにアクセスする想定です。</figcaption></figure></section><section id="book"><h2>第2版　構成と3人の体験</h2><div class="gallery"><figure><a href="02-Concept/02-Architecture.png"><img src="02-Concept/02-Architecture.png" alt="システム構成案の一枚絵"><figcaption>02　システム構成案</figcaption></a></figure><figure><a href="02-Concept/03-Misaki.png"><img src="02-Concept/03-Misaki.png" alt="美咲さんと試作の一枚絵"><figcaption>03　美咲さんと試作</figcaption></a></figure><figure><a href="02-Concept/04-Ren.png"><img src="02-Concept/04-Ren.png" alt="蓮さんと品質確認の一枚絵"><figcaption>04　蓮さんと品質確認</figcaption></a></figure><figure><a href="02-Concept/05-An.png"><img src="02-Concept/05-An.png" alt="杏さんとハーネス改善の一枚絵"><figcaption>05　杏さんとハーネス改善</figcaption></a></figure></div></section><section id="read"><h2>話し合ってきたこと</h2><p>見出しを選ぶと本文を読めます。編集用のMarkdownも同梱しています。</p><details id="guide1"><summary>01　構想と一週間　何を誰が判断するか</summary><article><a href="01-Guide/01-Relay.md">Markdown 原文</a>
+<p><strong>いつものチャットで、プロダクトを育てる。</strong> ChatGPT や
+Claude
+に話しかけると、今判断したいことと、判断に必要な実物が同じ会話に出てくる。開発ツールを巡回しなくても、誰のために何が変わり、次に何を決めればいいかが分かる。Relay
+は仮称で、現在は構想と体験試作の段階。</p>
+<h3>出発点</h3>
+<p>Claude と ChatGPT
+の既存契約、普段の作業環境、各PCで動くコーディングエージェントを活かしたい。初期のイメージは
+Claude Projects のように目的と文脈がまとまる場所。T3 Code、Orca、Agent
+Teams
+について話したときに欲しかったのは、チームメンバーが同じ目的と成果をたどれる軽さだった。エンジニアが常に主役である必要はない。要求を持つ人も、コードを読まずに試作や実物を使って判断できるようにする。</p>
+<p>Relay
+が担うのは、要求、目的、成果物、判断を結び付け、会話内の操作画面として見せること。各PCの
+agent-coordinator
+がコーディネータと目的別のスレッドを担う。利用者が別途ログインして常用する管理サイトや、Relay
+独自のクラウドAI実行基盤は構想に含めていない。</p>
+<h3>入口は二つ</h3>
+<ul>
+<li><strong>Inbox</strong>
+は人の判断を待つもの。PBI候補の採否、方針の相談、成果物の確認、ハーネス変更の提案が入る。最初に目的、変化、判断してほしいことを見せる。</li>
+<li><strong>Outbox</strong>
+はAIに渡した目的と進捗。スレッドの全文を常に表示せず、完了したこと、次に止まりそうな点、関連PRにたどれるようにする。</li>
+</ul>
+<p>これはデータ上の分類。ホスト画面にタブが永続表示される保証はない。「今日の確認事項は？」でその時点のInboxを呼び出せることを優先する。試作や詳細な証拠は必要な時にその場で開く。</p>
+<h3>誰が何を判断するか</h3>
+<p>PO（プロダクトオーナー）は開発者、スクラムマスターと同じスクラムチームの一員。テックリードがいる場合もあるが必須の窓口にしない。この構想では、顧客や事業側などのステークホルダーが価値を確かめ、PO
+が対話をもとに価値と順序に責任を持つ。スクラムチームが機能・非機能の品質と完成の定義を満たしたか判断する。これは今回の運用案であり、スクラム共通の承認規則ではない。</p>
+<p><strong>確認する単位は目的ごとのPBI。</strong>
+手の空いた人が、確認できる範囲で一件を引き取る。設計担当、テスト担当、PR担当を画面で先に割り振らない。複数のPRや証拠があっても入口は一つ。疑問があれば仲間に相談する。確認者の記録は事前の指名と切り分ける。価値と品質は別々に確かめられ、同じ人が両方に参加できる。</p>
+<h3>要求を出す日から振り返りまで</h3>
+<ol type="1">
+<li><strong>日々の対話</strong>　要求はそのまま受け止める。AI
+は似た要望、困っている人、事実と仮説、分からないことを整理し、課題発見や方向性の検討も手伝う。</li>
+<li><strong>PBI候補を比べる</strong>　AI
+は触れる完成イメージを用意する。何を検証したいか、何が分かれば見送れるかも添える。作らずに解決する選択肢も残す。要求をすべてチケットにすると未検証の案が積み上がる。</li>
+<li><strong>今週の範囲を決める</strong>　採用した候補をプロダクトバックログアイテム（PBI）にする。保留・追加調査・見送りも理由を残せる。PO
+が順序を検討し、チームでスプリントゴールと実施範囲を決める。登録と着手は別の判断。</li>
+<li><strong>どう作るか合意する</strong>　AI
+が選択肢、影響範囲、検証できた点を示す。人が重要な設計方針、受け入れ条件、品質の基準を決める。動かせば分かることは試作で確かめる。試作は使い捨て、決めた振る舞いと理由を引き継ぐ。</li>
+<li><strong>目的を委譲する</strong>　コーディネータが目的と完了条件をスレッドに渡す。実装、検証、PRの準備はAIが進める。人が必要な判断だけをInboxへ戻す。その間チームはハーネスの改善にも時間を使う。</li>
+<li><strong>夕方に確認する</strong>　手が空いた人がPBIを開き、実物、差分、PR、機能と非機能の検証結果、未確認点をまとめて見る。理由とともに差し戻せる。品質確認後、PO
+や関係者が動く成果物で価値を確かめる。承認、マージ、公開を自動的に同一視しない。</li>
+<li><strong>提供後に見直す</strong>　実際の利用者が目的を達成できたかを調べる。試作への好反応と利用後の価値を区別する。気づきを次の要求や改善候補に戻す。</li>
+</ol>
+<h3>3人の場面をつなぐ例</h3>
+<p>KISSA
+の「注文履歴からいつもの豆を買い直したい」を題材にした架空の例。人物は固定の役職や承認順を示すものではない。</p>
+<ul>
+<li><strong>美咲さん</strong>は「前回より値上がりしていたら？」と考える。前回1,600円、今回1,800円の例で「+200円」を試す。価格を認識してから追加できるかを確かめ、候補をPBIにする。試作の細かな見た目がすべて仕様になるわけではない。</li>
+<li><strong>蓮さん</strong>は手が空いたときに同じPBIを開く。価格変更が分かるか、取り消した場合にカートに残らないか、操作性や影響範囲に問題がないかを見る。足りなければ該当箇所を同じ目的のスレッドへ返す。</li>
+<li><strong>杏さん</strong>は別の開発が動く間、複数のPBIで手直しが増えた理由を調べる。例外時の考慮漏れが繰り返されていれば、Skills
+や Agents のどこを変えるかを比較する。</li>
+</ul>
+<h3
+id="プロダクトと開発ハーネスを並行して育てる">プロダクトと開発ハーネスを並行して育てる</h3>
+<p>添付の Agentic Scrum には、人が望む具体を示し、AI
+が構造や手順を考え、再び具体を返す往復が二つある。製品については利用者の体験、ハーネスについてはAIが安定して生み出せる成果物を確かめる。元資料にある、仕様からの試験作成、書き手と判定の文脈の分離、機械で判定できる品質基準もここに関係する。</p>
+<p>ハーネスの調整の起点は複数の成果物に見られる傾向。個別の不具合はそのPBIで直し、反復する原因は別途調べる。</p>
+<ul>
+<li><strong>指摘が増えたら</strong>　設計判断の根拠が残らないのか、確認すべき観点が抜けたのか、レビューが丁寧になったのかを調べる。レビューAgentの責務や、入力に与える仕様を見直す候補がある。</li>
+<li><strong>不具合が増えたら</strong>　複数領域で例外時の抜けが続くかを確認する。実装のSkillに、着手前に例外ケースを洗い出す手順を入れる案を比較する。</li>
+<li><strong>手直しが増えたら</strong>　要求解釈、作業の引き継ぎ、合否の判定のどこでズレたか追う。Agentが曖昧な要求を人に確認する条件も調整対象になる。</li>
+</ul>
+<p><strong>評価案</strong>　PBI数や難易度、変更量、重大度、利用したモデル・ハーネスの版をそろえ、同じ過去課題で変更前後を複数回比較する。改善対象以外の品質、時間、コストも見る。指摘の減少だけでは見逃しとの区別がつかない。採用・保留・撤回を人が判断し、採用後も実案件で確かめる。指標や基準値は未決定。</p>
+<a href="#read">読み物の先頭に戻る</a></article></details><details id="guide2"><summary>02　MCP Apps と SSR　操作が届く仕組み</summary><article><a href="01-Guide/02-MCP-Apps.md">Markdown 原文</a>
+<p><strong>「サーバーからHTMLが来る」という直感は近い。</strong> SSR
+はサーバーがデータを反映してHTMLを生成する手法。MCP Apps
+は、ツールと操作用の画面を結び、対応するチャットの中で表示・操作する仕組み。両者を組み合わせることもできる。</p>
+<h3>会話に何が出るか</h3>
+<p>「今日の確認事項は？」と聞く。短い返答に続いて、PBIのタイトル、前回との差、試せる画面、承認と差し戻しのボタンが並ぶ。下にはいつものチャット入力欄がある。そのまま押してもよいし「変更点をもう少し教えて」と続けてもよい。会話に必要な情報を渡す設計は必要で、画面内の動きすべてが自動でAIに伝わるわけではない。</p>
+<p>チャットの外枠と入力欄はホストが提供する。カードの内部だけをRelayが用意する。画面を毎回AIに生成させる必要はない。専用サイトへの移動は省けるが、カードを作り、配信し、更新する仕事は残る。</p>
+<h3>ひな型とデータを分ける例</h3>
+<p>以下のツール名とURIはRelayの設計例。実在の公開ツールではない。</p>
+<ol type="1">
+<li>Relay MCPサーバーがツール一覧で、一覧取得ツール
+<code>relay_inbox</code> の <code>_meta.ui.resourceUri</code> に
+<code>ui://relay/inbox</code>
+を指定する。これは通常のブラウザで開くURLではなく、クライアントがリソースを取得するための識別子。</li>
+<li>対応ホストが <code>resources/read</code>
+でHTMLを取得する。CSSとJavaScriptを同梱できる。ホストはツール実行前に読み込むこともある。一方、一覧データは
+<code>tools/call</code> に対する結果として、例えば
+<code>structuredContent</code> で返せる。</li>
+<li>ホストが会話内の隔離した表示枠（Webなら通常は sandbox 付き
+iframe）でHTMLを開く。画面とホストが初期化を行い、ホストがツールの入力と結果を渡す。結果の通知は
+<code>ui/notifications/tool-result</code>。カードのJavaScriptがデータを使って描画する。</li>
+<li>取得済みの差分を開閉するならカード内の処理で済む。未取得の証拠を読む場合や承認を保存する場合、カードはホストに許可されたツール呼び出しを依頼できる。ブラウザの枠とホストの間では
+<code>postMessage</code> 上の JSON-RPC
+を使う。毎クリックにLLMの生成は要らない。ホストによる実行確認が入る場合がある。</li>
+<li>承認例では <code>relay_decide</code>
+が対象と版、操作権限、現在の状態を検査して共有DBへ記録する。ホストから結果を受け取り画面を更新する。別の人が同じPBIを開くと、その人の権限で最新の判断を読み出す。リアルタイム一斉更新は別途設計が必要。</li>
+</ol>
+<h3>誰が何を持つか</h3>
+<ul>
+<li><strong>ChatGPT /
+Claude</strong>　会話の外枠、ツール呼び出しの仲介、表示の隔離。MCP接続ができることとMCP
+AppsのUI表示に対応することは別。ChatGPTとClaudeの対応画面が候補で、CodexやClaude
+Codeの全画面で同じUIを前提にしない。</li>
+<li><strong>Relay
+のカード</strong>　Inbox、Outbox、試作、PRと検証の表示、判断の入力。利用者ごとに描画し、選択中のタブなどは手元に置ける。表示できない環境向けに短いテキスト結果も返す案。</li>
+<li><strong>Relay MCP
+サーバー</strong>　UIリソースを配信し、データ取得・更新ツールを提供する。同じUIコードを配布しても画面状態や会話を丸ごと共有する必要はない。ツール側で本人とチームを確認し、権限を検査する。</li>
+<li><strong>共有DB</strong>　要求、PBI、進捗、成果物の参照と版、判断の記録など必要なデータを共有する。各PCのソースコードや個人のチャット全体を集約する想定はない。</li>
+<li><strong>各PCの
+agent-coordinator</strong>　目的を引き受け、ローカルの作業スレッドを動かす構想。既存のClaude
+CodeやCodexとの具体的な連携方法は未検証。Relayがクラウドで別途モデルAPIを呼び出すことは前提にしない。契約済みサービスの推論処理が端末内に限定される意味でもない。</li>
+</ul>
+<h3>先に切り分ける技術課題</h3>
+<p>MCP Apps
+はローカルPCを操作する権限や常駐実行を自動で提供しない。特にクラウドのチャットから利用者のPC上のプロセスへ届く経路は別途必要。構成図の「端末連携」は検証対象。</p>
+<ol type="1">
+<li><strong>表示だけを検証する</strong>　ダミーのPBIを一つ返し、対象のホストでカードが出るか、結果が届くか、操作でツールを呼べるかを確かめる。導入可能なプラン、組織の設定、接続方式も実環境で確認する。</li>
+<li><strong>二人で同じデータを読む</strong>　権限を分けた二人で一件を開く。片方の判断をもう一人が再取得でき、古い版への承認と二重処理を防げるか。カードを閉じてもサーバーに記録が残るか。</li>
+<li><strong>一台のPCへ目的を渡す</strong>　候補は既存の端末連携、またはローカル側から許可済みの依頼を取得する方式。任意コマンドの直接実行を避け、対象リポジトリと許可する作業を絞る。PC休止、再試行、重複着手、認証、利用枠を検証する。</li>
+<li><strong>実物の見せ方を確かめる</strong>　ひな型を使った試作と、本物のPRが動く環境は別。別PCの
+localhost
+はそのまま共有できない。既存の認証付きプレビューを使えるか、ホストの埋め込み制約やCSPで何が表示できるか調べる。必要なら差分や動画、許可済みリンクを用いる。</li>
+</ol>
+<h3>同梱デモが再現する範囲</h3>
+<p><a href="03-Demo/Relay-MCP.html">操作デモ</a> は iframe と
+postMessage
+で画面を分離する。模擬ホストは質問に応じた固定データを渡し、承認や差し戻しをメモリに記録する。サーバー通信、認証、実際のJSON-RPCの初期化、永続化、エージェント実行は省略している。右側に出るAPI名は本番の仕組みとの対応を示す説明。デモの数値は架空。</p>
+<h3>一次資料</h3>
+<ul>
+<li><a
+href="https://modelcontextprotocol.io/extensions/apps/overview">MCP
+公式の仕組みとセキュリティ解説</a></li>
+<li><a
+href="https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx">MCP
+Apps 仕様 2026-01-26</a></li>
+<li><a
+href="https://developers.openai.com/plugins/build/chatgpt-ui">OpenAI
+のチャット内UI実装ガイド</a></li>
+<li><a
+href="https://developers.openai.com/plugins/build/app-quickstart">OpenAI
+の単一HTMLを使うクイックスタート</a></li>
+<li><a
+href="https://claude.com/resources/articles/interactive-tools-in-claude">Anthropic
+による Claude での利用例</a></li>
+</ul>
+<p>これらは共通の表示方式やホストの事例を裏付ける資料。Relay固有の端末連携や契約条件を保証するものではない。</p>
+<a href="#read">読み物の先頭に戻る</a></article></details><details id="guide3"><summary>03　対話の経緯　どこで考えが変わったか</summary><article><a href="01-Guide/03-Discussion.md">Markdown 原文</a>
+<p>ここまでの対話を論点順に再構成した記録。発言の抜粋と要約を区別した。過去のアシスタント応答を含む逐語ログではない。初期の図やデモと現行案が食い違う場合は、以下の変更を優先する。</p>
+<h3
+id="1-既存のチャットにuiを出せるか">1　既存のチャットにUIを出せるか</h3>
+<blockquote>
+<p>もはやWebアプリを用意しなくてもチャット上でUIを構成して確認するようなものを作れないですかね？？</p>
+</blockquote>
+<p>ChatGPT のデスクトップとクラウド、続いて Claude Code と Codex
+のコーディネータ・スレッドの仕組みが話題になった。利用者が普段使っている契約やツールを生かし、専用Webアプリと実行基盤の両方を新たに維持する負担を避けたい。Inbox
+と Outbox だけで始めたいという発想。</p>
+<h3>2　どのような人が使うか</h3>
+<blockquote>
+<p>ClaudeProjectsが一番イメージ近いと思うよ。</p>
+</blockquote>
+<p>Agent Teams
+型の協働管理を前面に出す案から、プロジェクトの文脈と目的がまとまる体験へ。Orca
+や T3 Code
+ほどの多機能さは求めていない。作業スレッドの目的と対応するPRがすぐ確認できればいい。文字のログを追い続けると何が起きたか分からなくなる。これからプロダクトを作る人はエンジニアに限らない、という問いが議論の軸になった。</p>
+<h3>3　Agentic Scrum と役割</h3>
+<p>添付の Agentic Scrum と既存の agent-coordinator
+を手掛かりに、課題発見、方向性の検討、作業、確認をつないで考えた。AIだけに任せ切る構想ではなく、価値を判断する関係者と、機能・非機能の品質を判断するスクラムチームが必要。</p>
+<blockquote>
+<p>テックリードという言葉が独り歩きしてしまってるかもしれないけど、スクラムチームですね</p>
+</blockquote>
+<p>特定のテックリードを必須の承認者にする案を外した。開発者やスクラムマスターがいて、チームによってはテックリードもいる。さらに、POもスクラムチームの一員なので「ステークホルダー側／チーム側」と画面を二分すると実態を取りこぼす。価値と品質を、参加者を固定しない二つの観点として扱う。</p>
+<h3>4　要求とチケットの間</h3>
+<blockquote>
+<p>PBIにしたけどこれやっぱりいらないかも見たいな生煮えのPBIも多かったりするんです。</p>
+</blockquote>
+<p>日々の要求は多く、価値検証が重い。まずAIが候補、仮説、根拠をそろえ、動く完成イメージを添える。試してほしいと思ったものをPBIにして、今週何をするか決める。完成時にも実物を見て、承認か差し戻しかを選べるようにしたい。試作から本番に持ち越すものは判断と根拠。</p>
+<h3
+id="5-チームが気持ちよく過ごせる一日">5　チームが気持ちよく過ごせる一日</h3>
+<blockquote>
+<p>どういう風につくろうかをともに合意して、ＡＩがスレッドで分担して作成する。</p>
+</blockquote>
+<p>進め方を合意してAIに目的を渡す。その間、人は開発ハーネスを改善し、出てきたものの品質を確かめて関係者の価値判断につなぐ。具体的なUIを試すためにKISSAの再購入デモを作った。ここで「分担」の意味を見直すことになった。</p>
+<h3>6　プロジェクト化と会話の継続</h3>
+<p>ChatGPTのプロジェクトにこの会話をまとめたいという意向があり、Chrome拡張、ログイン、新しいチャットへの文脈の引き継ぎについて話した。最終的には「このままここで続けますか！」となった。プロジェクトへの移動やアカウント連携が済んだとは扱わない。このZIPは新しい会話にも渡せるよう構成した。個人アカウント画面のスクリーンショットは収録していない。</p>
+<h3
+id="7-試作を触って変わった分担の意味">7　試作を触って変わった分担の意味</h3>
+<blockquote>
+<p>手が空いてる人が確認すればって感じなんだけどね。</p>
+</blockquote>
+<blockquote>
+<p>一つの目的に対して役割分担をしたいわけじゃないんですよね。。</p>
+</blockquote>
+<p>最初の試作は設計や検証の工程ごとに人を指名するプランニングのように見えた。欲しかったのは、いくつかのPBIがある中から、今確認できる人が一件を選ぶ体験。一つの目的に一貫したスレッドを持たせ、PRや成果をそこにひも付ける。誰にお願いするかを先に決める画面は不要。</p>
+<h3>8　Relayという名前と全体像</h3>
+<p>操作画面を詰める前に一枚絵でイメージをそろえることにした。Relay
+の名と親しみやすいイラストの方向が残った。この冊子では、人の意図をAIに渡し、成果と判断を次につなぐ意味で仮称を用いる。最初の命名説明そのものを引用したものではない。</p>
+<h3>9　ローカル実行と共有データ</h3>
+<blockquote>
+<p>agent-coordinator
+が実際のコーディネータとスレッドは責務として持ちますね。</p>
+</blockquote>
+<blockquote>
+<p>それぞれのUIに移るのは別に共有されているデータが表示されてるだけって感じなんですよね。</p>
+</blockquote>
+<p>当初の「agents-coordinator」という表記は、その後の発言と添付に合わせて
+agent-coordinator
+に統一。共通のクラウドでAIを一括実行する案を外した。各自のアプリとPCで実行し、MCPサーバーと共有DBで同じPBIを見られるようにする。各自がどのホストを使っても、相手の画面や会話を丸ごと共有しない。技術的に端末連携をどう成立させるかは未検証。</p>
+<h3
+id="10-コンセプトブックの初版から第2版へ">10　コンセプトブックの初版から第2版へ</h3>
+<p>全体像、システム構成、POの美咲さん、PBIを確認する蓮さん、ハーネスを改善する杏さんの5枚にした。初版は二つの点で修正が必要になった。</p>
+<blockquote>
+<p>UIの部分はMCPのUIであることが伝わらないな。</p>
+</blockquote>
+<p>第2版ではホストの吹き出しと入力欄の間に操作カードを置いた。構成図も両ホストがMCPサーバー経由で共有DBにアクセスする形に修正。途中の図では片方がDBに直結するように見えるので参照注意。</p>
+<blockquote>
+<p>特定のテストを改善っていうよりはSkillsやAgentsを改善するようなイメージに近いんですよね。</p>
+</blockquote>
+<p>杏さんの場面は価格変更テストの追加から、複数PBIのレビュー指摘・不具合・手直しを調べ、AIの作業手順や判断基準を変える仮説を試す内容に変更。製品を良くする活動と、製品を作る仕組みを良くする活動が並行して進む。</p>
+<h3>11　今回の問い</h3>
+<blockquote>
+<p>あとは私MCPAppsっていうのがどういうUIUXになるのかわかってないんだけど、それって仕組みとしてはどうなっているんですかね？？SSRみたいなことを言ってる？？？</p>
+</blockquote>
+<p>公式資料でMCP
+Appsの仕組みを確認した。標準の解説は「02-MCP-Apps」、実感するための例は「03-Demo」に収録。実装例に選んだツール名、データ、認証や競合処理の案は未確定。Relay自体の開発や外部公開は行っていない。</p>
+<a href="#read">読み物の先頭に戻る</a></article></details><details id="guide4"><summary>04　別のチャットに引き継ぐためのメモ</summary><article><a href="01-Guide/04-Handoff.md">Markdown 原文</a>
+<p>下の内容をコピーするか、このファイルと
+01-Relay.md、02-MCP-Apps.md、Relay-v2.pdf
+を一緒に渡すと続きから検討しやすい。</p>
+<h3>共有したい文脈</h3>
+<p>日本語で「Relay」という仮称のプロダクトをブレスト中です。議論の整理役になってください。特に、決めた方向、提案、未検証の技術仮説を混ぜないでください。具体的なUIの話は触れる例があると助かります。</p>
+<p>目的は、普段使うChatGPTやClaudeの会話で、要求から完成イメージの試作、PBI化、成果物とPRの確認、承認や差し戻しまで進めることです。専用の管理Webアプリを増やさず、MCP
+AppsのUIを会話に出すのが中核です。Inboxは判断待ち、OutboxはAIに任せた目的です。</p>
+<p>各PCの agent-coordinator
+がコーディネータと目的別スレッドを担います。共有するのはMCPサーバーとDBを介したプロジェクトデータです。クラウドから追加のモデルAPIを一括実行する想定はありません。既存の契約やクライアントを使いたい希望があり、端末への接続、権限、費用、PCが休止した時の挙動は未検証です。MCP
+Appsが端末操作まで提供するとは仮定しないでください。</p>
+<p>POはスクラムチームの一員です。価値と品質は異なる判断で、役職ごとの画面に固定しません。手が空いた人が一件のPBIを選び、目的・実物・差分・検証結果をまとめて確認します。工程ごとの担当割りは不要です。複数のPBIの指摘、不具合、手直しから原因を調べ、SkillsやAgentsを改善し、同じ課題で変更前後の出力を比較することもチームの仕事です。</p>
+<p>初版や昔のデモと食い違う場合は第2版とこの説明を優先してください。例はコーヒー豆の再購入で、前回1,600円から今回1,800円への変化です。</p>
+<h3>次に検討できる問い</h3>
+<ul>
+<li>価値判断や品質確認が一件ずつ届いた時、最初のカードに何が見えれば、追加説明なしで判断できるか。</li>
+<li>美咲さんのChatGPTと蓮さんのClaudeで同じPBIを見た時、どこまでが共有され、どこからが自分の手元の状態か。</li>
+<li>既存の <a
+href="https://github.com/daidaiiro-519/agent-coordinator">agent-coordinator</a>
+とRelayで、目的と成果の受け渡しに必要な最小データは何か。リポジトリの現行実装は実装前に確認する。</li>
+<li>ハーネスの変更によって、同じ見逃しが本当に減ったかを何で確かめるか。</li>
+</ul>
+<p>最小の技術検証案は、1件のPBIを別々のホストのチャット内で開き、片方の判断がもう一方の再取得に反映されること。これは次の提案で、ユーザーが決めた実施計画ではありません。</p>
+<a href="#read">読み物の先頭に戻る</a></article></details><details id="guide5"><summary>05　ご相談の言葉　時系列で読む31件</summary><article><a href="01-Guide/05-Voice.md">Markdown 原文</a>
+<p>この会話で読み取れるユーザー発言の本文を順に転記したもの。改行や表記を一部整理した。角括弧内の注記は編集時の補足。システム情報、操作状態、個人画面は省略した。応答の要点と提案の変化は「対話の経緯」に収録。</p>
+<h3
+id="01-チャットにuiを構成できるか">01　チャットにUIを構成できるか</h3>
+<p>聞きたいことがあるんですよね。
+これchatGPTのデスクトップアプリないしはクラウドのchatGPTのアプリの方で、
+MCPを活用して、もはやWebアプリを用意しなくてもチャット上でUIを構成して確認するようなものを作れないですかね？？</p>
+<h3>02　Claude Code と Codex</h3>
+<p>これってさ、ClaudeCodeでも同じことができますかね？？
+思っているのはなんかWebアプリをわざわざ作って、ハーネス管理するのだるいんですよね。。
+例えばClaudeCodeにはコーディネータとスレッドで動作する仕組みがあるんですけど、Codexでもあるのかな？？
+要はインボックスとアウトボックスを管理できるようなUIがあればそれだけでいいんですよね。。</p>
+<h3>03　近いイメージ</h3>
+<p>いや、AgentsTeamってあんまりなんだよね。。
+ClaudeProjectsが一番イメージ近いと思うよ。</p>
+<h3>04　認知負荷</h3>
+<p>そうだね、それだけほしいですね。
+なんというかOrcaとかT3Codeとかはあるんですけど、別にあそこまで多機能である必要はないんですよね。
+普通に既存のそれぞれのコーディングエージェントの仕組みにあるものを使用して、
+そこで実施しているスレッドの目的ごとの作業とその作業のPRを確認しやすい、認知負荷の低いものが欲しいだけなんですよね。
+そういうのが作れるのかなっていう相談ですね。</p>
+<h3>05　Agentic Scrum
+[添付原本は05-Source]</h3>
+<p>ちょっとだけ今みたいにブレストしていきたいね。
+整理はあなたの方でやってもらいたい。</p>
+<p>私のイメージだけ伝えますね！
+私は今ClaudeやCodexを契約しているんですよね。
+できれば、もうチャットGPTの画面かClaudeの画面から日々の作業を完結させたいと思ってるんです。
+ただ文字ばかりでは正直しんどいし、結局どういう対応をされたのか全く分からないんですよね。</p>
+<p>今私のリポジトリにもagents-coordinatorというものでそれに近しいものを作ってるんですよね。
+ひいては其れはハーネスの基盤として使おうかなーと思ってたりはするんですよ。
+あなたからみてもどう思うかの意見は欲しいですね。</p>
+<p>あとは添付のようなものが私の最終的なゴールではあるんですよね。まあ理想ですけどね。。</p>
+<p>要はですね、コーディネータとスレッドがすべての作業を担い自律的に動作して、こちらが確認しないといけないところだけ認知負荷低く確認して承認してプロダクトやサービスなどを作っていけるようにしたいって話ですね。</p>
+<p>それをClaudeの画面でやるのか、ChatGPTの画面でやるのかはわかりませんが、今の既存のChatGPTとかClaudeで完結するようにしたいですね。</p>
+<p>正直私はT3CodeとかOrcaって別にどこまでいっても開発者のためだけのものからは脱却できないと思ってる。
+でもさ、これからAIが成長していった先に主役になるのは誰かな？？
+たぶんエンジニアではないよね？？エンジニアがじゃあすべてプロダクトを作るのかで言ったらそれも違うよね？</p>
+<h3>06　価値と品質</h3>
+<p>課題の発見やプロダクトの方向性の検討の手助けはしてもらえるのが理想ですね。</p>
+<p>まあ、究極はそうかもしれないですけど、完全に一人にはならないと思ってるよ。
+AgenticScrumでも書いてもらってるけど、テックリード的な存在は必ず必要です。
+出来上がったもののの品質が担保できているかなどのシステム面を承認する人はすくなくとも必要です。</p>
+<p>その出来上がったプロダクトの価値を承認するのはステークホルダーだし、
+そのプロダクトの品質などのシステム面の機能と非機能を承認するのはすくなくともスクラムチームです。</p>
+<h3>07　スクラムチーム</h3>
+<p>ごめんね、テックリードという言葉が独り歩きしてしまってるかもしれないけど、
+スクラムチームですね、開発やスクラムマスター、もちろんなかにはテックリードもいるかもしれないですね。</p>
+<h3>08</h3>
+<p>いいと思います。</p>
+<h3>09　要求とPBI</h3>
+<p>そうですね、理想は日々要求というものはたくさん出てくるものです。
+まあ、こちらからの要求もたくさんあると思います。</p>
+<p>そのなかでその1週間でなにをするのかは、要求からPBIが出てくるのがいいですよね。
+私たちは正直要求レベルはいくらでも出せますが、それが価値のあるものかの検証に時間がかかってしまいます。それができてからPBIにできますが、ここって結構作業としては重たいんですよね。
+しかもなんかPBIにしたけどこれやっぱりいらないかも見たいな生煮えのPBIも多かったりするんです。</p>
+<p>だから、そういうPBIの候補みたいなものがなんか候補があるとすごい助かるしいいなと思ったらそれをチケットにしてスレッドに渡してやってもらいたいしね。</p>
+<p>１日の終わりにさ、出来上がったものを承認するのか差し戻すのかもみたいなことはできればいいなと思うよね。</p>
+<p>まあ、スクラムチームから上がってきたものをこっちで確認したいなーと思うよね。
+動くものとしてどういうものができたのかなーとか。</p>
+<h3>10　動くイメージ</h3>
+<p>そうだね、それはほしいよね。たぶんPBI候補は何か動く完成イメージがないとこれほしいとはならないんですよね。</p>
+<h3>11　チームの一日</h3>
+<p>うーん、確かにこれは魅力的だよね！
+ステークホルダーとしてはこういう体験があるとかなりいいと思うね。</p>
+<p>ただ、スクラムチームはどうだろうね？ステークホルダーが望むものを実現する側だと思うが、こちらもこちらでどういう１日であると気持ちがいいだろうか？</p>
+<h3>12　ハーネスに時間を使う</h3>
+<p>うーん、とても素敵な整理だと思うよ。</p>
+<p>あとはＵＩＵＸの問題だね！</p>
+<p>正直たぶんなんですが、スクラムチーム側の仕事も少し変わっていくと思ってて、たぶんだけど確認する対象の分担になるんじゃないかなと思ってる。</p>
+<p>どういう風につくろうかをともに合意して、ＡＩがスレッドで分担して作成する。
+僕らはその間にｈａｒｎｅｓｓの改善だったりＡＩの効果を最大化することに時間をつかって出てきたものを確認して承認する。それをステークホルダーにみてもらう。そんなサイクルになるんじゃないかなって思ってる。</p>
+<h3>13　UIの試作</h3>
+<p>いいと思いますね。
+これさ、ちょっとあなたに今のあなたの理想を私に見せてくれない？
+たぶんすごくワクワクしているんじゃないかなって思ってる。
+ＵＩＵＸを体験できるようなものを作ってくれないかな？？</p>
+<h3>14　プロジェクト化とPO</h3>
+<p>かなりいいな、ちょっとこれさプロジェクトにさせてくれませんか？？
+ちょっとチャットだけでやるのはもったいない領域になってきたな。
+ただ、ステークホルダーという表記は少し違和感だけどね。
+POもスクラムチームではあるとは思うしね。</p>
+<h3>15　[置き場所の選択への回答]</h3>
+<p>ChatGPTのプロジェクトにこの会話をまとめる</p>
+<h3>16〜19　Chromeと会話の引き継ぎ</h3>
+<p>これってさ、クロムの拡張機能ないんですかね？？</p>
+<p>今一応ログ維新した状態ですね。 [画面添付あり]</p>
+<p>なってるね。</p>
+<p>新しいchatを開いてもここまでの会話を引き継いでくれるわけ？？</p>
+<h3>20　デモの感想</h3>
+<p>まあ、いいやこのままここで続けますか！</p>
+<p>これさっきちょっとUIを触ってみたんだけど、なんか少しイメージと違いますね。。
+確認の分担とは言ったけど、別にこれ誰にお願いとかまでは別になくていいと思うんだけどね。。
+手が空いてる人が確認すればって感じなんだけどね。</p>
+<p>これプランニングを想定してやってくれてる感じなのかな？？</p>
+<h3>21　分担の単位</h3>
+<p>これあれだな、、、
+一つの目的に対して役割分担をしたいわけじゃないんですよね。。
+しかも設計とかそういう工程ごとに確認する人が変わるとかはやりにくいでしょ。。</p>
+<p>普通はさ、PBIがいくつかあってそれごとに誰かが担当するような感じじゃないのか？？
+そもそもスレッドというものは目的ごとに作られるものなのにその中でやる作業を大人数で分担するって意味が分からないんですけどね。ｗ</p>
+<h3>22　一枚絵</h3>
+<p>なんかまずは全体像の一枚絵でさ、一緒にイメージを固めてみませんか？？
+そっちの方がいいきがするよ！</p>
+<h3>23　名前</h3>
+<p>かわいいね。ｗ
+ちょっと名前がＲｅｌａｙなのはどんな由来があるのかな？？</p>
+<h3>24　システム構成</h3>
+<p>うんなんかコンセプト感はいいね！ あとは、中身の構成の話かな！
+これ重要なのはね、Webアプリは持たないところだよね。
+chatGPTやClaudeCodeのチャットでUI操作ができるような形のものだったよね？？</p>
+<p>そのあたりのシステム構成的な部分をちょっと１枚絵で見たいよね。</p>
+<h3>25　agent-coordinator</h3>
+<p><strong>agent-coordinator</strong>
+が実際のコーディネータとスレッドは責務として持ちますね。
+基本的にあとはそれぞれのローカルPC上での作業になると思ってますね。
+ClaudeでもChatGPTでもローカルのデバイスと連携できるはずだと思ってるんですよね。
+だからこれって別にクラウドでAPIを使ってAIをそれぞれ呼ぶみたいなことはしない想定なんですよね。</p>
+<h3>26　それぞれのPC</h3>
+<p>みんなの操作するのはこのChatGPTやClaudeのデスクトップアプリなのか、クラウドのそれぞれのアプリのイメージなんですよね。</p>
+<p>そうそうそういうイメージなんですよね。
+なので、別にRelayで開発を済ませたいわけではないんですよね。</p>
+<p>どっちかというと、スレッド自体はそれぞれのPCで動いているようなイメージではあるんですよね。</p>
+<p>なんだったらコーディネータ自体もそれぞれのPCというかその人のChatGPTやClaudeのコーディネータって感じですかね。</p>
+<p>なので、それぞれのUIに移るのは別に共有されているデータが表示されてるだけって感じなんですよね。
+そのためにMCPサーバーと共有DBみたいなものがあるイメージなんですよね。</p>
+<h3>27　データだけを共有する</h3>
+<p>そういうイメージなんですよね。
+もちろんPBIの内容だったりはみんなのPCのRelay
+UIで確認できるし、プロダクトオーナーはRelayUI自体はChatGPTやClaudeのチャット画面見えるから、チャットしながら完成イメージ見えるし、それをPBIとして登録もできるし、要求もできるしって感じです。
+ただ、これが一つの共通のクラウド基盤でＵＩを共有しているというよりは、データだけ共有しているだけなんですよね。</p>
+<p>これかなり手離れがいい構成だと思ってるんです、みんなアプリを作りたがるからね。
+私は別に既存の普段使い慣れたものの上に載っている方がよっぼどいいと思ってるんでね、こういう仕組みにしたいんですよね。</p>
+<h3>28　再作成</h3>
+<p>いいですね、それではこれをベースにもう一度一枚絵を作ってほしいんですよね。</p>
+<h3>29　人物ごとの体験</h3>
+<p>とっても素敵だね！！
+プロダクトイメージの一枚絵とシステムアーキテクチャ構成の一枚絵がほしいね。
+あとは一人一人の体験をもう少し詳しくした一枚絵がほしいね。</p>
+<h3>30　MCP UIとハーネスの修正</h3>
+<p>これUIの部分はMCPのUIであることが伝わらないな。そこって結構このプロダクトのコンセプトの中核でもあるとおもってるんだけど。。</p>
+<p>あとこれちょっとだけハーネス改善のイメージが違うかもね。。
+ハーネスを改善するとなったら、特定のテストを改善っていうよりはSkillsやAgentsを改善するようなイメージに近いんですよね。
+特定の領域の修正っていうよりは、なんかアウトプットがうまくいかないときにどの部分のハーネスを調整するかみたいなとこなんですよね。</p>
+<p>たとえば、なんか品質面でレビュー指摘数が多いなとか、不具合の数がなんか多いなとか手直しが多いなとか、
+そういう開発ハーネスによって、生成されたアウトプットの品質などをハーネスで調節するようなイメージなんですよね。</p>
+<h3>31　今回の相談</h3>
+<p>これ一通りの内容をZipで整理ほしいですね。ここまでの話を全部ほしいです。</p>
+<p>あとは私MCPAppsっていうのがどういうUIUXになるのかわかってないんだけど、それって仕組みとしてはどうなっているんですかね？？SSRみたいなことを言ってる？？？</p>
+<a href="#read">読み物の先頭に戻る</a></article></details></section><section id="archive"><h2>原資料と旧版</h2>
+<p><a href="05-Source/Agentic%20Scrum.html">Agentic Scrum 原本</a>　／　<a href="04-History/Relay.md">初期メモ</a>　／　<a href="04-History/v1/Relay.pdf">コンセプトブック 初版</a></p>
+<p><a href="04-History/Prototypes/relay-scrum.html">初期デモ</a>　／　<a href="04-History/Prototypes/relay-review.html">確認デモ</a>　／　<a href="04-History/Sketches/01.png">初期図 1</a>　／　<a href="04-History/Sketches/02.png">初期図 2</a>　／　<a href="04-History/Sketches/03-superseded.png">構成図の修正前</a></p>
+<p class="note">旧版には工程別の指名や特定テストの改善が登場します。現在は手の空いた人がPBI単位で確認し、複数の成果から Skills や Agents を見直す想定です。DBへの経路は第2版の図を参照してください。</p></section>
+<footer>発言の転記と議論の再構成を収録。対話全体の逐語ログではありません。個人画面は除外しました。　<a href="#top">先頭へ ↑</a></footer></main></body></html>

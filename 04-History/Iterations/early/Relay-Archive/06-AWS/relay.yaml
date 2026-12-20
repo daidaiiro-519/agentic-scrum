@@ -1,0 +1,357 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Relay - read-only MCP Apps Inbox starter for a single team (not production).
+Parameters:
+  AccessMode:
+    Type: String
+    AllowedValues: [Team, Sample]
+    Default: Team
+    Description: Team requires Cognito. Sample exposes only two fixed fictional items to anyone and creates no table or user pool.
+  CallbackURL:
+    Type: String
+    Default: ''
+    AllowedPattern: '^$|^https://[^#\s]+$'
+    MaxLength: 1024
+    Description: Exact HTTPS OAuth redirect URI of the first trusted host. Empty keeps sign-in disabled for that host.
+  SecondCallbackURL:
+    Type: String
+    Default: ''
+    AllowedPattern: '^$|^https://[^#\s]+$'
+    MaxLength: 1024
+    Description: Optional exact HTTPS redirect URI of the second trusted host. Uses a separate OAuth client.
+Conditions:
+  Team: !Equals [!Ref AccessMode, Team]
+  AddFirst: !And [!Condition Team, !Not [!Equals [!Ref CallbackURL, '']]]
+  AddSecond: !And [!Condition Team, !Not [!Equals [!Ref SecondCallbackURL, '']]]
+Resources:
+  Api:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Sub '${AWS::StackName}-relay'
+      ProtocolType: HTTP
+  Pool:
+    Type: AWS::Cognito::UserPool
+    Condition: Team
+    Properties:
+      AdminCreateUserConfig: {AllowAdminCreateUserOnly: true}
+      UsernameAttributes: [email]
+      AutoVerifiedAttributes: [email]
+      UserPoolTier: LITE
+  SignIn:
+    Type: AWS::Cognito::UserPoolDomain
+    Condition: Team
+    Properties:
+      Domain: !Sub 'rly-${AWS::AccountId}-${Api}'
+      UserPoolId: !Ref Pool
+      ManagedLoginVersion: 1
+  Scope:
+    Type: AWS::Cognito::UserPoolResourceServer
+    Condition: Team
+    Properties:
+      UserPoolId: !Ref Pool
+      Identifier: relay
+      Name: RelayInbox
+      Scopes:
+        - ScopeName: inbox.read
+          ScopeDescription: Read this team's shared demo Inbox
+  FirstClient:
+    Type: AWS::Cognito::UserPoolClient
+    Condition: AddFirst
+    DependsOn: Scope
+    Properties:
+      ClientName: RelayFirst
+      UserPoolId: !Ref Pool
+      GenerateSecret: true
+      SupportedIdentityProviders: [COGNITO]
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows: [code]
+      AllowedOAuthScopes: [openid, relay/inbox.read]
+      CallbackURLs: [!Ref CallbackURL]
+      PreventUserExistenceErrors: ENABLED
+      EnableTokenRevocation: true
+      ExplicitAuthFlows: [ALLOW_REFRESH_TOKEN_AUTH]
+      AccessTokenValidity: 1
+      RefreshTokenValidity: 7
+      TokenValidityUnits: {AccessToken: hours, RefreshToken: days}
+  SecondClient:
+    Type: AWS::Cognito::UserPoolClient
+    Condition: AddSecond
+    DependsOn: Scope
+    Properties:
+      ClientName: RelaySecond
+      UserPoolId: !Ref Pool
+      GenerateSecret: true
+      SupportedIdentityProviders: [COGNITO]
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows: [code]
+      AllowedOAuthScopes: [openid, relay/inbox.read]
+      CallbackURLs: [!Ref SecondCallbackURL]
+      PreventUserExistenceErrors: ENABLED
+      EnableTokenRevocation: true
+      ExplicitAuthFlows: [ALLOW_REFRESH_TOKEN_AUTH]
+      AccessTokenValidity: 1
+      RefreshTokenValidity: 7
+      TokenValidityUnits: {AccessToken: hours, RefreshToken: days}
+  Authorizer:
+    Type: AWS::ApiGatewayV2::Authorizer
+    Condition: Team
+    Properties:
+      ApiId: !Ref Api
+      Name: RelayCognito
+      AuthorizerType: JWT
+      IdentitySource: ['$request.header.Authorization']
+      JwtConfiguration:
+        Issuer: !GetAtt Pool.ProviderURL
+        Audience: [!Sub '${Api.ApiEndpoint}/mcp']
+  Items:
+    Type: AWS::DynamoDB::Table
+    Condition: Team
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: pk, AttributeType: S}
+        - {AttributeName: sk, AttributeType: S}
+      KeySchema:
+        - {AttributeName: pk, KeyType: HASH}
+        - {AttributeName: sk, KeyType: RANGE}
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/relay-${Api}'
+      RetentionInDays: 7
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: RelayRead
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt Logs.Arn
+              - !If
+                - Team
+                - Effect: Allow
+                  Action: dynamodb:Query
+                  Resource: !GetAtt Items.Arn
+                  Condition:
+                    'ForAllValues:StringEquals':
+                      'dynamodb:LeadingKeys': [INBOX]
+                - !Ref AWS::NoValue
+  Handler:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Sub 'relay-${Api}'
+      Runtime: python3.13
+      Handler: index.handler
+      MemorySize: 256
+      Timeout: 12
+      Role: !GetAtt Role.Arn
+      Environment:
+        Variables:
+          MODE: !Ref AccessMode
+          TABLE: !If [Team, !Ref Items, '']
+          CLIENT1: !If [AddFirst, !Ref FirstClient, '']
+          CLIENT2: !If [AddSecond, !Ref SecondClient, '']
+          ISSUER: !If [Team, !GetAtt Pool.ProviderURL, '']
+          ENDPOINT: !Sub '${Api.ApiEndpoint}/mcp'
+      Code:
+        ZipFile: |
+          import base64, json, os
+          from urllib.parse import urlsplit
+
+          URL = os.environ['ENDPOINT']
+          SAMPLE = os.environ['MODE'] == 'Sample'
+          SCOPE = 'relay/inbox.read'
+          URI = 'ui://relay/inbox-v1.html'
+          MIME = 'text/html;profile=mcp-app'
+          TOOL = {'name':'relay_inbox','title':'Relay Inbox',
+                  'description':'List up to 20 items awaiting team review. Read only.',
+                  'inputSchema':{'type':'object','properties':{},'additionalProperties':False},
+                  'annotations':{'readOnlyHint':True,'destructiveHint':False,'openWorldHint':False},
+                  '_meta':{'ui':{'resourceUri':URI}}}
+          UI = """<!doctype html><html lang="ja"><meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <style>
+          :root{color-scheme:light dark}body{font:15px/1.6 system-ui;margin:0;padding:14px}
+          header{font-weight:700;border-left:4px solid #ef722d;padding-left:9px}
+          summary{cursor:pointer;font-weight:600}details{padding:12px 0;border-top:1px solid #8885}
+          p{margin:8px 0;overflow-wrap:anywhere}summary{overflow-wrap:anywhere}
+          </style><header>Relay　/　Inbox</header><p id="state">読み込み中…</p><main></main>
+          <script>
+          const post=o=>parent.postMessage({jsonrpc:'2.0',...o},'*');
+          const state=document.getElementById('state'),main=document.querySelector('main');
+          let connected=false;
+          addEventListener('message',e=>{
+            if(e.source!==parent||e.data?.jsonrpc!=='2.0')return;
+            const m=e.data;
+            if(m.id===1 && !connected && m.result){
+              connected=true;
+              post({method:'ui/notifications/initialized',params:{}});
+              new ResizeObserver(()=>post({method:'ui/notifications/size-changed',
+                params:{height:Math.ceil(document.body.getBoundingClientRect().height)}})).observe(document.body);
+            }
+            if(m.id===1&&m.error)state.textContent='初期化できませんでした。';
+            if(connected && m.method==='ui/notifications/tool-result'){
+              const data=m.params?.structuredContent;
+              if(!Array.isArray(data?.items)){state.textContent='取得できませんでした。';return}
+              state.textContent=(data.sample?'サンプル　':'チーム　')+'確認待ち '+data.items.length+'件'+(data.more?'（続きあり）':'');
+              main.replaceChildren();
+              for(const row of data.items){
+                const d=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('p');
+                s.textContent=row.id+'　'+row.title;p.textContent=row.note;
+                d.append(s,p);main.append(d)
+              }
+            }
+          });
+          post({id:1,method:'ui/initialize',params:{appInfo:{name:'Relay',version:'0.1.0'},appCapabilities:{},protocolVersion:'2026-01-26'}});
+          </script></html>"""
+          def response(code,body=None,**headers):
+              return {'statusCode':code,'headers':{'content-type':'application/json','cache-control':'no-store',**headers},
+                      'body':'' if body is None else json.dumps(body,ensure_ascii=False)}
+
+          def inbox():
+              if SAMPLE:
+                  return [{'id':'PBI 01','title':'いつもの豆を再購入','note':'前回より200円高いことが追加前に分かるか確認します。'},
+                          {'id':'候補 03','title':'ギフトにメッセージを添える','note':'一言添える試作を検討します。'}],False
+              import boto3
+              r=boto3.client('dynamodb').query(TableName=os.environ['TABLE'],Limit=20,
+                    KeyConditionExpression='pk = :k',ExpressionAttributeValues={':k':{'S':'INBOX'}},
+                    ProjectionExpression='sk, #t, #n',ExpressionAttributeNames={'#t':'title','#n':'note'})
+              return [{'id':i['sk']['S'][:40],'title':i.get('title',{}).get('S','')[:120],
+                       'note':i.get('note',{}).get('S','')[:500]} for i in r['Items']],bool(r.get('LastEvaluatedKey'))
+
+          def handler(event,context):
+              path=event.get('rawPath','')
+              if not SAMPLE and path in ('/.well-known/oauth-protected-resource/mcp','/.well-known/oauth-protected-resource'):
+                  return response(200,{'resource':URL,'authorization_servers':[os.environ['ISSUER']],
+                                       'scopes_supported':[SCOPE],'bearer_methods_supported':['header']})
+              if path!='/mcp': return response(404,{})
+              h={k.lower():v for k,v in event.get('headers',{}).items()}
+              if 'origin' in h and h['origin']!='https://'+urlsplit(URL).netloc:
+                  return response(403,{'error':'untrusted_origin'})
+              if event.get('requestContext',{}).get('http',{}).get('method')!='POST':
+                  return response(405,{},allow='POST')
+              if not SAMPLE:
+                  c=event.get('requestContext',{}).get('authorizer',{}).get('jwt',{}).get('claims',{})
+                  if not (c.get('token_use')=='access' and c.get('client_id') and
+                          c['client_id'] in (os.environ['CLIENT1'],os.environ['CLIENT2']) and
+                          c.get('aud')==URL and SCOPE in c.get('scope','').split()):
+                      return response(403,{'error':'insufficient_scope'})
+              if h.get('content-type','').split(';')[0].strip().lower()!='application/json':
+                  return response(415,{})
+              if len(event.get('body') or '')>65536: return response(413,{})
+              rid=None
+              def err(n,t):return response(200,{'jsonrpc':'2.0','id':rid,'error':{'code':n,'message':t}})
+              try:
+                  raw=event.get('body') or ''
+                  req=json.loads(base64.b64decode(raw) if event.get('isBase64Encoded') else raw)
+              except (ValueError,RecursionError):return err(-32700,'Parse error')
+              if not isinstance(req,dict) or req.get('jsonrpc')!='2.0':return err(-32600,'Invalid Request')
+              if 'id' not in req or 'result' in req or 'error' in req:return response(202)
+              rid=req['id']
+              method=req.get('method')
+              args=req.get('params',{})
+              if not isinstance(args,dict):return err(-32602,'Invalid parameters')
+              if method=='initialize':
+                  version=args.get('protocolVersion')
+                  result={'protocolVersion':version if version in ('2025-03-26','2025-06-18','2025-11-25') else '2025-11-25',
+                          'capabilities':{'tools':{},'resources':{}},'serverInfo':{'name':'relay','version':'0.1.0'}}
+              elif method=='ping':result={}
+              elif method=='tools/list':result={'tools':[TOOL]}
+              elif method=='resources/list':result={'resources':[{'uri':URI,'name':'Relay Inbox','mimeType':MIME}]}
+              elif method=='resources/templates/list':result={'resourceTemplates':[]}
+              elif method=='resources/read':
+                  if args.get('uri')!=URI:return err(-32002,'Resource not found')
+                  result={'contents':[{'uri':URI,'mimeType':MIME,'text':UI}]}
+              elif method=='tools/call':
+                  if args.get('name')!='relay_inbox' or args.get('arguments',{})!={}:return err(-32602,'Unknown tool or arguments')
+                  try:items,more=inbox()
+                  except Exception:return err(-32603,'Inbox unavailable')
+                  label='サンプル' if SAMPLE else 'チーム'
+                  desc=label+'の確認待ち '+str(len(items))+'件'+('（続きあり）' if more else '')
+                  result={'content':[{'type':'text','text':desc+''.join(chr(10)+i['id']+' '+i['title'] for i in items)}],
+                          'structuredContent':{'items':items,'more':more,'sample':SAMPLE}}
+              else:return err(-32601,'Method not found')
+              return response(200,{'jsonrpc':'2.0','id':rid,'result':result})
+  Integration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref Api
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt Handler.Arn
+      PayloadFormatVersion: '2.0'
+      TimeoutInMillis: 15000
+  InvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Handler
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Api}/*/*/*'
+  Mcp:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: 'POST /mcp'
+      Target: !Sub 'integrations/${Integration}'
+      AuthorizationType: !If [Team, JWT, NONE]
+      AuthorizerId: !If [Team, !Ref Authorizer, !Ref AWS::NoValue]
+      AuthorizationScopes: !If [Team, [relay/inbox.read], !Ref AWS::NoValue]
+  NoStream:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: 'GET /mcp'
+      Target: !Sub 'integrations/${Integration}'
+  Metadata:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: Team
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: 'GET /.well-known/oauth-protected-resource/mcp'
+      Target: !Sub 'integrations/${Integration}'
+  RootMetadata:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: Team
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: 'GET /.well-known/oauth-protected-resource'
+      Target: !Sub 'integrations/${Integration}'
+  Live:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref Api
+      StageName: '$default'
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 10
+        ThrottlingRateLimit: 5
+Outputs:
+  McpUrl:
+    Value: !Sub '${Api.ApiEndpoint}/mcp'
+  Mode:
+    Value: !Ref AccessMode
+  UserPoolId:
+    Condition: Team
+    Value: !Ref Pool
+  Issuer:
+    Condition: Team
+    Value: !GetAtt Pool.ProviderURL
+  InboxTable:
+    Condition: Team
+    Value: !Ref Items
+  FirstClientId:
+    Condition: AddFirst
+    Value: !Ref FirstClient
+  SecondClientId:
+    Condition: AddSecond
+    Value: !Ref SecondClient
