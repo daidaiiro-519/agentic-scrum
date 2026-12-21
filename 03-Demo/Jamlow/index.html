@@ -89,7 +89,24 @@ body:has(dialog[open]){overflow:hidden}
 #editor .memoBox small{font-size:13px;color:#42605d}
 #editor .memoBox #onlyNote{margin-top:12px}
 @media(max-width:560px){#editor .memoBox{padding:13px}#editor .foot .actions{gap:5px}#editor .foot button{padding:9px 10px;font-size:13px}}
-</style><style>
+#tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tools button{display:flex;align-items:center;gap:6px;padding:6px 11px;font-size:14px}
+.detail .note button{margin-top:12px;padding:7px 13px;font-size:14px;color:#773812;background:white;border-color:#bd8a61}
+.detail .note button:hover{background:#fffaf1;border-color:#904717}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.pair.vertical{grid-template-columns:1fr}.pair>*{border:1px solid #9db4ae;padding:13px;text-align:left;border-radius:12px;line-height:1.55}.pair small,.adopt small{display:block;margin-top:3px;font-size:14px;color:#405856;font-weight:400}.pair button[aria-pressed=true],.pair button[aria-pressed=true]:hover{background:#e3f3ed;box-shadow:inset 0 0 0 1px #076052;color:#054c43;border-color:#076052}
+#live{background:white;border:1px solid #ccded7;border-radius:12px}
+#live .paper{padding:18px 20px;font-size:14px}#live .paper .line{padding:9px 0;font-size:14px}#live h2{font-size:16px}#live .spot{border-radius:10px;outline-width:2px}#live .paper .scene{padding:12px;margin:16px 0}#live .scene svg{width:50px}#live .paper .spot:not(.ac,.scene,.note,.event){padding:12px}
+.adopt{margin-top:14px}.adopt>div{flex:1;min-width:175px}.adopt b{color:#885020}
+.idea,.extra{background:#f4f8f6;border:1px solid #d7e4de;border-radius:12px;padding:14px 16px;margin-top:16px}
+.idea summary,.extra summary{font-size:15px}
+.detail form{border-top:1px solid #d5e2dc;margin-top:12px;padding-top:12px}
+.detail form label{font-size:14px;display:block;color:#23514b}
+.detail form textarea{font:inherit;font-size:15px;color:#173335;line-height:1.65;width:100%;margin:6px 0 12px;padding:10px 12px;background:white}
+.detail .event p,#past .event p{white-space:pre-wrap;overflow-wrap:anywhere}
+.detail form button{font-size:14px}#notice{display:block;margin-top:10px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+#past{width:min(540px,94vw);padding:22px;max-height:80vh}#past h2{margin:20px 0 12px}
+.cond{margin-bottom:16px}.detail .ac{padding:14px 16px}.detail .ac summary{overflow-wrap:anywhere}
+@media(max-width:580px){.pair{grid-template-columns:1fr}#tabs button{font-size:13px}.adopt button{width:100%}.idea,.extra{padding:12px}.detail .ac .line{grid-template-columns:1fr;gap:5px}#live .paper{padding:13px}.mount{padding:9px}#heading h1{font-size:18px}.tools{margin-left:auto}}
+#heading{scroll-margin-top:82px}.pair button:focus:not(:focus-visible){outline:0}</style><style>
 .board{background:#fff0d8}.headline{position:relative}.board .goal{font-size:clamp(20px,2.6vw,30px);letter-spacing:.02em}.caption{letter-spacing:.1em}.heroart{position:absolute;width:100%;height:100%;inset:0}.frame{border:1px solid #cbded6;background:white;padding:15px;border-radius:12px;margin-top:12px}.frame h3{margin:6px 0}.frame p{font-size:15px}.frame .line{grid-template-columns:92px 1fr}.frame .scene{margin:8px 0}.frame .scene svg{width:50px}.frame .scene p{font-size:14px}.frame .note{padding:10px 14px}.frame .note p{margin:0}.mini{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}.mini span{padding:10px;background:#edf6f1;border-radius:8px;flex:1;min-width:102px}.mini.column{display:grid}.mini span small{display:block}.event{border-left:3px solid #7aafa3;margin:12px 0;padding:4px 0 4px 14px;overflow-wrap:anywhere}.event p{white-space:pre-wrap}.event small{display:block}.actionbar{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}.actionbar button{flex:1;white-space:nowrap}.detail h2{margin:12px 0}#editor{width:min(860px,96vw)}#editor .choices button small{display:block;margin:7px 0 0;font-size:14px}#editor .trial .frame{color:var(--g)}#editor .sim{margin-top:8px}.leftcopy{font-size:14px;color:#49615b}.frame summary{padding:8px}.frame textarea{margin:6px 0}#editor .choices button strong{display:block}.labelrow{display:flex;justify-content:space-between;align-items:center;gap:8px}.detail .actions{margin-top:14px}.comparebox{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.comparebox>div{min-width:0}.comparebox .frame .scene svg{display:none}.comparebox .frame .line{display:block}.comparebox .frame .line b{display:block}.comparebox .frame{padding:10px}.comparebox .frame .scene{padding:10px}.stacked{grid-template-columns:1fr!important}
 @media(max-width:750px){.heroart{top:auto;height:85px}.board{height:118px}.board .goal{font-size:18px}.comparebox{grid-template-columns:1fr}.frame .line{grid-template-columns:1fr}.actionbar button{white-space:normal}.detail h2{font-size:19px}}
 
@@ -115,21 +132,43 @@ body:has(dialog[open]){overflow:hidden}
 
 [hidden]{display:none!important}.homebar{position:sticky;top:0;background:#f6f7f3f7;z-index:5;padding:11px 0}.homebar #switcher{gap:2px}.homebar #switcher button{padding:7px 19px}#hostbar{scroll-margin-top:76px}.assist{display:flex;gap:12px;align-items:center;padding:11px 16px;background:white;border:1px solid #d1e0d9;border-radius:14px;margin-top:14px}.assist>div:nth-child(2){flex:1}.assist b{color:var(--g);font-size:14px}.assist p{font-size:15px}.assist button{flex:none}.workspace{margin-top:12px}.assist .avatar,.ai .avatar{height:33px;width:33px;font-size:21px}.assist.trying{background:#fff2de;border-color:#e7cba7}.assist.trying b{color:#793e1c}.backchat{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}.chatfocus #convo{max-width:790px;margin:18px auto}.chatfocus .board{height:100px}.chatfocus .goal{font-size:21px}.me{margin:17px 0 18px auto;max-width:86%;background:#e0eee7;border-radius:17px 17px 4px 17px;padding:10px 16px;white-space:pre-wrap;overflow-wrap:anywhere;width:fit-content}.ai{display:grid;grid-template-columns:34px minmax(0,1fr);gap:11px;margin:14px 0;scroll-margin-top:90px}.ai .who{color:#0c5449;font-size:14px;font-weight:700;margin-bottom:5px}.bubble{padding:15px 18px;background:white;border:1px solid #cdded6;border-radius:16px;margin-top:12px;box-shadow:0 4px 15px #19373005}.bubble .options{margin:9px 0}.bubble .scene{margin:10px 0}.bubble h3{margin:8px 0}.bubble .line{font-size:15px}.bubble .note{margin:9px 0}.bubble .actions,.ai .actions{justify-content:flex-start;gap:8px;margin-top:12px}.bubble .actions button{flex:initial}.promptline{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.promptline button{border-radius:20px;padding:8px 13px}.contextline{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between;padding-bottom:9px;border-bottom:1px solid var(--line)}.markchange{border-left:4px solid #a04c1e;padding-left:14px;margin:10px 0}.snapshot{border-radius:12px;padding:10px 14px;background:#f4f7f4}.snapshot .scene{background:#e0f0e9}.snapshot .scene svg{width:54px}.snapshot .note{padding:10px}.snapshot .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.snapshot .opts button{padding:12px;text-align:left}.snapshot details{padding:10px;border-bottom:1px solid #d2ded6}.snapshot .input{margin:5px 0}.snapshot p{font-size:15px}.bubble .tag{font-size:13px}.bubble .labelrow{gap:8px;flex-wrap:wrap}.write{margin-top:14px}.write textarea{font-size:15px}.subtle{font-size:14px;color:#48635e}.chatfocus .contextline .link{font-weight:600}.ai .actions .link{padding:6px}.focusq{outline:2px solid #b66023;outline-offset:2px}.detail #views{margin-top:12px}.bubble .options button{font-size:14px;padding:7px 13px}.ai p.long{white-space:pre-wrap;overflow-wrap:anywhere}.ai .choices button small{display:block}.homebar .seg button[aria-pressed=true]{background:white;color:#07594f}
 @media(max-width:740px){.homebar{gap:4px}.homebar #switcher button{font-size:13px;padding:6px 11px}#switcher{width:auto}.homebar #inbox{font-size:0;gap:3px}.homebar #inbox span{font-size:12px}.assist{flex-wrap:wrap;padding:11px}.assist .avatar{display:none}.assist>div:nth-child(2){flex-basis:100%}.assist p{font-size:14px}.assist button{padding:6px 12px}.ai{grid-template-columns:1fr;gap:0}.ai .avatar{display:none}.bubble{padding:12px}.ai .actions button{font-size:13px;padding:8px}.chatfocus .board{height:117px}.chatfocus .goal{font-size:17px}.snapshot .opts{grid-template-columns:1fr}.snapshot{padding:9px}.contextline b{font-size:14px}.promptline button{font-size:13px}.me{max-width:94%}}
+
+.homebar{position:static;background:#f6f7f3}
+@media(min-width:921px){.workspace{align-items:start;border:none;box-shadow:none;background:transparent;gap:16px;grid-template-columns:34% minmax(0,1fr)}
+.workspace aside,.workspace .detail{border:1px solid var(--line);border-radius:17px;box-shadow:0 4px 18px #16383107}
+.workspace aside{position:sticky;top:12px;background:#f4f7f5}
+.workspace .detail{background:white;min-width:0}
+@media(max-height:765px){.workspace aside{position:static}}}
+#zoom{background:white;color:#06584f;border:1px solid #48847a;font-size:14px;padding:7px 11px}
+#zoom:hover{background:#e1f3ed}.mountbar{gap:8px;flex-wrap:wrap}
+.idea button:disabled,.idea button:disabled:hover{opacity:1;color:#526560;background:#e6ece9;border-color:#c3cec9;cursor:default}
+.suggest{margin-top:18px;border-radius:14px;padding:18px;background:#fff4e2;color:#60351d}
+.suggest .row>b{color:#8c410f}.suggest h3{font-size:17px;margin:11px 0 4px;color:#432f23}
+.suggest p{margin-bottom:10px}.suggest .line{border-color:#e9d9bf;color:#293f3b}
+.suggest .decide{justify-content:flex-end;margin-top:15px}.receipt{margin-top:14px;color:#07594f}
+#viewer .stagehead .options{display:flex;flex-wrap:wrap}
+#viewer .stagehead .options button[aria-pressed=true]{background:#07594f;color:white}
+#viewer .stagebody{margin-bottom:18px}
+#viewer .ac{padding:15px 17px}
+#viewer .spot:not(.scene,.note,.ac,.event){padding:14px;margin:12px 0}
+#viewer .stagehead button.exit{background:white;color:#07594f;border-color:#07594f}
+#viewer .stagehead button.exit:hover,#viewer .stagehead .options button[aria-pressed=false]:hover{background:#d6e8e1;color:#064b43}
+@media(max-width:540px){#zoom{font-size:12px}.suggest .line{grid-template-columns:1fr;gap:3px}.suggest{padding:13px}}
 </style><main><header class=homebar><span class=logo>Jamlow<i>.</i></span><button id=inbox onclick="openMail()" aria-label="改善提案を開く"></button></header>
 <div class=board><svg class=heroart aria-hidden=true viewBox="0 0 1080 140" preserveAspectRatio="none"><path fill="#f9ce87" d="M0 92Q108 35 243 109T550 143Q680 95 825 111T1080 61V140H0Z"/><path fill="#a4cdb3" d="M0 64Q160 130 360 126T780 129Q895 112 1080 78V140H0Z"/><path fill="#255c50" d="M0 103Q125 87 310 140H0ZM810 140Q1033 74 1080 102V140Z"/>
 <g transform="translate(62 26) rotate(-7 70 50)"><rect width="122" height="77" rx="15" fill="#12594e"/><path d="M34 70L10 94V67" fill="#12594e"/><path stroke="#fff4d7" stroke-width="7" stroke-linecap="round" d="M22 25H98M22 42H70"/></g><g transform="translate(153 49) rotate(8)"><rect width="83" height="58" rx="13" fill="#bc4d26"/><path fill="#bc4d26" d="M49 49L78 74V46"/><path stroke="#fff" stroke-width="9" stroke-linecap="round" d="M23 29h.1M42 29h.1M61 29h.1"/></g>
 <g transform="translate(864 28) rotate(-5 70 40)"><rect width="138" height="91" rx="10" fill="#174c46"/><rect x="8" y="9" width="122" height="74" rx="6" fill="#fffaf1"/><rect x="16" y="17" width="40" height="58" rx="4" fill="#b9d9c7"/><path stroke="#206153" stroke-width="6" d="M65 27h55M65 41h40"/><rect x="65" y="56" width="31" height="12" rx="6" fill="#c04f24"/></g><path d="M963 95l55-78 14 11-55 78-18 10z" fill="#c44921"/><g fill="#e49736"><path id="spark" d="M0-16Q0 0 15 0Q0 0 0 16Q0 0-15 0Q0 0 0-16"/><use href="#spark" x="247" y="35"/><use href="#spark" x="836" y="48"/></g></svg>
 <div class=headline><span class=caption>Jamlow の原点</span><p class=goal>もっと、プロダクトの話をしよう。</p></div></div><div class=workspace><aside><h3>プロダクトバックログ</h3><details id=select><summary></summary><div></div></details><div id=list></div><div class=row id=sort></div></aside><section class=detail><div class=row id=heading></div><nav id=tabs></nav><div id=content></div><div id=views></div></section></div><footer><span>操作はこの試作品内だけに反映されます。再読み込みで初期状態に戻ります。</span><button class=link onclick="location.reload()">初期状態に戻す</button></footer></main>
-<div id=arrival hidden></div><dialog id=letters aria-label="Jamlow からの改善提案"></dialog><dialog id=viewer aria-label="完成イメージ"></dialog><dialog id=editor></dialog><script>
+<div id=arrival hidden></div><dialog id=letters aria-label="Jamlow からの改善提案"></dialog><dialog id=viewer aria-label="完成イメージ"></dialog><dialog id=past aria-label="履歴"></dialog><script>
 const $=id=>document.getElementById(id)
 const items=[
-['項目の価値をひと目でつかむ','初めて読んでも、誰の何が変わるか知りたい。','久しぶりにバックログを開いたとき','リファインメントを重ねたのに、何を作るのか分からず、過去の会話を読み返している。','読み返す時間を減らし、次に考えたい問いから話を再開できる。','概要の最初に何があると、続きを考えやすい？','概要の冒頭に利用場面か未決の問いを置く。','価値・作る範囲・未決の問いを区別する。','情報を増やしても、項目の内容が頭に入りにくかった。',['利用場面から読む','まず誰が困っているかを知る。'],['問いから読む','前回の続きから考え始める。'],'一覧から別の項目を開く','同じ情報を読めて、最初に目に入る内容だけが変わる。'],
-['解決案を見比べて選ぶ','試した結果と選ぶ方針を結びつけたい。','リファインメントで案を比べるとき','見本で案を試した後、別の場所でもう一度選ぶと、どちらが反映されるか迷う。','選択と反映の関係が分かり、安心して別案を試せる。','違いを見つけやすいのは、横並び？ それとも縦並び？','案を一度だけ選び、反映前に変更内容を見せる。','試すだけで方針を確定しない。','以前の見本では左右に別々の選択があり、関係が分かりにくかった。',['横に並べる','短い案の差を見比べやすい。狭い画面では縦に並べる。'],['縦に並べる','一案に使える幅が広く、長い説明を読みやすい。'],'案を選んでから保留する','今の方針も履歴も変わらない。'],
+['項目の価値をひと目でつかむ','初めて読んでも、誰の何が変わるか知りたい。','久しぶりにバックログを開いたとき','何度も話し合ったのに、何を作るのか分からず、過去の会話を読み返している。','読み返す時間を減らし、次に考えたい問いから話を再開できる。','概要の最初に何があると、続きを考えやすい？','概要の冒頭に利用場面か未決の問いを置く。','価値・作る範囲・未決の問いを区別する。','情報を増やしても、項目の内容が頭に入りにくかった。',['利用場面から読む','まず誰が困っているかを知る。'],['問いから読む','前回の続きから考え始める。'],'一覧から別の項目を開く','同じ情報を読めて、最初に目に入る内容だけが変わる。'],
+['解決案を見比べて選ぶ','試した結果と選ぶ方針を結びつけたい。','2つの案を比べるとき','見本で案を試した後、別の場所でもう一度選ぶと、どちらが反映されるか迷う。','選択と反映の関係が分かり、安心して別案を試せる。','違いを見つけやすいのは、横並び？ それとも縦並び？','案を一度だけ選び、反映前に変更内容を見せる。','試すだけで方針を確定しない。','以前の見本では左右に別々の選択があり、関係が分かりにくかった。',['横に並べる','短い案の差を見比べやすい。狭い画面では縦に並べる。'],['縦に並べる','一案に使える幅が広く、長い説明を読みやすい。'],'別の案を試し、反映せずに概要を開く','今の方針も履歴も変わらない。'],
 ['選択肢にない案を残す','自分のアイデアからも話を広げたい。','どの案にも決めきれないとき','二択を見て別の方法を思いついた。今の案を選ばずに、その考えだけ残したい。','提示された案に縛られず、次に検討する発想を残せる。','自由入力を初めから見せる？ 必要なときに開く？','方針の選択と独立して、気づきだけを残せるようにする。','メモを決定事項や受け入れ条件に自動で加えない。','二択に加えて、自分の要望も入れたいという話が出た。',['入力欄を常に表示','案を見た瞬間に書き始められる。'],['必要なときに開く','案を読む間は、入力欄を小さく畳める。'],'案を選ばずにメモだけを残す','未検討のメモが概要と履歴に残り、方針は変わらない。'],
 ['受け入れ条件を具体例で読む','何ができれば受け入れられるか知りたい。','実装に入る前に確認するとき','短い箇条書きだけでは、どんな状況で何が起きればよいのか解釈が分かれる。','同じ例をもとに、期待する動きと例外を確認できる。','最初に例を見せる？ 条件の一覧を見せる？','前提、操作や変化、期待する結果を一つの例にまとめる。','条件の案とテストの実施結果を区別する。','受け入れ条件の案が具体的に何を意味するのか、読み取りにくかった。',['最初の例を開く','ひとつの動きをすぐに読める。'],['見出しを先に並べる','全体を見てから気になる条件を開ける。'],'条件を一つ開く','前提と操作、期待する結果が一緒に読める。'],
 ['決めた理由をたどる','以前の会話を探さずに判断の経緯を知りたい。','方針を見直したくなったとき','以前あった欄が消えている。意図して外したのか、表示の不具合なのか分からない。','過去の判断を踏まえて、何を変えるか考え直せる。','履歴を読むとき、最初に知りたいのは結論？ きっかけ？','対話で出た課題と試作で選んだ方針を区別して並べる。','選んでいない案を合意として扱わない。','「どうやって価値を確かめる？」は次の行動が分かりにくく、試しに外した。',['新しい順','直近の変更から振り返る。'],['古い順','きっかけから順にたどる。'],'方針を変更して履歴を開く','変更前の判断もたどれて、メモと選択を区別できる。']]
 
-let order=[0,1,2,3,4],current=0,tab=0,mode=2,picks=[0,0,0,0,0],historyList=items.map(()=>[]),draft=-1,memos=items.map(()=>''),showBoth=false,tryPick=0
+let order=[0,1,2,3,4],current=0,tab=0,mode=2,picks=[0,0,1,0,0],historyList=items.map(()=>[]),draft=-1,memos=items.map(()=>''),showBoth=false,tryPick=0
 const icons=['<rect x="8" y="6" width="26" height="31" rx="3"/><path d="M15 15h13M15 22h13M15 29h7"/>','<rect x="4" y="9" width="14" height="24" rx="3"/><rect x="24" y="9" width="14" height="24" rx="3"/><path d="M9 16h4M29 16h4"/>','<path d="M6 35l3-10L30 4l8 8L17 33zM25 10l7 7"/>','<rect x="5" y="6" width="32" height="30" rx="5"/><path d="M12 21l6 6 12-13"/>','<path d="M6 17a16 16 0 1 1 2 14M5 7v11h10M21 12v10l7 4"/>']
 const pics=icons.map((d,i)=>'<svg viewBox="0 0 54 46" aria-hidden="true"><rect width="54" height="46" fill="'+['#f8e1b8','#cdebe2','#f8d9cb','#d5e6f6','#ffe6b0'][i]+'"/><g transform="translate(8 4)scale(.9)" fill="none" stroke="#14504a" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">'+d+'</g></svg>')
 const scene=(i,t,p)=>'<div class=scene>'+pics[i]+'<div><b>'+t+'</b><p>'+p+'</p></div></div>'
@@ -137,8 +176,8 @@ const note=(t,p)=>'<div class=note><b>'+t+'</b><p>'+p+'</p></div>'
 const line=(a,b)=>'<div class=line><b>'+a+'</b><span>'+b+'</span></div>'
 const button=(label,fn,active)=>'<button onclick="'+fn+'" aria-pressed="'+active+'">'+label+'</button>'
 function esc(t){let e=document.createElement('span');e.textContent=t;return e.innerHTML}
-function pick(i){active=false;current=i;tab=0;showBoth=false;tryPick=picks[i];render()}
-function move(d){active=false;let p=order.indexOf(current);order.splice(p,1);order.splice(p+d,0,current);render()}
+function pick(i){current=i;tab=0;showBoth=false;tryPick=picks[i];render()}
+function move(d){let p=order.indexOf(current);order.splice(p,1);order.splice(p+d,0,current);render()}
 function render(){document.querySelectorAll('.detail>.guidebar,.detail>.finish').forEach(n=>n.remove());document.querySelector('.workspace').classList.remove('viewmode');
 let a=items[current],pos=order.indexOf(current)
 document.querySelector('.workspace').classList.toggle('compare',mode===1)
@@ -146,111 +185,100 @@ $('list').innerHTML=order.map((i,k)=>'<button class=item aria-pressed="'+(i===cu
 $('select').open=false;$('select').firstElementChild.textContent='0'+(pos+1)+'　'+a[0];$('select').lastElementChild.innerHTML=order.map((i,k)=>button('0'+(k+1)+'　'+items[i][0],'pick('+i+')',current===i)).join('')
 $('sort').innerHTML='<small>選択中の順番を変更</small><button onclick="move(-1)" '+(!pos?'disabled':'')+'>↑ 上へ</button><button onclick="move(1)" '+(pos===4?'disabled':'')+'>↓ 下へ</button>'
 
-$('heading').innerHTML='<h1>'+a[0]+'</h1><small>JL-0'+(current+1)+'　<span class=tag>検討中</span></small>'
-$('tabs').innerHTML=['概要','完成イメージ','受け入れ条件','検討と決定の履歴'].map((n,i)=>button(n,'go('+i+')',tab===i)).join('')
-let h=historyList[current],p=picks[current]
-if(tab===1){showPreview(p);return}
-$('content').innerHTML='<article><div class=labelrow><span class="tag green">'+(h.some(x=>x.plan)?'試作に反映済み':'最初の案')+'</span><small>この画面で試せます</small></div>'+[overview,overview,criteria,log][tab]()+'<div class=actionbar><button class=primary onclick="edit()">リファインメントする</button></div></article>'
+$('heading').innerHTML='<h1>'+a[0]+'</h1><div class="row tools"><small>JL-0'+(current+1)+'</small><button onclick="timeline()"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l4 2"/></svg>履歴</button></div>'
+$('tabs').innerHTML=['概要','完成イメージ','受け入れ条件'].map((n,i)=>button(n,'go('+i+')',tab===i)).join('')
+let p=picks[current],t=trials[current]
+$('content').innerHTML='<article>'+(tab===0?overview(p,true):tab===1?preview(t):conditions(p))+'</article>'
+if(tab===1)$('live').append(buildPaper(t))
 $('views').replaceChildren()
 }
-function go(i){if(active&&i!==1)active=false;tab=i;render()}
-function overview(){
-let a=items[current],q=note('もう少し考えたいこと',a[5])
-return '<h2>'+a[1]+'</h2>'+(picks[0]?q:'')+scene(current,a[2],a[3])+line('届けたい価値',a[4])+line('今回作るもの',a[6])+line('守ること',a[7])+(!picks[0]?q:'')+historyList[current].filter(x=>!x.plan).map(x=>note('気づき・アイデア　·　未検討',esc(x.text))).join('')
+const trials=picks.slice(),examples=items.map(()=>[]),writing={},fields=['前提','操作・変化','期待する結果']
+function go(i){tab=i;render();if($('heading').getBoundingClientRect().top<73)$('heading').scrollIntoView({block:"start"})}
+function timeline(){
+let d=$('past')
+d.innerHTML='<div class=row><b>JL-0'+(current+1)+'　'+items[current][0]+'</b><button onclick="$(\'past\').close()">閉じる ×</button></div>'+log()
+d.showModal()
 }
-function checks(p){let a=items[current];return [['表示案　·　'+a[9+p][0],'この案を選んでいる。','「試作に反映する」を押す。',['全項目の概要で、'+(p?'未決の問い':'利用場面')+'が最初に来る。','各項目の比較案を'+(p?'縦に並べる。':'横に並べ、狭い画面では縦に並べる。'),'各項目のメモ欄は'+(p?'開くまで畳まれている。':'最初から入力できる。'),'各項目の受け入れ条件は'+(p?'見出しだけが表示される。':'最初の例が開いている。'),'各項目の履歴は'+(p?'古い順':'新しい順')+'に並ぶ。'][current]],[['項目を切り替えても同じ順序で読める','保留した案は反映されない','メモだけを残せる','期待する結果を確認できる','以前の判断をたどれる'][current],a[2],a[11],a[12]]]}
-function criteria(p=picks[current]){return '<h2>受け入れ条件の案</h2>'+checks(p).map(([t,x,y,z],i)=>'<details class=ac '+(!picks[3]&&!i?'open':'')+'><summary>0'+(i+1)+'　'+t+'</summary>'+line('前提',x)+line('操作',y)+line('期待する結果',z)+'</details>').join('')+'<small>この試作の動作例です。正式な仕様は未決です。</small>'}
-function log(){let list=[{title:'これまでの対話から',text:items[current][8]},...historyList[current]];return '<h2>検討の経緯</h2>'+(picks[4]?list:list.reverse()).map(x=>'<div class=event><small>'+x.title+'</small><p>'+esc(x.text)+'</p></div>').join('')}
+function ideas(){
+let a=items[current],key=current+'-'+(tab?trials[current]+1:0),target=tab?a[9+trials[current]][0]:a[5]
+return '<details class=idea '+(!picks[2]||writing[key]?'open':'')+'><summary>気づき・別のアイデア</summary><form onsubmit="recordIdea(event,\''+key+'\')"><label for=thought>JL-0'+(current+1)+'　／　'+target+'</label><textarea id=thought rows=2 placeholder="この項目に残したいこと" oninput="writing[\''+key+'\']=this.value;this.form.querySelector(\'button:last-child\').disabled=!this.value.trim()">'+esc(writing[key]||'')+'</textarea><div class=row><button type=button class=link onclick="copyIdea(this)">相談文をコピー</button><button '+((writing[key]||'').trim()?'':'disabled')+'>メモを残す</button></div><small id=notice role=status>メモは未検討のまま残ります。チャットへの自動送信はありません。</small></form></details>'+historyList[current].filter(x=>x.memo).map(x=>'<div class=event><small>'+esc(x.title)+'</small><p>'+esc(x.text)+'</p></div>').join('')
+}
+function recordIdea(e,key){
+e.preventDefault();let v=$('thought').value.trim()
+if(!v){$('thought').focus();return}
+historyList[current].push({memo:true,title:'未検討のメモ　／　'+(tab?items[current][9+trials[current]][0]:'概要'),text:v})
+delete writing[key];render();document.querySelector('.detail .event:last-child')?.scrollIntoView({block:'nearest'})
+}
+async function copyIdea(b){
+let a=items[current],v='JL-0'+(current+1)+'「'+a[0]+'」について相談です。\n'+a[5]+(tab?'\n検討中の案　'+a[9+trials[current]][0]:'')+'\n'+$('thought').value.trim()+'\n方針を決める前に、一緒に考えてください。'
+try{await navigator.clipboard.writeText(v);b.textContent='コピーしました'}catch{$('notice').textContent=v}
+}
+function overview(p,real=false){
+let a=items[current],q='<div class=note><b>もう少し考えたいこと</b><p>'+a[5]+'</p>'+(real?'<button onclick="go(1)">案を見比べる →</button>':'')+'</div>'
+let plan=historyList[current].some(x=>x.plan)
+return '<h2>'+a[1]+'</h2>'+(p?q:'')+scene(current,a[2],a[3])+line('届けたい価値',a[4])+line('今回作るもの',a[6])+line('守ること',a[7])+(real?line(plan?'反映した案':'現在の案',a[9+picks[current]][0]):'')+(!p?q:'')+(real?ideas():'')
+}
+function preview(p){
+let a=items[current],active=picks[current]===p
+return '<h2>'+a[5]+'</h2><div class="pair '+(picks[1]?'vertical':'')+'">'+[0,1].map(k=>button('<b>'+(p===k?'✓　':'')+a[9+k][0]+'</b><small>'+a[9+k][1]+'</small>','testPlan('+k+')',k===p)).join('')+'</div><div class=mount><div class=mountbar><span class=key>変更箇所</span><button id=zoom onclick="enlarge()">完成イメージだけを開く ↗</button></div><div id=live></div></div><div class="row adopt" role=status>'+(active?'<span class="tag green">現在の案</span><small>もう一方の案も試せます。</small>':'<div><b>試しています</b><small>現在の案は「'+a[9+picks[current]][0]+'」です。反映すると5件共通の表示が変わります。</small></div><button class=primary onclick="adopt()">この案を試作に反映</button>')+'</div>'+ideas()
+}
+function testPlan(k){let byKey=document.activeElement.matches('.pair button:focus-visible');trials[current]=k;render();if(byKey)document.querySelectorAll('.pair button')[k].focus({preventScroll:true})}
+function adopt(){let a=items[current],p=trials[current];historyList[current].push({plan:true,title:'表示を変更',text:a[9+picks[current]][0]+' → '+a[9+p][0]});picks[current]=p;render();document.querySelector('.adopt').scrollIntoView({block:'nearest'})}
+const boundary=[
+['初めて読む人も、問いの背景をたどれる？','問いから読み始めても、誰が何に困っているかが同じ画面にあれば、過去の会話を探さずに済みます。','問いの背景を確認できる','初めてこの項目を開いた。','概要の問いと利用場面を読む。','同じ概要の中で、問いと、その問いが生まれた利用場面の両方を読める。'],
+['画面が狭くなると、選んだ案はどうなる？','表示幅が変わっても、選んだ案を見失わないようにしたいです。','表示幅が変わっても選択を保つ','二つ目の案を試している。','ウィンドウを狭めてから広げる。','見本と選択マークが同じ案を指し続ける。'],
+['書きかけで別の項目に移ったら？','要望を別の項目に誤って残すのを防ぎたいです。','下書きが他の項目に混ざらない','概要のメモを書いている。','別の項目に移り、元の概要に戻る。','下書きは元の項目だけに残り、履歴にはまだ記録されない。'],
+['条件を見比べるたびに、前の例が閉じたら？','例外と通常の動きを同時に読めると、矛盾に気づきやすくなります。','二つの例を同時に読める','一つ目の例を開いている。','二つ目の例を開く。','一つ目も開いたままで、結果を見比べられる。'],
+['試しただけの案が、決定に見えない？','試しに見た案と実際に反映した案を区別できるようにしたいです。','試しただけの案を決定に含めない','現在の案が反映されている。','別の案を拡大表示し、反映せずに履歴を開く。','表示を変更したという記録は増えない。']]
+const reviews=items.map(()=>0)
+function conditions(){
+let i=current,p=trials[i],a=items[i],r=boundary[i]
+return '<div class="row cond"><b>'+a[9+p][0]+'</b><span class="tag green">'+(p===picks[i]?'現在の案':'試している案 · 未反映')+'</span></div><h2>この案でできるようにしたいこと</h2><small>AIが提案する受け入れ条件の見本です。実装の確認はこれからです。</small>'+criteria(p)+(reviews[i]?'<div class="row receipt" role=status><b>'+(reviews[i]===1?'条件案に追加しました':'追加の提案を保留中')+'</b><button onclick="review(0)">'+(reviews[i]===1?'追加を取り消す':'提案を見る')+'</button></div>':'<section class=suggest><div class=row><b>もう一つ、気になる場面</b><small>AIの提案例</small></div><h3>'+r[0]+'</h3><p>'+r[1]+'</p>'+line('こんなとき',r[3])+line('操作',r[4])+line('期待する結果',r[5])+'<div class="row decide"><button onclick="review(2)">保留する</button><button class=primary onclick="review(1)">条件案に加える</button></div></section>')
+}
+function review(n){
+let i=current,was=reviews[i],r=boundary[i];reviews[i]=n
+examples[i]=n===1?[r.slice(2)]:[]
+if(n||was===1)historyList[i].push({title:n===1?'条件案に追加':n===2?'追加の提案を保留':'条件案への追加を取り消し',text:r[2]})
+render();if(n===1)document.querySelectorAll('.detail .ac')[2].open=true
+document.querySelector('.receipt,.suggest').scrollIntoView({block:'nearest'})
+}
+function checks(p){
+let a=items[current]
+return [[['読み始める位置が分かる','二つの案を比較できる','思いついた案を残せる','最初に見える情報が分かる','判断の順番をたどれる'][current],
+['久しぶりにバックログを開いた。','二つの案がある。','提示された案とは別の案がある。','確認したい条件が複数ある。','複数の記録がある。'][current],
+['項目の概要を開く。','完成イメージを開く。','概要の問いの下を見る。','受け入れ条件を開く。','項目の右上から履歴を開く。'][current],
+['見出しの直後に'+(p?'未決の問い':'困っている人の利用場面')+'が表示される。','案が'+(p?'縦に並ぶ。':'横に並び、狭い画面では縦に並ぶ。'),'メモ欄が'+(p?'見出しだけ表示され、押すと書き込める。':'開いた状態ですぐに書き込める。'),p?'条件の見出しが並び、読みたい例を開ける。':'一つ目の例が開き、期待する結果まで読める。','記録が'+(p?'古い順':'新しい順')+'に並ぶ。'][current]],
+[['別の項目でも同じ順序で読める','試しただけでは方針が変わらない','メモだけを残せる','期待する結果を確認できる','以前の判断をたどれる'][current],a[2],a[11],a[12]]]
+}
+function enlarge(){
+let d=$('viewer'),a=items[current],p=trials[current]
+d.innerHTML='<div class=stagehead><div class=row><h1>完成イメージ</h1><button class=exit onclick="closeView()">×　元の画面に戻る</button></div><div class=stageinfo>JL-0'+(current+1)+'　'+a[0]+'<span class=key>変更箇所</span></div><div class=options>'+[0,1].map(k=>button(a[9+k][0],'switchView('+k+')',k===p)).join('')+'</div></div><div class=stagebody></div>'
+d.querySelector('.stagebody').append(buildPaper(p));if(!d.open)d.showModal()
+}
+function switchView(k){trials[current]=k;enlarge();$('viewer').querySelectorAll('.options button')[k].focus({preventScroll:true})}
+function closeView(){$('viewer').close();render();$('zoom').focus({preventScroll:true})}
+$('viewer').oncancel=e=>{e.preventDefault();closeView()}
+function criteria(p=picks[current]){return checks(p).concat(examples[current]).map(([t,x,y,z],i)=>'<details class=ac '+(!picks[3]&&!i?'open':'')+'><summary>0'+(i+1)+'　'+t+'</summary>'+line('前提',x)+line('操作',y)+line('期待する結果',z)+'</details>').join('')}
+function log(){let list=[{title:'これまでの対話から',text:items[current][8]},...historyList[current]];return '<h2>履歴</h2>'+(picks[4]?list:list.reverse()).map(x=>'<div class=event><small>'+x.title+'</small><p>'+esc(x.text)+'</p></div>').join('')}
 
-function editorShell(){
-let a=items[current],field='<label for=wish>気づき・別のアイデア</label><textarea id=wish rows=2 placeholder="案を選ばず、メモだけでも残せます"></textarea>'
-return '<div class="row top"><div><label>リファインメント　／　JL-0'+(current+1)+'</label>　<b>'+a[0]+'</b></div><button aria-label="閉じる" onclick="closeLab()">×</button></div><div class=scroll><div class=lab><div class=trial><h2>'+a[5]+'</h2><p>'+a[8]+'</p><div class="choices '+(picks[1]?'stacked':'')+'">'+[0,1].map(i=>button('<strong>'+a[9+i][0]+'</strong><small>'+a[9+i][1]+'</small>','selectDraft('+i+')',false)).join('')+'</div><div id=sample></div></div><div class=right>'+note('別の視点から考える',['初めて読む人と、前回の続きを考える人では、どちらを先に見たいでしょうか？','案が3つ以上になったら、違いがある部分だけを並べてはどうでしょう？','このチャットで生まれた案も、必要なものだけ自分で残せるとどうでしょう？','前回から変わった条件だけを最初に開く方法もありそうです。','結論のそばに理由を添えれば、履歴を開かずに済むかもしれません。'][current])+'<div id=review hidden></div><div class=input>'+(picks[2]?'<details '+(memos[current]?'open':'')+'><summary>別の案を書き留める</summary>'+field+'</details>':field)+'</div></div></div></div><div class=foot><small>案は5件すべてに反映されます。メモはこの項目だけに残ります。</small><div class=actions><button onclick="closeLab()">保留する</button><button id=apply class=primary onclick="applyChoice()"></button></div></div>'
-}
-function edit(initial=-1){draft=initial;$('editor').innerHTML=editorShell()
-let box=$('editor').querySelector('.input');box.classList.add('memoBox')
-$('wish').previousElementSibling.textContent='この項目への要望・アイデア'
-$('wish').placeholder='気づいたことを、そのまま書いてください'
-$('wish').insertAdjacentHTML('beforebegin','<span class=target id=targetItem></span>')
-$('wish').insertAdjacentHTML('afterend','<button id=onlyNote onclick="applyChoice(true)">案を反映せず、メモだけ残す</button><details class=handoff><summary>チャットで相談する文面を見る</summary><div id=payload></div><div class=row><button onclick="copyPlan()">相談文をコピー</button><small role=status id=feedback></small></div></details>')
-$('wish').value=memos[current];$('wish').oninput=sync;update();$('editor').showModal()
-}
-function selectDraft(i){draft=draft===i?-1:i;update()}
-function update(){document.querySelectorAll('.choices button').forEach((b,i)=>b.setAttribute('aria-pressed',draft===i));$('sample').innerHTML='<button class=locate onclick="begin(draft<0?picks[current]:draft)">完成イメージを開く ↗</button>';$('review').hidden=draft<0;$('review').innerHTML=draft<0?'':'<div style="padding:12px 16px">'+criteria(draft)+'</div>';sync()}
-async function copyPlan(){let el=$('payload');try{await navigator.clipboard.writeText(el.textContent);$('feedback').textContent='コピーしました。チャットに貼り付けてください。'}catch{let r=document.createRange();r.selectNodeContents(el);window.getSelection().removeAllRanges();window.getSelection().addRange(r);$('feedback').textContent='選択した相談文をコピーしてください。'}}
-function sync(){let m=memos[current]=$('wish').value;
-let a=items[current];$('targetItem').textContent='JL-0'+(current+1)+'　'+a[0]+(draft>=0?'　／　検討中の案「'+a[9+draft][0]+'」':'');$('onlyNote').hidden=draft<0||!m.trim();$('payload').textContent=['JL-0'+(current+1)+'「'+a[0]+'」について相談です。','論点　'+a[5],draft>=0?'検討中の案　'+a[9+draft][0]+'（'+a[9+draft][1]+'）':'',m.trim()?'要望　'+m.trim():'','まだ方針は決めず、気になる点や別の案を一緒に考えてください。'].filter(Boolean).join('\n');
-$('feedback').textContent='チャットに貼り付けて相談できます。自動送信はありません。';$('apply').disabled=!m.trim()&&draft<0;$('apply').textContent=draft<0?'メモを残す':m.trim()?'案を反映してメモを残す':'試作に反映する'}
-function closeLab(){$('editor').close()}
-function applyChoice(only=false){let context=draft;if(only)draft=-1;let i=current,a=items[i],h=historyList[i],m=memos[i].trim();if(draft<0&&!m)return
-if(draft>=0){let prev=picks[i];picks[i]=draft;h.push({plan:true,title:'試作で選んだ方針',text:(prev!==draft?a[9+prev][0]+' → ':'')+a[9+draft][0]})}
-if(m)h.push({title:'メモ · 未検討',text:(context>=0?'「'+a[9+context][0]+'」について　':'')+m});memos[i]='';closeLab();go(draft<0?3:[0,0,0,2,3][i]);$('views').insertAdjacentHTML('afterbegin','<div class=good role=status>'+(draft<0?'メモを履歴に残しました。':'「'+a[9+draft][0]+'」を試作に反映しました。')+'</div>');$('heading').scrollIntoView({block:'nearest'})}
 
-const paths=['概要　›　見出しのすぐ下','リファインメント　›　解決案の並び','リファインメント　›　気づきの入力欄','受け入れ条件　›　最初の例','検討と決定の履歴　›　先頭の記録']
-let originalTab=0,fromEdit=false,oldDraft=-1,active=false,scratch=''
-function begin(p){
-if(!active){originalTab=tab;fromEdit=$('editor').open;oldDraft=draft;scratch='';active=true}
-tryPick=p;display()
-}
-function finish(use){
-active=false
-if($('viewer').open)$('viewer').close()
-tab=originalTab;render()
-if(fromEdit&&$('editor').open){draft=use?tryPick:oldDraft;update()}
-else if(use||fromEdit)edit(use?tryPick:oldDraft)
-}
-
-function buildPaper(p,mini=false){
-let i=current,a=items[i],lab=i===1||i===2,part=document.createElement('div')
+function buildPaper(p){
+let i=current,a=items[i],part=document.createElement('div')
 part.className='paper'
-part.innerHTML='<div class=trail><b>Jamlow.</b>　/　プロダクトバックログ　/　JL-0'+(i+1)+'</div><h2>'+a[0]+'</h2>'
-if(lab){
-let source=document.createElement('div');source.innerHTML=editorShell()
-let area=source.querySelector('.lab')
-area.querySelector('#sample').remove();area.querySelector('#review').remove()
-area.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'))
-let choices=area.querySelector('.choices'),field=area.querySelector('.input')
-choices.classList.toggle('stacked',i===1?!!p:!!picks[1])
-choices.querySelectorAll('button').forEach((b,k)=>{b.removeAttribute('onclick');b.setAttribute('aria-pressed',k===p);b.onclick=()=>begin(k)})
-if(i===1)choices.classList.add('spot')
-else{field.classList.add('spot');let content='<label>気づき・別のアイデア</label><textarea rows="2" aria-label="試し書き" placeholder="試し書き用 · 保存されません"></textarea>';field.innerHTML=p?'<details><summary>別の案を書き留める</summary>'+content+'</details>':content}
-let ta=field.querySelector('textarea');ta.value=scratch;ta.oninput=()=>scratch=ta.value
-if(mini)ta.value=''
-part.innerHTML+='<div class=subhead>リファインメント</div>';part.append(area)
-}else{
-let prev=picks[i],hist=historyList[i],stub=i===4&&!hist.length
-if(stub)hist.push({title:'表示例 · 新しい記録',text:'「理由を結論のそばに出したい」という案を残した。'})
-picks[i]=p
-part.innerHTML+='<div class=subhead>'+['概要','','','受け入れ条件','検討と決定の履歴'][i]+'</div><article>'+(i===0?overview():i===3?criteria():log())+'</article>'
-if(stub)hist.pop();picks[i]=prev
-let mark=i===0?part.querySelector('article h2').nextElementSibling:part.querySelector(i===3?'.ac':'.event')
-mark.classList.add('spot')
-}
+
+let body
+if(i===0)body=overview(p)
+if(i===1)body='<div class="spot pair '+(p?'vertical':'')+'"><div>利用場面から読む<br><small>誰が困っているかを知る。</small></div><div>問いから読む<br><small>前回の続きから考える。</small></div></div>'
+if(i===2){let field='<textarea rows=2 aria-label="試し書き" placeholder="試し書き用・メモには残りません" oninput="sampleText=this.value">'+esc(sampleText)+'</textarea>';body='<div class=spot>'+(p?'<details><summary>気づき・別のアイデア</summary>'+field+'</details>':'<b>気づき・別のアイデア</b>'+field)+'</div>'}
+if(i===3){body=criteria(p)}
+if(i===4){let list=[{title:'きっかけ',text:a[8]},{title:'表示例 · 次の案',text:'以前の判断と変更理由を一緒に読めるようにしたい。'},...historyList[i]];body=(p?list:list.reverse()).map(x=>'<div class=event><small>'+esc(x.title)+'</small><p>'+esc(x.text)+'</p></div>').join('')}
+part.innerHTML='<div class=trail><b>Jamlow.</b>　/　JL-0'+(i+1)+'　/　'+['概要','完成イメージ','概要','受け入れ条件','履歴'][i]+'</div><article>'+body+'</article>'
+if(i===0){part.querySelector('h2').nextElementSibling.classList.add('spot');}
+if(i===3){part.querySelector('.ac').open=!p;part.querySelector('.ac').classList.add('spot')}
+if(i===4)part.querySelector('.event').classList.add('spot')
 return part
 }
-const descriptions=[
-['項目を開くと、まず困っている場面が目に入ります。初めて読む人も、誰のための変更かをつかめます。','前回残した問いを最初に表示します。久しぶりに開いても、考えたいことから再開できます。'],
-['案と説明を左右に並べます。視線を大きく動かさずに違いを比べられます。狭い画面では縦に並びます。','一つの案に横幅を使います。説明が長くても、案ごとに続けて読めます。'],
-['案の下にいつでも書ける欄があります。どの案も選ばずに、思いついたことだけ残せます。','「別の案を書き留める」を押すと入力欄が開きます。読むときは案の比較に集中できます。'],
-['最初の条件を開いて表示します。前提から期待する結果まで、ひとつの例をすぐに読めます。','まず条件の見出しが並びます。気になるものだけ開いて、具体的な動きを確認できます。'],
-['最近の変更が上に来ます。前回どこまで進んだかを確認してから、理由をさかのぼれます。','最初の困りごとから順に並びます。今の案に至った流れをたどれます。']]
-function showPreview(p){
-let a=items[current],c=$('content')
-$('views').replaceChildren()
-c.innerHTML='<article class=poster><div class=crumb>プロダクトバックログ　›　'+paths[current]+'</div><h2>'+a[9+p][0]+'</h2><p>'+descriptions[current][p]+'</p><div class=mount><div class=mountbar><button class=enlarge onclick="begin('+p+')">拡大して試す ↗</button><span class=key>変更箇所</span></div><div class=thumb inert aria-hidden=true></div></div><div class=actionbar><button class=primary onclick="edit()">リファインメントする</button></div></article>'
-let t=c.querySelector('.thumb'),part=buildPaper(p,true)
-t.append(part)
-}
-function display(){
-let v=$('viewer'),i=current,a=items[i],p=tryPick,lab=i===1||i===2,part=buildPaper(p)
-v.innerHTML='<div class=stagehead><div class=row><h1>完成イメージ</h1><button class=exit onclick="finish(false)">×　'+(fromEdit?'リファインメントに戻る':'元の画面に戻る')+'</button></div><div class=stageinfo><span>JL-0'+(i+1)+'　'+a[0]+'</span><span class=key>変更箇所　'+paths[i]+'</span></div>'+(lab?'':'<div class=options>'+[0,1].map(k=>button(a[9+k][0],'begin('+k+')',k===p)).join('')+'</div>')+'</div><div class=stagebody></div><div class=stageend><small>試すだけでは反映されません</small><button onclick="finish(true)">この案でリファインメントを続ける →</button></div>'
-v.querySelector('.stagebody').append(part)
-if(!v.open)v.showModal()
-let wrap=v.querySelector('.stagebody'),r=part.querySelector('.spot').getBoundingClientRect(),w=wrap.getBoundingClientRect()
-if(r.bottom>w.bottom-12)wrap.scrollTop+=Math.min(r.top-w.top-14,r.bottom-w.bottom+20)
-}
-$('viewer').oncancel=e=>{e.preventDefault();finish(false)}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active&&!$('viewer').open){e.preventDefault();finish(false)}})
-
+let sampleText=''
 const letters=[
 {short:'目的の取り違え',area:'コーディネータの進め方',title:'作り始める前に、何を改善したいか私が確かめます',intro:'イベントソーシングの見本で、私は履歴の再生を見せました。知りたかったのは、対話から何に気づき、私が次にどう変わるかでしたね。その後も、分析する作業をあなたに渡してしまいました。',change:'次の依頼では、過去の発言から目的を一文にまとめ、最初の見本でその目的を試せるようにします。解釈によって作るものが変わるときだけ、先に質問します。',example:'今回なら、最初に「私が対話を振り返り、改善案を持ってくるところを試せるようにします」とお伝えします。履歴の再生は、仕組みを確認したいときに見られれば十分です。',why:'見本を作り直すだけでなく、あなたが目的を説明し直す負担も生じました。件数の多さより、作るもの自体が変わったことを重く見ています。',quotes:[['履歴の見本を見た後','履歴の再生が何の役に立つのか分かりにくい。'],['目的についての補足','記録をKPIに活かし、Jamlowを改善したい。'],['分析画面を見た後','分析画面で次に何をすべきか迷う。'],['役割についての補足','分析から改善案を出すところをAIに任せたい。']],metric:'この一連の対話を1つの事例として扱いました。後半の3発言は前回の12回集計より後の発言です。目的の取り違え率はまだ算出できません。',test:'次の試作5件で、すでに伝えてもらった目的を説明し直した場面を私が拾います。新たに生まれた要望は分けて、例とともに報告します。',risk:'毎回確認を求めると、かえって対話を止めます。意図が明確なら、そのまま形にします。'},
 {short:'完成イメージの境界',area:'見本を作るSkill',title:'見本を開く前に、どこが変わるか伝えます',intro:'部品だけを切り出したときは場所が伝わらず、次に画面全体を見せたときは、どこまでが見本か分かりにくくなりました。',change:'今回試した「概要で場所を示す → 必要なときに操作する」を、次の画面試作でも使います。見本全体と変更箇所には別々の目印をつけます。',example:'画面の試作なら、項目名・画面名・変更箇所を示した縮小図を先に置きます。画面を持たない機能なら、どんな入力で何が変わるかを先に示します。',why:'場所と境界の両方を説明できないと、変更の良し悪しを話す前に、まず画面の読み方を説明する必要があります。',quotes:[['7回目 · 変更箇所','どの画面のどこが変わるか分からない。'],['8回目 · 見本の範囲','完成イメージの始まりが分からない。']],metric:'前回の試作提示12回のうち、位置や境界について迷いが示された返信は2回。すべての提示が同じ種類の見本だったわけではありません。',test:'次の画面試作5件で、場所や境界を説明し直した例と、すぐに中身を議論できた例を私が振り返ります。',risk:'操作前の説明が長くなりすぎないようにします。見本の範囲が明らかなときは、一文で済ませます。'},
