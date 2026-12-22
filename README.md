@@ -17,7 +17,8 @@ Jamlow（ジャムロー）は、いつものチャットで仲間やAIと試作
 ## 続きから始める
 
 - **[現在の構想と判断の理由](CURRENT.md)** ｜ 目指す体験、試せる範囲、未決事項
-- [Jamlow自身のバックログで試す](03-Demo/Jamlow/README.md) ｜ 案を比べ、気づいたことをその項目に残す
+- [Jamlow自身のバックログで試す](03-Demo/Jamlow/README.md) ｜ 提案の理由を読み、画面全体で配置を比べる
+- [デザインシステム v0.1](02-Concept/Jamlow/DesignSystem.md) ｜ 2つの実践指針、画面の構成、色と操作の使い分け
 - [新しいチャットへの引き継ぎ](01-Guide/04-Handoff.md) ｜ コピーして使える短い依頼文
 - [POの体験を試す](03-Demo/Playground/README.md) ｜ ブラウザで動く見本
 - [ローカル版を動かす](LOCAL-GO.md) ｜ Go・Svelte・SQLiteの検証手順
