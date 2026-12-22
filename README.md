@@ -4,6 +4,8 @@
 
 Jamlow（ジャムロー）は、いつものチャットで仲間やAIと試作を囲み、利用者に何を届けるかを考えるためのプロダクトです。名前には、仲間と即興で創る **Jam** と、夢中で取り組む **Flow** を重ねました。
 
+**[5枚で読むJamlowの構想](02-Concept/Jamlow/CoCreation/README.md)** ｜ [PDF](02-Concept/Jamlow/CoCreation/jamlow-co-creation.pdf) ・ [HTML](02-Concept/Jamlow/CoCreation/jamlow-co-creation.html)
+
 [プロダクト構想](02-Concept/Jamlow/01-Product.png) ・ [AIと共創する9つの原則](02-Concept/Jamlow/02-Principles.png) ・ [原則の全文](02-Concept/Jamlow/Principles.md) ・ [2枚の絵と全文をダウンロード（ZIP）](02-Concept/Jamlow/Jamlow.zip)
 
 <a href="02-Concept/Jamlow/01-Product.png"><img src="02-Concept/Jamlow/01-Product.png" width="360" alt="袋の絵でコーヒーを選ぶ見本をチャットで試すチーム"></a> <a href="02-Concept/Jamlow/02-Principles.png"><img src="02-Concept/Jamlow/02-Principles.png" width="360" alt="JamlowのAIと共創する9つの原則"></a>
