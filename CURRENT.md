@@ -1,8 +1,20 @@
 # Jamlow ｜ もっと、プロダクトの話をしよう。
 
+[Claude・Codexへの引き継ぎと次の仕事](CLAUDE.md) ／ [対話から整理した6件の初期候補](07-Local/product.json)
+
 **開発の段取りに追われ、誰のどんな課題を解くかを考える時間が減っている。** これが出発点です。チケットの整理も、進捗の確認も、AIがつくった成果のレビューも、増やせば同じ問題が起きます。新しい機能を考えるときは「これで、チームは何を一緒に考えられるようになるか」を確かめます。
 
 [5枚で読むJamlowの構想](02-Concept/Jamlow/CoCreation/README.md) ｜ [プロダクト構想の一枚絵](02-Concept/Jamlow/01-Product.png) ｜ [AIと共創する9つの原則・全文](02-Concept/Jamlow/Principles.md)
+
+## 最初のプロダクトゴール
+
+私たちがJamlowについて対話するだけで、Jamlowのプロダクトとハーネスがともに育ち、次の対話を前回の続きから始められるようになる。
+
+[このゴールを選んだ理由](04-History/Dialogue/FirstGoal.md) ｜ [4つの技術検証と残る問い](07-Local/spikes/README.md)
+
+**[このPCで前の対話から再開する](LOCAL-CONTINUITY.md)**　個人用のSQLiteに、許可した判断・次の問い・AIが試す工夫を残す。画面で次に話す対象を選び、同じ作業フォルダを参照する新しいCodexチャットで「Jamlowを前の続きから」と頼める。実際のCodexで再開を確認。ChatGPT・ClaudeのMCP Appsでの実機検証はこれから。
+
+**対話からバックログを育てる。** 次は私たち自身の対話から候補を作る。ローカルで6件を登録し、選択した項目の再取得、保留と採用を試せる。完成イメージは文章による体験例。案の改訂と公式チャットからの一覧操作は未実装。[手順](LOCAL-CONTINUITY.md) ／ [今回の判断](04-History/Dialogue/FirstGoal.md)
 
 ## 目指す体験
 

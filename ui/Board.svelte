@@ -1,9 +1,13 @@
 <script lang="ts">
   import { App } from '@modelcontextprotocol/ext-apps'
   import { onMount } from 'svelte'
+  import Product from './Product.svelte'
+  import Continuity, {type Saved} from './Continuity.svelte'
 
   type Item = {id:string; title:string; outcome:string; criterion:string; status:'candidate'|'deferred'|'pbi'; version:number}
-  const app = new App({name:'Relay',version:'0.1.0'})
+  const local = location.hostname==='127.0.0.1' && location.pathname.startsWith('/jamlow/') && window===parent
+  const app = new App({name:'Jamlow',version:'0.1.0'})
+  let saved = $state<Saved>()
   const states = {candidate:'PBI候補', deferred:'保留', pbi:'PBI'}
   let items = $state<Item[]>([])
   let tab = $state<Item['status']>('candidate')
@@ -11,6 +15,10 @@
   let message = $state('接続中…')
 
   function display(result: {structuredContent?:unknown; isError?:boolean}) {
+    if(!result.isError && typeof (result.structuredContent as Saved)?.revision==='number'){
+      saved=result.structuredContent as Saved
+      return
+    }
     const board = result.structuredContent as {items:Item[]}
     if (result.isError || !Array.isArray(board?.items)) {
       message = '変更を確認できません。更新して最新の状態を確認してください。'
@@ -20,6 +28,7 @@
     message = ''
   }
   onMount(() => {
+    if(local) return
     app.ontoolresult = result => {display(result); busy=false}
     app.connect().catch(()=>{message='MCP Apps に対応したチャットから開いてください。'})
   })
@@ -42,6 +51,11 @@
     finally{busy=false}
   }
 </script>
+{#if local && location.search==='?backlog'}
+  <Product/>
+{:else if local || saved}
+  <Continuity {saved} {local} {app}/>
+{:else}
 <header><strong>Relay</strong> 個人用<button disabled={busy} onclick={()=>run()}>↻ 更新</button></header>
 <nav>
   {#each Object.entries(states) as [state,label]}
@@ -65,6 +79,7 @@
 {:else}
   {#if !busy}<p>{tab==='candidate'?'候補はありません。チャットで次の案を相談できます。':'ここにはまだ項目がありません。'}</p>{/if}
 {/each}
+{/if}
 <style>
   :global(body){margin:0 auto;padding:12px;max-width:600px;background:#faf8f1;color:#183930;font:15px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
   header,nav,footer{display:flex;align-items:center;gap:6px}

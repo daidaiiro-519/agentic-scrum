@@ -15,6 +15,9 @@ const (
 )
 
 type Proposal struct {
+	Context   string `json:"context,omitempty"`
+	Preview   string `json:"preview,omitempty"`
+	Question  string `json:"question,omitempty"`
 	ID        string `json:"id" jsonschema:"Stable unique candidate ID. Reuse for retries."`
 	Title     string `json:"title"`
 	Outcome   string `json:"outcome" jsonschema:"What should change for the user?"`
@@ -37,13 +40,19 @@ type Item struct {
 	Status  string `json:"status"`
 }
 type Board struct {
-	Items []Item `json:"items"`
+	Selected string `json:"selected,omitempty"`
+	Items    []Item `json:"items"`
 }
 
 func (p Proposal) First() (Event, error) {
 	for _, v := range []string{p.ID, p.Title, p.Outcome, p.Criterion} {
 		if strings.TrimSpace(v) == "" || utf8.RuneCountInString(v) > 500 {
 			return Event{}, errors.New("各項目は1〜500文字で入力してください")
+		}
+	}
+	for _, v := range []string{p.Context, p.Preview, p.Question} {
+		if utf8.RuneCountInString(v) > 500 {
+			return Event{}, errors.New("説明は500文字以内にしてください")
 		}
 	}
 	if strings.TrimSpace(p.ID) != p.ID || len(p.ID) > 128 {

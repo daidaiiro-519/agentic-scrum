@@ -15,6 +15,15 @@ import (
 type Store struct{ db *sql.DB }
 
 func Open(path string) (*Store, error) {
+	return open(path, false, false)
+}
+
+// A reader in another sandbox may not be able to create WAL sidecar files.
+func OpenJournal(path string, readOnly bool) (*Store, error) {
+	return open(path, true, readOnly)
+}
+
+func open(path string, journal, readOnly bool) (*Store, error) {
 	abs, err := filepath.Abs(path)
 	if err != nil {
 		return nil, err
@@ -24,17 +33,35 @@ func Open(path string) (*Store, error) {
 		path = "/" + path
 	}
 	u := url.URL{Scheme: "file", Path: path}
-	db, err := sql.Open("sqlite", u.String()+"?_pragma=busy_timeout(5000)&_txlock=immediate")
+	dsn := u.String() + "?_pragma=busy_timeout(5000)&_txlock=immediate"
+	if readOnly {
+		dsn += "&mode=ro"
+	}
+	db, err := sql.Open("sqlite", dsn)
 	if err != nil {
 		return nil, err
 	}
 	db.SetMaxOpenConns(1)
-	_, err = db.Exec(`PRAGMA journal_mode=WAL;
+	if readOnly {
+		return &Store{db}, nil
+	}
+	if journal {
+		_, err = db.Exec(`PRAGMA journal_mode=DELETE;
+ CREATE TABLE IF NOT EXISTS jamlow_journal (
+ revision INTEGER PRIMARY KEY,kind TEXT NOT NULL,focus TEXT NOT NULL,note TEXT NOT NULL,
+ created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+ CREATE TABLE IF NOT EXISTS jamlow_selection (slot INTEGER PRIMARY KEY, item TEXT NOT NULL);`)
+	} else {
+		_, err = db.Exec(`PRAGMA journal_mode=WAL;`)
+	}
+	if err == nil {
+		_, err = db.Exec(`
  CREATE TABLE IF NOT EXISTS relay_events (
  seq INTEGER PRIMARY KEY, stream TEXT NOT NULL, version INTEGER NOT NULL,
  kind TEXT NOT NULL, payload TEXT NOT NULL,
  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
  UNIQUE(stream,version));`)
+	}
 	if err != nil {
 		db.Close()
 		return nil, err
@@ -129,4 +156,27 @@ func (s *Store) Read(ctx context.Context) (backlog.Board, error) {
 		}
 	}
 	return b, rows.Err()
+}
+
+func (s *Store) Product(ctx context.Context) (backlog.Board, error) {
+	b, err := s.Read(ctx)
+	if err != nil {
+		return b, err
+	}
+	err = s.db.QueryRowContext(ctx, "SELECT item FROM jamlow_selection WHERE slot=1").Scan(&b.Selected)
+	if errors.Is(err, sql.ErrNoRows) {
+		err = nil
+	}
+	return b, err
+}
+
+func (s *Store) Pick(ctx context.Context, id string) error {
+	result, err := s.db.ExecContext(ctx, "INSERT OR REPLACE INTO jamlow_selection(slot,item) SELECT 1,stream FROM relay_events WHERE stream=? AND version=1", id)
+	if err != nil {
+		return err
+	}
+	if n, err := result.RowsAffected(); err != nil || n != 1 {
+		return ErrConflict
+	}
+	return nil
 }
