@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="1260" viewBox="0 0 1200 1260" role="img" aria-labelledby="title desc">
+<title id="title">Jamlow の構成案 ｜ 対話から動く見本へ</title>
+<desc id="desc">チャットと Svelte の画面はホスト内で選択と提案を共有する。ホストは MCP で Windows または WSL の Go サーバーと通信し、SQLite に案と判断を記録する。Jamlow は共創の進行を支え、開発の手順やツールは利用者が決める。</desc>
+<defs>
+  <style>
+    text{font-family:"Yu Gothic","Meiryo",sans-serif;fill:#173537;font-weight:500;font-size:20px}
+    .bold{font-weight:700}.head{font-size:26px;font-weight:700}.small{font-size:17px;fill:#425e5b}.tiny{font-size:16px;font-weight:700}
+    .code{font-family:Consolas,monospace;font-size:18px;fill:#07594f}.kicker{font-family:Arial,sans-serif;font-weight:700;letter-spacing:2px;font-size:16px;fill:#07594f}
+    .green{fill:#07594f}.rust{fill:#a13713}.white{fill:#fff}.box{fill:#fff;stroke:#bbd4cd;stroke-width:1.6}
+    .wire{fill:none;stroke:#07594f;stroke-width:3;marker-end:url(#tip)}
+    .reply{fill:none;stroke:#ba491e;stroke-width:3;marker-end:url(#tip2)}
+    .ink{stroke:#07594f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  </style>
+  <marker id="tip" markerWidth="9" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1L7 4 1 7" class="ink" style="stroke-width:1.5"/></marker>
+  <marker id="tip2" markerWidth="9" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1L7 4 1 7" fill="none" stroke="#ba491e" stroke-width="1.5" stroke-linecap="round"/></marker>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#c3d8d0"/></pattern>
+  <g id="screen">
+    <rect width="230" height="138" rx="12" class="box"/>
+    <path d="M0 48H230" stroke="#d5e3de"/>
+    <rect x="13" y="61" width="125" height="7" rx="3.5" fill="#26584f"/>
+    <rect x="13" y="78" width="204" height="44" rx="7" fill="#e2f3eb"/>
+    <rect x="21" y="85" width="30" height="30" rx="6" fill="#ffdfad"/>
+    <path d="M29 91H43V109H29ZM33 97h6m-6 5h4" class="ink" style="stroke-width:2"/>
+    <path d="M63 95h78m-78 10h135" stroke="#658c82" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+  <g id="return"><rect width="76" height="30" rx="7" fill="white" stroke="#07594f" stroke-width="2"/><text x="38" y="21" text-anchor="middle" class="tiny green">← 戻る</text></g>
+  <g id="spark"><path d="M0 -16Q1 -1 14 0Q1 1 0 16Q-1 1 -14 0Q-1 -1 0 -16" fill="#ee942d"/></g>
+</defs>
+<rect width="1200" height="1260" fill="#f8f8f3"/>
+<rect x="32" y="26" width="1136" height="132" rx="24" fill="#fff0d6"/>
+<path d="M730 158Q850 99 1002 137L1168 92V134Q1168 158 1144 158" fill="#f9cf8b"/>
+<path d="M825 158Q925 122 1049 137T1168 116V134Q1168 158 1144 158" fill="#a9ccaf"/>
+<path d="M960 158Q1134 101 1168 130V134Q1168 158 1144 158" fill="#205b50"/>
+<text x="66" y="83" style="font:bold 45px Georgia,serif" class="green">Jamlow<tspan fill="#b5441b">.</tspan></text>
+<text x="67" y="125" class="head">対話から、動く見本へ</text>
+<text x="324" y="79" class="kicker">SYSTEM ARCHITECTURE</text>
+<text x="355" y="124" class="green">ローカル構成案</text>
+<g transform="translate(931 62) rotate(-8)"><rect width="72" height="51" rx="10" fill="#07594f"/><path d="M8 45v19l22-19" fill="#07594f"/><path d="M12 15h48M12 27h29" stroke="#fff0d6" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(1024 52) rotate(5)"><rect width="94" height="67" rx="9" fill="#fffdf6" stroke="#174a43" stroke-width="6"/><rect x="9" y="10" width="27" height="46" rx="3" fill="#b1d9c9"/><path d="M46 17h35M46 28h21" class="ink"/><rect x="45" y="40" width="26" height="10" rx="4" fill="#c14b20"/></g>
+<use xlink:href="#spark" x="884" y="82"/><use xlink:href="#spark" x="1134" y="59"/>
+<!-- Host and two views of the same item -->
+<rect x="32" y="178" width="1136" height="353" rx="22" fill="#e7f2ed"/>
+<text x="60" y="217" class="kicker">01　HOST</text><text x="193" y="219" class="head">ChatGPT / Claude</text>
+<text x="1138" y="217" text-anchor="end" class="small">ホストが会話と見本をつなぐ</text>
+<rect x="58" y="240" width="341" height="267" rx="16" class="box"/>
+<text x="82" y="278" class="bold green">いつものチャット</text>
+<rect x="92" y="303" width="283" height="51" rx="17" fill="#eef3f0"/>
+<text x="111" y="335" class="bold">これ、左上ならどう？</text>
+<circle cx="101" cy="397" r="20" fill="#07594f"/><text x="101" y="405" text-anchor="middle" class="white" style="font:bold italic 25px Georgia">J</text>
+<text x="132" y="398" class="bold">戻る位置を比べましょう。</text>
+<text x="132" y="429">色と文言はそのままで、</text><text x="132" y="459">左上の案を用意します。</text>
+<path d="M410 343H576" class="wire"/><text x="493" y="327" text-anchor="middle" class="small green">提案を表示</text>
+<path d="M576 414H410" class="reply"/><text x="493" y="398" text-anchor="middle" class="small rust">選択中の項目・案</text>
+<rect x="588" y="240" width="554" height="267" rx="16" class="box"/>
+<text x="610" y="277" class="bold green">Jamlow UI</text><text x="1118" y="277" text-anchor="end" class="small">MCP Apps　/　Svelte + TypeScript</text>
+<text x="610" y="313" class="small">現在の案</text><text x="888" y="313" class="bold rust">提案・未採用</text>
+<use xlink:href="#screen" x="610" y="325"/><use xlink:href="#screen" x="888" y="325"/>
+<text x="624" y="355" class="tiny">概要</text><use xlink:href="#return" x="752" y="334"/>
+<use xlink:href="#return" x="900" y="334"/><rect x="895" y="329" width="86" height="40" rx="11" stroke="#c24b1c" stroke-width="2" fill="none"/>
+<text x="993" y="355" class="tiny">概要</text><path d="M849 394h28" class="reply"/>
+<text x="610" y="492" class="small">位置だけを変えて試す。どちらを採用するかは人が決める。</text>
+<!-- Connection boundary -->
+<path d="M156 539V601" class="wire"/><text x="180" y="578" class="bold green">提案の作成・採用の要求</text>
+<rect x="447" y="545" width="306" height="50" rx="25" fill="#07594f"/><text x="600" y="577" text-anchor="middle" class="white bold">MCP　/　stdio・HTTP</text>
+<path d="M1044 601V539" class="reply"/><text x="1020" y="578" text-anchor="end" class="bold rust">見本の定義・採用結果</text>
+<!-- Execution boundary -->
+<rect x="32" y="610" width="1136" height="290" rx="22" class="box"/>
+<rect x="33" y="611" width="1134" height="288" rx="22" fill="url(#grid)" opacity=".45"/>
+<text x="60" y="650" class="kicker">02　LOCAL</text><text x="193" y="652" class="head">Windows または WSL</text>
+<text x="1138" y="650" text-anchor="end" class="small">保存先は一方に集約　／　外出先からの接続は検証予定</text>
+<rect x="58" y="676" width="270" height="155" rx="15" fill="#f4f8f6" stroke="#bbd4cd"/>
+<g transform="translate(165 693)" class="ink"><rect width="56" height="18" rx="4"/><rect y="24" width="56" height="18" rx="4"/><path d="M9 9h14M9 33h14"/><circle cx="45" cy="9" r="2"/><circle cx="45" cy="33" r="2"/></g>
+<text x="193" y="771" text-anchor="middle" class="bold">MCP Server</text><text x="193" y="803" text-anchor="middle" class="small">ツールと画面を提供</text>
+<path d="M342 743H399" class="wire"/><path d="M399 769H342" class="reply"/>
+<rect x="413" y="676" width="374" height="155" rx="15" fill="#e4f3ed" stroke="#83b7a7"/>
+<text x="436" y="708" class="bold green">Go Core</text><text x="764" y="707" text-anchor="end" class="small">対象・権限・版を確認</text>
+<rect x="435" y="723" width="330" height="90" rx="9" fill="#fff"/>
+<text x="450" y="748" class="code">previewId<tspan x="564">backlog-reader-v1</tspan></text>
+<text x="450" y="774" class="code">target<tspan x="564">backButton</tspan></text>
+<rect x="444" y="780" width="309" height="28" rx="5" fill="#fff0d6"/>
+<text x="450" y="801" class="code rust">placement<tspan x="564">topRight → topLeft</tspan></text>
+<path d="M801 743H858" class="wire"/><path d="M858 769H801" class="reply"/>
+<rect x="872" y="676" width="270" height="155" rx="15" fill="#f4f8f6" stroke="#bbd4cd"/>
+<g transform="translate(980 695)" class="ink"><path d="M0 8v30a27 7 0 0 0 54 0V8" fill="#cee9df"/><ellipse cx="27" cy="8" rx="27" ry="7" fill="white"/><path d="M0 23a27 7 0 0 0 54 0"/></g>
+<text x="1007" y="771" text-anchor="middle" class="bold">SQLite</text><text x="1007" y="803" text-anchor="middle" class="small">案と判断をイベントで保存</text>
+<text x="600" y="872" text-anchor="middle" class="bold">型・部品・変更箇所をスキーマで定義し、同じ見本を再現する。</text>
+<!-- Responsibility, independent of transport -->
+<text x="57" y="958" class="kicker">03　SCOPE</text><text x="192" y="960" class="head">どこまでを Jamlow が担うか</text>
+<rect x="32" y="985" width="1136" height="65" rx="15" fill="#07594f"/>
+<text x="60" y="1026" class="white bold">Jamlow の薄いハーネス</text>
+<text x="1136" y="1026" text-anchor="end" class="white">9原則・指針　／　コーディネータと目的別スレッド　／　提案・判断の共有</text>
+<rect x="32" y="1063" width="1136" height="131" rx="17" fill="#fff0d6"/>
+<text x="60" y="1107" class="bold rust">利用者のハーネス</text><text x="60" y="1145" class="small">個人・チームが管理</text>
+<path d="M310 1087v83M575 1087v83M849 1087v83" stroke="#d6b888"/>
+<text x="343" y="1108" class="bold">Skills</text><text x="343" y="1145">開発手法・専門知識</text>
+<text x="608" y="1108" class="bold">Agents</text><text x="608" y="1145">役割分担・実装</text>
+<text x="881" y="1108" class="bold">Hooks</text><text x="881" y="1145">品質確認・自動化</text>
+<text x="57" y="1232" class="small">実装済み　stdio・候補管理・SQLite保存</text>
+<text x="1141" y="1232" class="small" text-anchor="end">検証予定　ホスト連携・動的な見本生成・リモート操作</text>
+</svg>

@@ -1,5 +1,7 @@
 """Drive the embedded app via an iframe host stub and the actual stdio executable."""
 import itertools
+import os
+from contextlib import closing
 import json
 import shutil
 import sqlite3
@@ -75,12 +77,13 @@ with tempfile.TemporaryDirectory() as work:
         assert call("relay_inbox", {})["structuredContent"]["items"] == []
         assert call("relay_propose", sample)["structuredContent"]["items"][0]["version"] == 1
         with sync_playwright() as pw:
-            b = pw.chromium.launch(executable_path=shutil.which("chromium"))
+            b = pw.chromium.launch(executable_path=os.getenv("CHROME") or shutil.which("chromium"))
             page = b.new_page()
             page.set_default_timeout(6000)
             page.on("pageerror", lambda e: print(str(e)[:300]))
             page.expose_function("tool", call)
-            page.set_content(HOST)
+            page.route("http://localhost/host", lambda route: route.fulfill(content_type="text/html", body=HOST))
+            page.goto("http://localhost/host")
             page.locator("iframe").evaluate("(el, html)=>el.srcdoc=html", resource["text"])
             frame = page.frame_locator("iframe")
             frame.get_by_text(sample["title"]).wait_for()
@@ -99,7 +102,7 @@ with tempfile.TemporaryDirectory() as work:
         assert call("relay_inbox", {})["structuredContent"]["items"] == [dict(sample, version=3, status="pbi")]
     finally:
         stop()
-    with sqlite3.connect(db) as c:
+    with closing(sqlite3.connect(db)) as c:
         assert c.execute("SELECT kind FROM relay_events ORDER BY seq").fetchall() == [
             ("CandidateProposed",), ("CandidateDeferred",), ("CandidateAdopted",)]
     print("PASS: stdio, embedded MCP App, defer, adopt, restart, replay")

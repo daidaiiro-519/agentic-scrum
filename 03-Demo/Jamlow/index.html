@@ -1,0 +1,1319 @@
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Jamlow｜プロダクトとハーネス</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f3;color:#173335;font:16px/1.7 "Yu Gothic UI","Meiryo",sans-serif;--g:#07594f;--line:#dce5df;--t:#e8f5ef}main{width:min(1080px,94%);margin:auto}header,.row,footer,nav,.bar,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header,footer{padding:13px 0}.logo{font:bold 26px Georgia;color:var(--g)}i,.caption{color:#93441e}small,footer,.muted{font-size:14px;color:#526463}.board{display:grid;position:relative;place-items:center;isolation:isolate;background:#ffefd3;overflow:hidden;border-radius:16px;height:138px;text-align:center}.panorama{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.caption,b,label{font-weight:700}.caption,label{font-size:14px}p,h1,h2,h3{margin:0}h1{font-size:23px}h2,.goal{font-size:20px;line-height:1.5;font-weight:700}h3{font-size:17px}button{font:inherit;font-weight:600;font-size:14px;color:var(--g);background:white;border:1px solid #93aea5;border-radius:10px;padding:8px 14px;cursor:pointer}button:not(:disabled):hover{border-color:var(--g);background:#edf5ef;color:#06463d}
+button.primary:not(:disabled):hover{background:#033d36;color:white}
+button.primary:disabled{opacity:1;background:#e1e9e6;color:#435b56;border-color:#bbc9c5}
+button:active:not(:disabled){transform:translateY(1px)}button:focus-visible{outline:3px solid #2261a9;outline-offset:2px}.primary,button[aria-pressed=true]{background:var(--g);color:white;border-color:var(--g)}.bar{margin:20px 0 14px}.seg{display:flex;background:#e6ece8;padding:4px;border-radius:12px}.seg button,nav button{background:transparent;border:none;padding:6px 14px}.seg [aria-pressed=true]{background:white;color:var(--g);box-shadow:0 1px 5px #163f3820}nav{justify-content:flex-start;gap:22px;border-bottom:1px solid #cbdad3;margin-bottom:16px}nav button{border-radius:0;border-bottom:3px solid transparent;padding:9px 0;color:#415554}nav button[aria-pressed=true]{background:transparent;color:var(--g);border-color:var(--g)}
+.grid{display:grid;grid-template-columns:34fr 66fr;gap:16px;align-items:start}article,dialog{border:1px solid var(--line);background:white;border-radius:18px;padding:22px;min-width:0;box-shadow:0 5px 18px #233f3706}article:only-child{grid-column:1/-1;width:min(780px,100%);margin:auto}.tag{background:#eff2ef;color:#445456;padding:3px 10px;border-radius:8px;font-size:14px;font-weight:bold}.green,.scene{background:var(--t);color:#074d43}article h2{margin:12px 0}.scene,.note,.phone{padding:16px 18px;border-radius:12px;margin:14px 0}.scene{display:flex;gap:15px;align-items:center}.scene > svg{width:78px;flex:none;border-radius:12px}.note{background:#fff3df;color:#753611}.note p,.scene p{margin-top:4px}.line{padding:13px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:112px 1fr;gap:12px}.line b,label{color:var(--g)}.actions{margin-top:18px}.actions button{flex:auto}.phone{background:#f4f7f5;border:1px solid var(--line)}.time{font-size:25px;font-weight:bold;line-height:1.4}.times{display:flex;justify-content:space-around;align-items:center;text-align:center;gap:6px;margin:14px 0}.times small{display:block}.case{display:grid;grid-template-columns:1fr 1.45fr;gap:16px;padding:13px 8px;border-bottom:1px solid var(--line)}.case:first-of-type{background:var(--t)}.case span:first-child{font-weight:600}.link{border:none;background:transparent;text-decoration:underline;text-underline-offset:4px;padding:3px}.choices{display:grid;gap:10px;margin-top:12px}.choices button{text-align:left;font-size:16px;padding:12px 16px}.choices span{display:block;font-size:14px;font-weight:400}dialog{width:min(610px,96%);color:inherit;max-height:94dvh}dialog::backdrop{background:#102a2b70}dialog h2{margin:10px 0}button:disabled{opacity:.45;cursor:default}.danger{color:#8a301c;background:#ffebe2;padding:10px;border-radius:9px}.good{color:#07594f;background:#def2e9;padding:10px;border-radius:9px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.board{height:135px;align-items:start;padding-top:8px}.panorama{top:auto;height:65px}.goal{font-size:16px}.goal br{display:none}.headline{max-width:90%}article{padding:16px}.line{grid-template-columns:1fr;gap:2px}nav{gap:14px}nav button{font-size:13px}.scene > svg{width:54px}.scene{padding:12px;gap:10px}.bar{margin:12px 0}.seg button{padding:7px 10px}.time{font-size:21px}h1{font-size:20px}}
+@media(max-width:530px){.board{height:147px}.panorama{height:51px}.goal br{display:block}.goal{font-size:15px}nav{gap:0;justify-content:space-between}nav button{font-size:12px}.scene > svg{display:none}.case{font-size:15px}.phone{padding:12px}.seg{width:100%}.seg button{flex:auto}header small{font-size:12px}}
+
+.workspace{display:grid;grid-template-columns:34% 1fr;margin-top:18px;border:1px solid var(--line);border-radius:18px;background:white;box-shadow:0 5px 20px #112d2408}aside{background:#f5f8f6;border-right:1px solid var(--line);border-radius:18px 0 0 18px;padding:20px 14px}aside h3{margin:0 6px 16px}.detail{padding:22px;min-width:0}#list{display:grid;gap:8px}.item{display:flex;align-items:center;text-align:left;padding:13px 9px;gap:10px;color:#183335;background:white;border:1px solid transparent;font-size:15px}.item svg{width:48px;border-radius:11px;flex:none}.item small{display:block;font-weight:400;margin-top:3px}.item[aria-pressed=true]{color:#093d36;background:#e1f4eb;border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}.num{font:bold 16px Georgia;color:var(--g)}#sort{margin-top:18px;justify-content:flex-end;flex-wrap:nowrap;gap:8px}#sort small{margin-right:auto}#sort button{flex:0 0 66px;white-space:nowrap}#sort button{padding:5px 10px}#heading h1{font-size:21px}nav{margin-top:10px}article,article:only-child{border:none;padding:0;box-shadow:none;width:100%;max-width:none}#views{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}#views:empty{display:none}#select{display:none}.scene{background:#eaf5f0}.line{font-size:15px;padding:11px 0}.note{font-size:15px}summary{color:var(--g);cursor:pointer;font-weight:600;font-size:14px}textarea{display:block;width:100%;font:inherit;color:inherit;padding:10px 12px;border:1px solid #88a7a0;border-radius:9px;margin:6px 0;resize:vertical}.usertext{white-space:pre-wrap;overflow-wrap:anywhere}.input{margin-top:16px}dialog{padding:20px}.choices{gap:7px}.choices button{padding:8px 12px}.choices span{font-size:13px}.choices button[aria-pressed=true]{background:#e5f4ee;color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}.choices button[aria-pressed=true]:before{content:"✓  "}dialog .phone{margin:10px 0;padding:10px 14px}dialog .times{margin:5px 0}dialog p{font-size:15px}.input small{font-size:13px}.compare #content{display:grid;grid-template-columns:34fr 66fr;gap:24px}.compare aside{display:none}.compare{display:block}.compare article:first-child{border-right:1px solid var(--line);padding-right:20px;border-radius:0}
+@media(max-width:920px){.workspace{display:block}aside{border:0;border-radius:16px 16px 0 0;padding:12px}aside h3{font-size:14px;margin:0 0 5px}#list,#sort{display:none}#select{display:block;padding:10px;width:100%;font:inherit;background:white;color:var(--g);border:1px solid #98afa6;border-radius:8px}.detail{padding:15px}.compare #content{grid-template-columns:1fr}.compare article:first-child{border:none;border-bottom:1px solid var(--line);padding:0 0 20px}nav{gap:8px;justify-content:space-between}nav button{font-size:13px}}
+
+.ac{margin:12px 0;padding:12px 16px;background:#f5f8f6;border-radius:12px}.ac summary{font-size:16px}.ac .line:last-child{border:none;padding-bottom:0}.ac .line{grid-template-columns:100px 1fr}
+dialog{padding:0;width:min(1050px,96vw);max-height:94dvh;overscroll-behavior:contain}dialog::backdrop{background:#0f27297a}dialog .row.top{padding:16px 22px;border-bottom:1px solid var(--line)}.top button{font-size:17px;padding:4px 10px}.lab{display:grid;grid-template-columns:1.45fr 1fr;gap:22px;padding:22px}.lab>div{min-width:0}.trial{background:#e7f4ef;border-radius:15px;padding:18px}.trial h2{font-size:21px;margin:4px 0 8px}.trial p,.lab p{font-size:15px}.trial label{font-size:13px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}.pair button{padding:10px;text-align:left}.pair span{display:block;font-size:19px}.options{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 12px}.options button{padding:5px 10px;font-size:13px}.result{background:white;border-radius:12px;overflow:hidden}.result .times{padding:3px 10px}.result .danger,.result .good,.result .unknown{text-align:center;font-size:15px;font-weight:600;border-radius:0;padding:10px}.unknown{color:#724312;background:#fff0d4}.lab .note{margin:12px 0;padding:13px 16px}.lab details{border-bottom:1px solid var(--line);padding:10px 2px}.lab details p{padding-top:6px}.lab summary{font-size:15px}.right h3{margin:4px 0}.right .actions{margin:12px 0 6px}.right .actions button{padding:11px}.right small{font-size:13px}.right textarea{font-size:15px}.right .choices button{font-size:15px}.right .choices{margin-top:10px}.right{display:flex;flex-direction:column}.right .input{flex:1}.trial button[aria-pressed=true]{background:#06594e}.lab .result .time{font-size:23px}.trial svg{width:58px;border-radius:10px}.lab .scene{background:white}.lab .link{font-size:14px}
+@media(max-width:850px){.lab{grid-template-columns:1fr;padding:12px;gap:13px}.trial{padding:14px}.lab .result .time{font-size:19px}.trial h2{font-size:18px}.pair button{font-size:13px;padding:8px}.lab .result small{font-size:12px}.lab .result .times{gap:3px}.right{padding:4px}.top b{font-size:14px}dialog .row.top{padding:10px 14px}.top label{font-size:12px}.ac .line{grid-template-columns:1fr}}
+
+.sim{display:flex;align-items:center;justify-content:space-between;margin:12px 0;border-bottom:1px solid #c6dcd2;padding-bottom:12px;flex-wrap:wrap;gap:6px}.sim select{font:inherit;color:var(--g);background:white;border-radius:9px;border:1px solid #8eaca3;font-size:14px;padding:8px}.trial .choices button{color:#153732;background:white;padding:13px 16px;border:1px solid #92ada4}.trial .choices button:before{content:"";float:right;width:16px;height:16px;border:1px solid #74998c;border-radius:50%}.trial .choices button[aria-pressed=true]{background:#fff;border-color:var(--g)}.trial .choices button[aria-pressed=true]:before{content:"";background:var(--g);box-shadow:inset 0 0 0 3px white}.choices .route{display:flex;align-items:center;justify-content:space-around;text-align:center;margin:9px 0}.route b{display:block;font-size:21px;line-height:1.25}.choices .route span{font-size:13px}.choices .desc{color:#415954}.choices .good,.choices .danger,.choices .unknown{padding:7px 10px;font-weight:600;border-radius:8px}.right .input{flex:0}.right #decision{font-size:15px;margin-bottom:0}.right #decision p{margin-top:6px}.right .actions{margin-top:14px}
+details summary{display:flex;align-items:center;gap:8px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"";width:7px;height:7px;flex:none;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);margin:0 6px 4px auto}details[open]>summary:after{transform:rotate(225deg);margin-bottom:-4px}
+details.study,.lab details.study,.lab .right>details{background:#f5f8f6;border:1px solid #dce6df;border-radius:12px;padding:0;margin:10px 0 0}.study summary,.lab .right>details>summary{padding:12px 14px;font-size:15px}.study summary:hover,.lab .right summary:hover{color:#05382f;background:#e7f3ee;border-radius:11px}.study em{font:600 12px/1.7 sans-serif;color:#814216;background:#ffedcd;padding:1px 8px;border-radius:12px}.studybody,.lab .right>details>p,#check{margin:0 14px;padding:13px 0;border-top:1px solid var(--line);font-size:15px}.step{display:flex;align-items:baseline;gap:10px;margin-top:10px}.step b{font:700 14px Georgia;color:var(--g)}blockquote{margin:10px 0 10px 26px;background:white;color:var(--g);border-left:3px solid #288570;padding:10px 14px;font-weight:600;border-radius:0 8px 8px 0}#check .ac{background:white}
+@media(max-width:510px){.study summary,.lab .right>details>summary{font-size:14px;padding:11px 8px;gap:5px}.study svg{display:none}.trial .choices button{padding:10px}.trial strong{font-size:14px}.route b{font-size:18px}}
+
+body:has(dialog[open]){overflow:hidden}
+#editor[open]{display:flex;flex-direction:column;overflow:hidden;width:min(960px,96vw);max-height:94dvh}
+#editor .scroll{overflow:auto;overscroll-behavior:contain;min-height:0;scroll-padding:14px}
+#editor .top,#editor .foot{flex:none;padding:12px 22px;background:white}
+#editor .foot,.foot .actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0}.foot{border-top:1px solid var(--line)}.foot small{font-size:13px}.foot button{white-space:nowrap}
+#editor .lab{display:block;padding:16px 22px 22px}
+#editor .trial{padding:16px 20px}#editor .trial h2{margin:0 0 6px}
+#editor .sim{margin:12px 0 6px;padding:0;border:none;justify-content:start;gap:12px}
+#editor .choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:5px}
+#editor .choices button{padding:12px 14px}#editor .right{display:block;padding:0;margin-top:16px}
+#editor .right>h3{font-size:15px;color:var(--g)}
+#editor #decision{margin:5px 0 14px;background:transparent;border:none;padding:0;color:#395653}
+#editor #decision b{color:#113934;font-size:17px}
+#editor #decision p{margin-top:2px}
+#review{padding:0;border:1px solid #cbded6;border-radius:12px;overflow:hidden}
+#review h3{background:#edf5f1;padding:10px 16px;margin:0;font-size:16px;color:var(--g)}
+#check{margin:0;padding:0;border:none}
+#check details.ac{margin:0;border:0;border-top:1px solid var(--line);border-radius:0;padding:0 16px}
+#check .ac summary{font-size:15px;padding:11px 0}
+#check .ac summary:hover{background:transparent;color:#117565}
+#check .line{grid-template-columns:110px 1fr;padding:7px 0;border:none;line-height:1.55}
+#check .line:last-child{padding-bottom:15px}
+#check .note{margin:0;padding:11px 16px;border-radius:0;background:#f6f8f7;color:#455955;border-top:1px solid var(--line)}
+#check .note p{display:inline;margin-left:10px;font-size:14px}
+@media(max-width:740px){#editor .choices{grid-template-columns:1fr;gap:8px}#editor .lab,#editor .top,#editor .foot{padding:10px 12px}#editor .trial{padding:12px}#editor .top>div{flex:1}#editor .top label{display:block}#editor .foot small{display:none}#editor .foot .actions{width:100%}#check .line{grid-template-columns:1fr;gap:2px}#editor .choices button{padding:9px 10px}#check .note p{display:block;margin-left:0}}
+
+#tabs button:not(:disabled):hover{background:transparent;color:#064d43;border-color:#8ab6ab}
+#tabs button[aria-pressed=true]:hover{border-color:var(--g)}
+#tabs button:focus-visible,summary:focus-visible{outline:2px solid #2354a1;outline-offset:2px;border-radius:5px}
+#list .item[aria-pressed=true]:hover,.seg button[aria-pressed=true]:hover{color:var(--g);background:#daf0e7}
+#editor .choices button[aria-pressed=true]:hover{background:#edf8f4;color:#123d36}
+#editor .sim .options{margin:0;gap:5px}
+#editor .sim .options button{padding:7px 11px}
+#select button{display:block;width:100%;text-align:left;margin-top:8px}
+.studybody .actions{margin-top:12px}.studybody .actions button{flex:none}.studybody small{display:block;margin-top:7px}#editor #apply:enabled:hover{background:#033d36;color:white}
+@media(max-width:550px){#editor .sim .options button{padding:6px 8px}}
+.studybody .line{margin-top:7px;grid-template-columns:108px 1fr;padding:9px 0}.studybody .line:last-child{border:0;padding-bottom:0}.studybody h3{font-size:16px}.study summary em{background:#e0eee8;color:#205949}.studybody{line-height:1.75}@media(max-width:560px){.studybody .line{grid-template-columns:1fr;gap:2px}}#tabs{justify-content:flex-start;gap:clamp(18px,2.6vw,30px);margin-top:13px;flex-wrap:nowrap}
+#tabs button{font-size:14px;line-height:1.4;padding:10px 2px 6px;white-space:nowrap;min-height:0}
+#tabs button[aria-pressed=true]{font-weight:700}
+.actionbar button:only-child{flex:0 1 210px;margin-left:auto}
+@media(max-width:560px){#tabs{justify-content:space-between;gap:4px}#tabs button{font-size:clamp(11px,3.35vw,14px);padding-inline:0}.actionbar button:only-child{flex:1}}
+@media(max-width:345px){#tabs{overflow-x:auto}}
+
+#tabs{display:grid;grid-template-columns:.78fr 1.15fr 1fr 1.32fr;background:#edf2ef;border:0;padding:4px;border-radius:13px;gap:4px;margin:16px 0 20px}
+#tabs button{border:0;border-radius:10px;padding:10px 1px;line-height:1.5;color:#36524e;white-space:normal}
+#tabs button:not(:disabled):hover{background:#dce9e3;color:#103c35}
+#tabs button[aria-pressed=true],#tabs button[aria-pressed=true]:hover{background:#07594f;color:white}
+#tabs button:focus-visible{border-radius:10px}
+#review details.ac,.detail article>details.ac{padding:14px 16px;border:0}
+#review{margin-top:16px}
+#review .line,.ac .line{overflow-wrap:anywhere}
+#review .ac summary{line-height:1.6}
+.enlarge{font-size:13px;padding:5px 10px}
+@media(max-width:660px){#tabs{grid-template-columns:1fr 1fr}#tabs button{font-size:14px;padding:8px 0}#review .ac .line{grid-template-columns:1fr;gap:4px}}
+
+#editor .memoBox{background:#f4f8f6;border:1px solid #d5e3de;padding:18px;border-radius:14px;margin-top:16px}
+#editor .memoBox label{display:block;color:#143d39;font-size:16px;font-weight:700}
+#editor .memoBox .target{display:block;color:#305e56;line-height:1.6;font-size:14px;margin:4px 0 10px}
+#editor .memoBox textarea{display:block;margin:0;width:100%;padding:12px 14px;min-height:92px;font-size:15px;line-height:1.7;background:white}
+#editor .memoBox details{margin:0;padding:0;border:0;background:none}
+#editor .memoBox details>summary{padding:0}
+#editor .memoBox .handoff{margin-top:12px}
+#editor .memoBox .handoff>summary{width:fit-content;max-width:100%;font-size:14px;color:#07594f;gap:14px;padding:4px 2px}
+#editor .memoBox .handoff[open]{border-top:1px solid #cfdfd9;padding-top:10px}
+#payload{font-size:14px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;padding-left:14px;border-left:3px solid #80b5a8;margin:12px 0 16px}
+#editor .memoBox .row{justify-content:flex-start;gap:12px}
+#editor .memoBox small{font-size:13px;color:#42605d}
+#editor .memoBox #onlyNote{margin-top:12px}
+@media(max-width:560px){#editor .memoBox{padding:13px}#editor .foot .actions{gap:5px}#editor .foot button{padding:9px 10px;font-size:13px}}
+#tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tools button{display:flex;align-items:center;gap:6px;padding:6px 11px;font-size:14px}
+.detail .note button:not(.pin){margin-top:12px;padding:7px 13px;font-size:14px;color:#773812;background:white;border-color:#bd8a61}
+.detail .note button:not(.pin):hover{background:#fffaf1;border-color:#904717}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.pair.vertical{grid-template-columns:1fr}.pair>*{border:1px solid #9db4ae;padding:13px;text-align:left;border-radius:12px;line-height:1.55}.pair small,.adopt small{display:block;margin-top:3px;font-size:14px;color:#405856;font-weight:400}.pair button[aria-pressed=true],.pair button[aria-pressed=true]:hover{background:#e3f3ed;box-shadow:inset 0 0 0 1px #076052;color:#054c43;border-color:#076052}
+#live{background:white;border:1px solid #ccded7;border-radius:12px}
+#live .paper{padding:18px 20px;font-size:14px}#live .paper .line{padding:9px 0;font-size:14px}#live h2{font-size:16px}#live .spot{border-radius:10px;outline-width:2px}#live .paper .scene{padding:12px;margin:16px 0}#live .scene > svg{width:50px}#live .paper .spot:not(.ac,.scene,.note,.event){padding:12px}
+.adopt{margin-top:14px}.adopt>div{flex:1;min-width:175px}.adopt b{color:#885020}
+
+
+.detail form{border-top:1px solid #d5e2dc;margin-top:12px;padding-top:12px}
+.detail form label{font-size:14px;display:block;color:#23514b}
+.detail form textarea{font:inherit;font-size:15px;color:#173335;line-height:1.65;width:100%;margin:6px 0 12px;padding:10px 12px;background:white}
+.detail .event p,#past .event p{white-space:pre-wrap;overflow-wrap:anywhere}
+.detail form button{font-size:14px}#notice{display:block;margin-top:10px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+#past{width:min(540px,94vw);padding:22px;max-height:80vh}#past h2{margin:20px 0 12px}
+.cond{margin-bottom:16px}.detail .ac{padding:14px 16px}.detail .ac summary{overflow-wrap:anywhere}
+@media(max-width:580px){.pair{grid-template-columns:1fr}#tabs button{font-size:13px}.adopt button{width:100%}.detail .ac .line{grid-template-columns:1fr;gap:5px}#live .paper{padding:13px}.mount{padding:9px}#heading h1{font-size:18px}.tools{margin-left:auto}}
+#heading{scroll-margin-top:82px}.pair button:focus:not(:focus-visible){outline:0}</style><style>
+.board{background:#fff0d8}.headline{position:relative}.board .goal{font-size:clamp(20px,2.6vw,30px);letter-spacing:.02em}.caption{letter-spacing:.1em}.heroart{position:absolute;width:100%;height:100%;inset:0}.frame{border:1px solid #cbded6;background:white;padding:15px;border-radius:12px;margin-top:12px}.frame h3{margin:6px 0}.frame p{font-size:15px}.frame .line{grid-template-columns:92px 1fr}.frame .scene{margin:8px 0}.frame .scene > svg{width:50px}.frame .scene p{font-size:14px}.frame .note{padding:10px 14px}.frame .note p{margin:0}.mini{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}.mini span{padding:10px;background:#edf6f1;border-radius:8px;flex:1;min-width:102px}.mini.column{display:grid}.mini span small{display:block}.event{border-left:3px solid #7aafa3;margin:12px 0;padding:4px 0 4px 14px;overflow-wrap:anywhere}.event p{white-space:pre-wrap}.event small{display:block}.actionbar{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}.actionbar button{flex:1;white-space:nowrap}.detail h2{margin:12px 0}#editor{width:min(860px,96vw)}#editor .choices button small{display:block;margin:7px 0 0;font-size:14px}#editor .trial .frame{color:var(--g)}#editor .sim{margin-top:8px}.leftcopy{font-size:14px;color:#49615b}.frame summary{padding:8px}.frame textarea{margin:6px 0}#editor .choices button strong{display:block}.labelrow{display:flex;justify-content:space-between;align-items:center;gap:8px}.detail .actions{margin-top:14px}.comparebox{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.comparebox>div{min-width:0}.comparebox .frame .scene > svg{display:none}.comparebox .frame .line{display:block}.comparebox .frame .line b{display:block}.comparebox .frame{padding:10px}.comparebox .frame .scene{padding:10px}.stacked{grid-template-columns:1fr!important}
+@media(max-width:750px){.heroart{top:auto;height:85px}.board{height:118px}.board .goal{font-size:18px}.comparebox{grid-template-columns:1fr}.frame .line{grid-template-columns:1fr}.actionbar button{white-space:normal}.detail h2{font-size:19px}}
+
+.locate{margin-top:14px}.guidebar{background:#fff5e1;border:1px solid #e9c992;padding:13px 15px;border-radius:13px;color:#583416;margin:12px 0 20px}.guidebar .row{gap:6px}.guidebar label{color:#8d4319}.guidebar p{font-size:14px;margin:4px 0 10px}.guidebar .options{margin:0;gap:6px}.guidebar button{font-size:14px}.guidebar .options button{padding:7px 12px}.guidebar .link{color:#74411d}.spot{outline:2px solid #ba5516!important;outline-offset:4px;scroll-margin:30px}.viewmode .detail{background:#fff;border-radius:0 18px 18px 0}.viewmode #content{padding:0 5px}.viewmode .actionbar,.viewmode #views{display:none}.viewmode #tabs{margin-bottom:14px}.viewmode .detail>.guidebar{margin-bottom:15px}
+#viewer{padding:0;overflow:hidden;width:min(920px,96vw);max-height:94dvh}#viewer[open]{display:flex;flex-direction:column}#viewer .head{padding:12px 20px;border-bottom:1px solid var(--line)}#viewer .guidebar{margin:12px 18px;flex:none}#viewer .lab{display:block;padding:8px 20px 22px}#viewer .choices button strong,#viewer .choices button small{display:block}#viewer .choices button small{margin-top:5px}#viewer .spot{border-radius:10px}#viewer .choices button[aria-pressed=true]:hover{background:#e7f6ed;color:#123d36}#viewer .choices{grid-template-columns:repeat(2,minmax(0,1fr))}#viewer .scroll{overflow:auto;min-height:0;padding:4px 0}#viewer .right{display:block}.demofoot{border-top:1px solid var(--line);padding:12px 20px}.finish{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.finish small{font-size:13px}.viewmode .finish{margin-top:22px}.viewmode .labelrow{display:none}.viewmode #content article h2{margin-top:0}.viewmode .note{margin-top:16px}.viewmode .spot{margin-block:16px}.viewmode .scene.spot{margin-block:17px}
+@media(max-width:740px){#viewer .choices{grid-template-columns:1fr}.guidebar .options button{font-size:13px;padding:6px 8px}.guidebar{padding:10px}#viewer .guidebar{margin:8px}#viewer .lab{padding:8px 14px}.guidebar .row b{font-size:14px}.demofoot{padding:8px}.finish .primary{width:100%}.guidebar .options{flex-wrap:wrap}.viewmode .detail{padding:12px}}
+#viewer[open]{inset:0;margin:0;width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;border:none;border-radius:0;background:#123c39;color:white;padding:0 max(16px,calc((100vw - 850px)/2));overflow:hidden}
+#viewer::backdrop{background:#123c39}.stagehead,.stageend{flex:none;padding:16px 2px}.stagehead h1{font-size:24px}.stageinfo,.stageend{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.stageinfo{margin-top:8px;color:#ebf6f1;font-size:14px}.key{color:#ffdaab}.key:before{content:"";display:inline-block;width:11px;height:11px;border:2px solid #ffa55f;border-radius:4px;vertical-align:-2px;margin-right:7px}.stagehead .options{margin:12px 0 0;gap:7px}.stagehead button{color:white;background:#224b48;border-color:#7ca39f}.stagehead button[aria-pressed=true],.stagehead button[aria-pressed=true]:hover{background:#c6f2e0;color:#103f38;border-color:#c6f2e0}.stagehead button[aria-pressed=true]:before{content:"✓  "}.stagebody{min-height:0;overflow:auto;background:white;border-radius:16px;box-shadow:0 5px 22px #041f1c33;overscroll-behavior:contain}.stageend small{color:#d2e5df}.stageend button{background:#d2f3e6;color:#083e38}.paper{padding:22px 30px 26px;color:#173335}.paper .trail{color:#47635f;font-size:14px;margin-bottom:10px}.trail b{font:bold 22px Georgia;color:#07594f}.paper .subhead{margin:10px 0 18px;border-bottom:1px solid #dce5df;color:#07594f;font-weight:700;padding-bottom:9px}.paper article h2{font-size:18px;margin:10px 0 16px}.paper .spot{outline:3px solid #be550e;outline-offset:4px}.paper .spot.event{padding:12px}.paper .spot.ac{margin:18px 0}.paper .scene{margin:20px 0}#viewer .paper .lab{padding:0}.stageend{padding:14px 2px}.paper .choices.spot{margin:18px 0 8px}.paper .input.spot{padding:6px}
+@media(max-width:570px){#viewer[open]{padding:0 10px}.paper{padding:14px 16px}.stagehead,.stageend{padding:10px 2px}.stagehead h1{font-size:19px}.stagehead button{font-size:12px;padding:7px}.stageinfo{gap:2px;font-size:12px}.stageend button{width:100%}.stageend small{font-size:12px}.paper .trail{font-size:12px}.paper h2{font-size:17px}.paper .trial{padding:12px}}
+
+#viewer[open],#viewer::backdrop{background:#e9efec;color:#173335}
+.stagehead h1{font-size:22px}.stageinfo,.stageend small{color:#39544e}.stagebody{box-shadow:0 3px 16px #173a3010;border:1px solid #c5d5ce}
+.stagehead button{color:var(--g);background:#fff;border-color:#94afa5}
+.stagehead button[aria-pressed=true],.stagehead button[aria-pressed=true]:hover,.stageend button{background:#07594f;color:white;border-color:#07594f}
+.stageend button:not(:disabled):hover{background:#033d36;color:white}.stagehead .exit{background:#fff;color:#07544c;border:1.5px solid #17695f;box-shadow:0 2px 4px #1733351a}.stagehead .exit:not(:disabled):hover{background:#cce8de;color:#073f39;border-color:#07544c}.stagehead .exit:not(:disabled):active{background:#b5dbcd;color:#073f39}.stagehead .exit:focus-visible{outline:3px solid #2354a1;outline-offset:3px}.key{color:#843a12;font-size:14px}.key:before{border-color:#ba5516}.paper .spot{outline-color:#ba5516}
+.poster .crumb{color:#44645d;font-size:14px}.poster h2{margin:8px 0 4px}.poster>p{font-size:15px;line-height:1.7}.mount{background:#e9efec;border-radius:14px;padding:12px 16px 16px;margin-top:14px}.mountbar{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#35534d;margin-bottom:10px}.mountbar .key{font-size:13px}.thumb{background:white;border-radius:10px;border:1px solid #c8d7d1;overflow:hidden;max-height:440px}.thumb .paper{zoom:.73;padding:20px 24px}.thumb .paper .trail{margin-bottom:6px}.thumb .paper .subhead{margin-bottom:10px}.thumb .paper h2{font-size:20px}.thumb .paper .line{grid-template-columns:110px 1fr;gap:8px;padding:9px 0}.thumb .paper .scene{padding:12px;display:flex}.thumb .paper .lab{display:block;padding:0}.thumb .lab .trial{padding:12px}.thumb .lab .right{display:block;padding:0}.thumb .lab .choices{grid-template-columns:1fr 1fr}.thumb .lab strong,.thumb .lab small{display:block}.thumb .paper .note{padding:10px 14px}.thumb .paper .input{margin:10px 0}.thumb .paper .spot{outline-offset:3px}.thumb .lab textarea{height:48px}.thumb .paper .scene > svg{display:block;width:58px}
+@media(max-width:570px){.thumb .paper{zoom:.68;padding:15px}.thumb .paper .line{grid-template-columns:1fr;gap:2px}.thumb .paper .lab .choices{grid-template-columns:1fr}.mount{padding:10px}.poster .actionbar{display:grid;grid-template-columns:1fr}.poster .primary{grid-row:1}.thumb{max-height:none}.thumb .paper .scene > svg{width:40px}}
+#inbox,.sender,.arrivaltext,.mailnav,.mailbuttons,.mailfoot,.mailtop,.reply,.senderline{display:flex;align-items:center;gap:10px}
+#inbox{font-size:14px;padding:7px 12px}#inbox svg{width:19px;height:19px}#inbox span{background:#a4421d;color:white;border-radius:18px;padding:0 7px}#arrival:empty{display:none}.post{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #b6d6ca;padding:14px 17px;border-radius:15px;margin-top:15px;box-shadow:0 3px 12px #14383006}.post p{font-size:15px}.post .msg{flex:1}.post b{font-size:16px}.post small{font-size:13px}.post button{white-space:nowrap}.avatar{display:grid;place-items:center;width:41px;height:41px;background:#10584e;color:#fff4d8;border-radius:50% 50% 50% 12px;flex:none;font:italic bold 26px Georgia}.avatar i{color:#ffd287}.senderline{color:#07594f;font-size:14px;font-weight:700}.senderline span{background:#ffeedb;color:#803a13;font-size:12px;padding:1px 8px;border-radius:10px}.arrivaltext{align-items:flex-start;flex:1}
+#letters{width:min(950px,96vw);padding:0;border-radius:18px;max-height:94dvh;overflow:hidden}
+#letters[open]{display:flex;flex-direction:column}#letters::backdrop{background:#102f30a6}.mailtop,.mailfoot{padding:14px 20px;justify-content:space-between;flex:none}.mailtop{border-bottom:1px solid var(--line)}.mailtop button{padding:4px 11px}.mailtop h2{font-size:19px}.mailbody{display:grid;grid-template-columns:245px minmax(0,1fr);overflow:auto;overscroll-behavior:contain}.mailnav{background:#f4f7f4;flex-direction:column;align-items:stretch;padding:16px 12px;gap:8px}.mailnav button{padding:13px 11px;text-align:left;line-height:1.6;background:transparent;color:#183a38;border:1px solid transparent}.mailnav button small{display:block;font-weight:400;font-size:13px}.mailnav button[aria-pressed=true],.mailnav button[aria-pressed=true]:hover{background:#e1f1e9;color:#124c46;border-color:#32816e}.mailnav button:hover{border-color:#86a39b}.mailnav>small{padding:0 8px}.mailnav .unread{color:#943d15;font-weight:700}.mailnav .mark{display:inline-block;width:7px;height:7px;margin:0 6px 2px 0;background:#bc5026;border-radius:50%}.letter{padding:22px 26px;min-width:0}.letter h2{font-size:22px;margin:14px 0 7px}.letter p{font-size:15px;line-height:1.8}.letter .sender b,.letter .sender small{display:block}.letter .sender small{font-size:13px}.change{background:#edf6f1;border-radius:13px;padding:15px 17px;margin:15px 0}.change b{color:#07594f;font-size:15px}.change p{margin-top:4px}.letter details{border-top:1px solid var(--line);padding:12px 0}.letter summary{font-size:15px}.letter details p{margin:7px 0}.letter blockquote{margin:9px 0;padding:10px 13px;border-left:3px solid #c56032;background:#fff5e8;font-size:15px}.letter blockquote small{display:block;font-size:13px;color:#754327}.letter .impact{margin:15px 0}.letter .impact small{color:#07594f;font-weight:700}.letter .impact p{margin:3px 0}.mailfoot{border-top:1px solid var(--line);flex-wrap:wrap}.mailbuttons{flex-wrap:wrap;gap:7px}.mailbuttons button{font-size:14px}.mailbuttons .primary{padding-inline:19px}.reply{justify-content:space-between;flex-wrap:wrap}.mailfoot small{font-size:13px}.letter .good,.letter .note{font-size:14px;margin:12px 0}.letter .good{padding:14px}.letter textarea{min-height:92px;font-size:14px}.letter .tag{font-size:13px}.letter .line{grid-template-columns:90px 1fr;font-size:14px}.mailnav .sublabel{margin-top:10px;line-height:1.65;font-size:13px}.mailnav .link{padding:6px 8px;text-decoration:underline}
+@media(max-width:740px){.post{align-items:stretch;flex-direction:column;padding:12px}.post .mailbuttons{justify-content:flex-end}.mailbody{display:block}.mailnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px;gap:4px}.mailnav>small,.mailnav .link{display:none}.mailnav button{font-size:13px;padding:6px}.mailnav button small{font-size:11px}.letter{padding:14px}.letter h2{font-size:19px}.mailfoot,.mailtop{padding:10px 12px}.mailfoot{gap:6px}.mailbuttons{gap:6px}.mailbuttons button,.mailbuttons .primary{padding:7px 10px;font-size:13px}.mailtop h2{font-size:16px}.mailfoot small{font-size:12px}#inbox{padding:5px 7px;gap:5px;font-size:13px}.post .avatar{width:34px;height:34px}.post p{font-size:14px}.mailtop .tag{display:none}header{gap:4px}header>div{font-size:13px}.logo{font-size:20px}}
+
+[hidden]{display:none!important}.homebar{position:sticky;top:0;background:#f6f7f3f7;z-index:5;padding:11px 0}.homebar #switcher{gap:2px}.homebar #switcher button{padding:7px 19px}#hostbar{scroll-margin-top:76px}.assist{display:flex;gap:12px;align-items:center;padding:11px 16px;background:white;border:1px solid #d1e0d9;border-radius:14px;margin-top:14px}.assist>div:nth-child(2){flex:1}.assist b{color:var(--g);font-size:14px}.assist p{font-size:15px}.assist button{flex:none}.workspace{margin-top:12px}.assist .avatar,.ai .avatar{height:33px;width:33px;font-size:21px}.assist.trying{background:#fff2de;border-color:#e7cba7}.assist.trying b{color:#793e1c}.backchat{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}.chatfocus #convo{max-width:790px;margin:18px auto}.chatfocus .board{height:100px}.chatfocus .goal{font-size:21px}.me{margin:17px 0 18px auto;max-width:86%;background:#e0eee7;border-radius:17px 17px 4px 17px;padding:10px 16px;white-space:pre-wrap;overflow-wrap:anywhere;width:fit-content}.ai{display:grid;grid-template-columns:34px minmax(0,1fr);gap:11px;margin:14px 0;scroll-margin-top:90px}.ai .who{color:#0c5449;font-size:14px;font-weight:700;margin-bottom:5px}.bubble{padding:15px 18px;background:white;border:1px solid #cdded6;border-radius:16px;margin-top:12px;box-shadow:0 4px 15px #19373005}.bubble .options{margin:9px 0}.bubble .scene{margin:10px 0}.bubble h3{margin:8px 0}.bubble .line{font-size:15px}.bubble .note{margin:9px 0}.bubble .actions,.ai .actions{justify-content:flex-start;gap:8px;margin-top:12px}.bubble .actions button{flex:initial}.promptline{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.promptline button{border-radius:20px;padding:8px 13px}.contextline{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between;padding-bottom:9px;border-bottom:1px solid var(--line)}.markchange{border-left:4px solid #a04c1e;padding-left:14px;margin:10px 0}.snapshot{border-radius:12px;padding:10px 14px;background:#f4f7f4}.snapshot .scene{background:#e0f0e9}.snapshot .scene > svg{width:54px}.snapshot .note{padding:10px}.snapshot .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.snapshot .opts button{padding:12px;text-align:left}.snapshot details{padding:10px;border-bottom:1px solid #d2ded6}.snapshot .input{margin:5px 0}.snapshot p{font-size:15px}.bubble .tag{font-size:13px}.bubble .labelrow{gap:8px;flex-wrap:wrap}.write{margin-top:14px}.write textarea{font-size:15px}.subtle{font-size:14px;color:#48635e}.chatfocus .contextline .link{font-weight:600}.ai .actions .link{padding:6px}.focusq{outline:2px solid #b66023;outline-offset:2px}.detail #views{margin-top:12px}.bubble .options button{font-size:14px;padding:7px 13px}.ai p.long{white-space:pre-wrap;overflow-wrap:anywhere}.ai .choices button small{display:block}.homebar .seg button[aria-pressed=true]{background:white;color:#07594f}
+@media(max-width:740px){.homebar{gap:4px}.homebar #switcher button{font-size:13px;padding:6px 11px}#switcher{width:auto}.homebar #inbox{font-size:0;gap:3px}.homebar #inbox span{font-size:12px}.assist{flex-wrap:wrap;padding:11px}.assist .avatar{display:none}.assist>div:nth-child(2){flex-basis:100%}.assist p{font-size:14px}.assist button{padding:6px 12px}.ai{grid-template-columns:1fr;gap:0}.ai .avatar{display:none}.bubble{padding:12px}.ai .actions button{font-size:13px;padding:8px}.chatfocus .board{height:117px}.chatfocus .goal{font-size:17px}.snapshot .opts{grid-template-columns:1fr}.snapshot{padding:9px}.contextline b{font-size:14px}.promptline button{font-size:13px}.me{max-width:94%}}
+
+.homebar{position:static;background:#f6f7f3}
+@media(min-width:921px){
+.workspace{grid-template-columns:34% minmax(0,1fr);align-items:stretch}
+.workspace aside{padding:0;min-width:0}
+.rail{position:sticky;top:0;display:flex;flex-direction:column;padding:20px 14px;max-height:calc(100dvh - 76px)}
+.rail h3,.rail #sort{flex:none}
+.rail #list{min-height:0;overflow-y:auto;padding:3px;margin:-3px;scroll-padding-block:4px}
+.rail #list button:focus-visible{outline-offset:0}
+@media(max-height:740px){.rail{padding-block:13px}.rail h3{margin-bottom:10px}.rail #sort{margin-top:12px}.rail .item{padding-block:9px}}
+}
+@media(max-width:920px){.rail{display:contents}}
+#zoom{background:white;color:#06584f;border:1px solid #48847a;font-size:14px;padding:7px 11px}
+#zoom:hover{background:#e1f3ed}.mountbar{gap:8px;flex-wrap:wrap}
+
+.suggest{margin-top:18px;border-radius:14px;padding:18px;background:#fff4e2;color:#60351d}
+.suggest .row>b{color:#8c410f}.suggest h3{font-size:17px;margin:11px 0 4px;color:#432f23}
+.suggest p{margin-bottom:10px}.suggest .line{border-color:#e9d9bf;color:#293f3b}
+.suggest .decide{justify-content:flex-end;margin-top:15px}.receipt{margin-top:14px;color:#07594f}
+#viewer .stagehead .options{display:flex;flex-wrap:wrap}
+#viewer .stagehead .options button[aria-pressed=true]{background:#07594f;color:white}
+#viewer .stagebody{margin-bottom:18px}
+#viewer .ac{padding:15px 17px}
+#viewer .spot:not(.scene,.note,.ac,.event){padding:14px;margin:12px 0}
+#viewer .stagehead button.exit{background:white;color:#07594f;border-color:#07594f}
+#viewer .stagehead button.exit:hover,#viewer .stagehead .options button[aria-pressed=false]:hover{background:#d6e8e1;color:#064b43}
+@media(max-width:540px){#zoom{font-size:12px}.suggest .line{grid-template-columns:1fr;gap:3px}.suggest{padding:13px}}
+.paper.marker .spot{outline:none!important;border-left:4px solid #b44716;padding-left:14px}
+.paper.marker .spot:before{content:"変更箇所";display:block;font-size:12px;color:#92360e;font-weight:bold;margin-bottom:6px}
+.paper.marker .spot.scene,.paper.marker .spot.pair{position:relative;margin-top:36px!important}
+.paper.marker .spot.scene:before,.paper.marker .spot.pair:before{position:absolute;top:-25px;left:0}
+.paper.marker details.spot:before{display:none}.paper.marker details.spot summary:before{content:"変更箇所";color:#92360e;font-size:12px;white-space:nowrap}
+
+:is(.paper,.consult) .tip{display:flex;gap:9px;align-items:center;color:#284e71;font-size:14px;font-weight:600;line-height:1.6;background:#edf4fb;padding:10px 13px;border-radius:10px;margin:0 0 18px}
+.tip svg,.pin svg{flex:none}
+:is(.paper,.consult) .target{position:relative;cursor:pointer;scroll-margin:12px}
+:is(.paper,.consult) article .target:not(details){padding-right:41px!important}
+:is(.paper,.consult) article .target>summary{padding-right:42px}
+:is(.paper,.consult) article .pin{position:absolute;right:4px;top:50%;transform:translateY(-50%);border-radius:50%;display:grid;place-items:center;width:31px;height:31px;padding:0;color:#245481;background:white;border:1px solid #86a7c8;opacity:0;transition:opacity .12s;z-index:1}
+:is(.paper,.consult) article details > summary .pin{top:50%}
+:is(.paper,.consult) article .target:hover .pin,:is(.paper,.consult) article .target.picked .pin,:is(.paper,.consult) article .pin:focus-visible{opacity:1}
+:is(.paper,.consult) article .target:hover:not(.picked){box-shadow:0 0 0 2px #86aace;border-radius:9px}
+:is(.paper,.consult) article .target.picked,.paper.marker article .target.picked{outline:2px solid #235f9b!important;outline-offset:2px;border-radius:9px;background:#eff6ff;color:#143756}
+:is(.paper,.consult) article .picked .pin,:is(.paper,.consult) article .pin:hover{background:#245c96;color:white;border-color:#245c96}
+:is(.paper,.consult) .reference{background:#f1f6fc;border:1px solid #bad0e7;border-radius:12px;padding:12px 16px;margin:13px 0 18px;color:#153f65;scroll-margin:16px;font-size:14px}
+:is(.paper,.consult) .refhead,:is(.paper,.consult) .refrow{display:flex;align-items:center;gap:8px}
+:is(.paper,.consult) .refhead b{color:#144677}
+:is(.paper,.consult) .cancelRef{background:transparent;border:0;font-size:21px;color:#22496c;margin-left:auto;line-height:1;padding:4px 7px}
+:is(.paper,.consult) .cancelRef:hover{background:#dfeaf6}
+:is(.paper,.consult) .where{margin:4px 0 11px;font-weight:600;overflow-wrap:anywhere}
+:is(.paper,.consult) .refrow{justify-content:space-between;flex-wrap:wrap}
+:is(.paper,.consult) .refrow small{color:#36546e;font-size:13px;flex:1 1 175px}
+:is(.paper,.consult) .carry,:is(.paper,.consult) .carry:hover{color:white;background:#22588d;border:0;padding:9px 14px;font-size:14px}
+:is(.paper,.consult) .carry:hover{background:#133f6b}
+:is(.paper,.consult) .reference pre{white-space:pre-wrap;font:inherit}
+@media(hover:none),(max-width:650px){:is(.paper,.consult) article .pin:focus-visible{opacity:1}:is(.paper,.consult) .reference{padding:10px 12px}}
+
+:is(.paper,.consult) article .pin.ongoing{opacity:1;background:#245c96;color:white}
+:is(.paper,.consult) .reference{padding:12px 15px 14px;background:#f4f8fc}
+.refhead small{margin-left:auto;font-size:12px;color:#50647a}:is(.paper,.consult) .refhead .cancelRef{margin-left:0}
+.reference .turns{max-height:225px;overflow:auto;overscroll-behavior:contain;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.reference .question{margin:12px 0 10px auto;max-width:85%;width:fit-content;padding:7px 13px;background:#dcebf9;border-radius:14px 14px 3px;color:#123c63}
+.reference .response{display:flex;gap:10px;padding:4px 4px 8px 0;color:#173335;font-size:15px}
+.reference .response span{flex:none;width:26px;height:26px;background:#07594f;color:white;border-radius:50%;font:italic bold 19px/26px Georgia;text-align:center}
+.reference .quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.reference .quick button{border:1px solid #9eb7d1;color:#204f7b;font-size:13px;border-radius:18px;padding:6px 11px}
+.reference .quick button:hover{background:#e4f0fc}
+.reference .compose{display:flex;align-items:flex-end;gap:6px;margin-top:10px;background:white;border:1px solid #849fb9;padding:6px;border-radius:12px}
+.reference .compose:focus-within{border-color:#22588d;box-shadow:0 0 0 1px #22588d}
+:is(.paper,.consult) .compose textarea{padding:6px;line-height:1.6;min-height:35px;flex:1;min-width:0;margin:0;resize:none;border:0;outline:0;box-shadow:none;font-size:15px}
+:is(.paper,.consult) .compose button{background:#16548a;color:white;border:0;white-space:nowrap;padding:8px 14px;font-size:14px}
+:is(.paper,.consult) .compose button:disabled{background:#e5edf4;color:#526578;opacity:1}
+@media(max-width:560px){:is(.paper,.consult) .reference{padding:10px}.refhead{flex-wrap:wrap}.refhead small{order:4;width:100%}:is(.paper,.consult) .refhead .cancelRef{margin-left:auto}.reference .turns{max-height:145px}:is(.paper,.consult) .compose button{padding:7px 9px}}
+
+#content .reference .compose textarea{padding:6px;margin:0}
+:is(.paper,.consult) .target{min-height:34px}
+:is(.paper,.consult) summary.target{cursor:pointer;line-height:1.5}
+:is(.paper,.consult) .target .pin{margin:0}
+:is(.paper,.consult) article .target:hover>.pin,:is(.paper,.consult) article .pin:focus-visible,.showpins :is(.paper,.consult) article .pin{opacity:1}
+#content .note .pin{padding:0}
+#content .consultHint{font-size:13px}
+#heading .tools{gap:6px}
+#heading .tools button{padding:6px 9px}
+#heading .tools button[aria-pressed=true]{background:#215888;color:white}
+#content .reference .refhead{flex-wrap:wrap}
+#content .reference .refhead b{max-width:85%;overflow-wrap:anywhere}
+#content .reference .turns{font-size:14px}
+#content .suggest .reference p{margin:0}
+#content .reference .quick button,#viewer .reference .quick button{background:white}
+#content .reference .quick button:hover,#viewer .reference .quick button:hover{background:#dfedf9}
+#content .ac .reference{margin-top:9px}
+@media(max-width:640px){#content .reference .refhead b{max-width:72%}.paper .tip{font-size:13px}.paper article .pin{opacity:0}}
+:is(.paper,.consult) article :is(.line,summary,h2,h3).target{padding-left:10px}.pin{transition:none!important}
+#content .reference .quick button.toDiff,#viewer .reference .quick button.toDiff{color:white;background:#07594f;border-color:#07594f}
+#proposal{width:min(580px,95vw);max-height:92dvh;padding:22px;color:#163635}
+#proposal h2{font-size:19px;margin:18px 0}
+#proposal .origin,#proposal .old,#proposal .after{padding:13px 15px;margin:10px 0;border-radius:12px;background:#f3f5f4}
+#proposal .origin{background:#eff5fc;color:#194772}#proposal .after{background:#e4f3ec;color:#074d42}
+#proposal p,#proposal pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0;font:inherit}#proposal pre{font-size:14px;padding:12px;background:#f3f5f4}
+#proposal details{padding:12px 0;margin:10px 0 14px;border-block:1px solid #d5e2dd}#proposal .decide{margin-bottom:10px}
+#content .changedNow{background:#e4f5ee;border-radius:10px} .doneBar{color:#07594f;font-weight:bold;font-size:14px;text-align:right;margin:12px 0}.doneBar button{font-size:13px}
+#letters .letter h2{margin:5px 0 12px;font-size:21px}
+.proposal{background:#e7f4ef;padding:13px 16px;border-radius:12px;font-weight:600;color:#164639}
+.evidence{border:1px solid #d4e2db;margin:16px 0;padding:16px;border-radius:13px}
+.kpi small{display:block;font-size:13px}.kpi strong{font-size:23px;color:#07594f;white-space:nowrap}
+.sequence{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:12px 0 5px}
+.sequence span{background:#edf2f0;border-radius:5px;text-align:center;padding:4px 0;font-size:13px;color:#445e58}
+.sequence .match{background:#076151;font-weight:bold;color:white}
+.questionList{margin-top:13px}.excerpt{border-left:3px solid #81aea1;padding-left:11px;margin:10px 0}.letter .excerpt p{margin:0;line-height:1.6}
+.letter .evidence details{padding:11px 0 0}.letter .evidence summary{font-size:14px}
+.hypothesis,.measure{padding:12px 15px;border-radius:10px;background:#fff4e4;color:#683613;margin-top:12px}
+.measure{background:#f1f5f4;color:#1c433d}.measure p,.hypothesis p{margin:4px 0}
+@media(min-width:741px){.mailnav{position:sticky;top:0;align-self:start;height:100%}}
+@media(max-width:580px){.evidence{padding:11px}.sequence{gap:2px}.sequence span{font-size:11px}}
+
+.board[hidden]{display:none!important}.retro{margin-top:4px;margin-bottom:8px}.retro .item em{font-size:12px;font-style:normal;display:block;margin-top:5px;color:#526b64}
+.retro .sourceQuote{border-left:3px solid #80b3a5;padding:4px 14px;margin:16px 0 10px}
+.sourceQuote b{font-size:13px;color:#245d54}.sourceQuote p{margin:5px 0}.sourceQuote .link{font-size:13px}
+.retro .event{padding:10px 15px;background:#f4f8f6;border-radius:0 10px 10px 0}
+.retro .event p{margin:4px 0}.retro .event small{color:#315e55}
+.retro .sources{padding:15px;border:1px solid var(--line);border-radius:12px;margin-top:14px}
+.sources .excerpt{padding-left:12px;margin-top:14px}
+.retro .decisions{justify-content:flex-end;gap:8px;margin:18px 0 8px}.decisions b{margin-right:auto;color:#07594f}
+.retro .detail .line{grid-template-columns:115px minmax(0,1fr)}
+.retro .detail .line span{overflow-wrap:anywhere}
+@media(max-width:680px){.retro .detail .line{grid-template-columns:1fr;gap:5px}.retro .decisions button{padding:8px;font-size:13px}}
+#duonav{display:flex;background:#e4ede8;border-radius:14px;padding:4px}#duonav button{border:none;background:transparent;padding:8px 22px}#duonav button[aria-pressed=true],.duo .primary:not(:disabled){background:#07594f;color:#fff}.item.featured{width:100%;margin-bottom:9px;flex-shrink:0}.featured svg,.bridge svg,.originRow svg{width:42px;height:42px;flex:none}.duo{font-size:15px;line-height:1.65;overflow-wrap:anywhere}.originRow,.advice,.canvas,.writeDuo,.bridge,.chips{display:flex;align-items:center;gap:12px}.originRow,.manual,.askDuo,.canvas,.bridge{padding:14px 16px;border-radius:13px;background:#eaf4ef}.originRow button,.bridge span:last-child{margin-left:auto;flex:none}.duo small{font-size:13px;color:#45625e;display:block}.advice{align-items:flex-start;margin:18px 0 14px}.advice .avatar{background:#07594f;color:white;border-radius:50%;min-width:34px;height:34px;text-align:center;font:italic bold 24px/34px Georgia}.duo p{margin:4px 0}.duoOptions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(182px,100%),1fr));gap:9px;margin:12px 0}.duoOptions button{text-align:left;padding:12px 14px;color:#183335;line-height:1.6}.duoOptions button[aria-pressed=true]{background:#e3f3ed;box-shadow:inset 0 0 0 1px #07594f;border-color:#07594f;color:#05483f}.duoOptions em{display:inline-block;margin-left:8px;color:#863809;background:#ffeed4;border-radius:6px;padding:1px 6px;font:600 12px/1.7 sans-serif}.duoOptions small{font-weight:400;margin-top:3px}.manual,.canvas{background:#f1f4f2;margin:12px 0}.canvas{justify-content:space-between;background:#e7eeeb}.canvas.night{background:#233f3d;color:white}.canvas .mockBtn,#viewer .exit.mockBtn{background:white;border:2px solid #07594f;color:#07594f}.canvas .solid,#viewer .exit.solid{background:#07594f;color:white;border-color:white}.canvas .soft,#viewer .exit.soft{background:#effaf6;color:#07594f;border:1px solid #346963}.mockBtn.big{min-height:52px;padding-inline:20px}.askDuo{background:#f7f9f8;border:1px solid #d7e3de;margin:16px 0}.chips{gap:6px;flex-wrap:wrap;margin:9px 0}.chips button{font-size:13px;padding:5px 10px;min-height:30px;border-radius:18px}.writeDuo textarea{flex:1;min-width:0;min-height:44px;margin:0;padding:10px;font:inherit;line-height:1.5}.writeDuo button{flex:none}.want{width:fit-content;max-width:92%;margin:16px 0 0 auto;padding:8px 15px;border-radius:14px 14px 0 14px;background:#e7effa;white-space:pre-wrap}.checkrow{margin:14px 0}.bridge{width:100%;text-align:left;background:#fff4e1;border:1px solid #f0d8ae;margin-top:18px}.bridge b{font-size:15px}.bridge small{color:#863809}.duo .primary:disabled{background:#e1ece7;color:#36544e}#heading{scroll-margin-top:12px}
+@media(max-width:640px){.homebar{flex-wrap:wrap}#duonav{order:3;width:100%}#duonav button{flex:1;padding:7px}#inbox{width:auto;font-size:13px}.duoOptions{grid-template-columns:1fr}.originRow,.canvas,.writeDuo{flex-wrap:wrap}.writeDuo textarea{flex-basis:100%}.writeDuo button{width:100%}.originRow svg{display:none}.duo small{font-size:12px}.duo .row{flex-wrap:wrap}.duo .checkrow button{width:100%}#tabs button{font-size:12px;padding-inline:3px;white-space:normal}}aside :is(#list,#select) button.item:is(:hover,[aria-pressed=true]){background:#e1f3ec;color:#103f39;border-color:#07594f}aside :is(#list,#select) button.item:is(:hover,[aria-pressed=true]) :is(small,em){color:#36554f}aside #select button.item{width:100%;white-space:normal}aside #select button.item svg{flex:none;width:36px;height:36px}.retro .rail{max-height:calc(100dvh - 20px)}#content .duoOptions button:not(:disabled):hover{background:#eff7f4;color:#153f39;border-color:#07594f}#content .duoOptions button[aria-pressed=true],#content .duoOptions button[aria-pressed=true]:hover{background:#dff2ea;color:#05483f;border-color:#07594f;box-shadow:inset 0 0 0 1px #07594f}#content .duoOptions button small{color:#344f4a}#content .duoOptions button[aria-pressed=true]:hover{background:#d0e9df}#content .duoOptions button:focus-visible{outline:3px solid #215b99;outline-offset:2px}.duo #exchange{scroll-margin:18px}.duo .scene svg{flex-shrink:0}.duo .note button{margin-top:10px}.duo #effect{margin-top:24px;border-top:1px solid #cadeD6;padding-top:10px}#duonav button[aria-pressed=true]:hover{background:#06483f;color:white}#scope{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:4px;background:#e3ece7;border-radius:12px;margin:0 0 14px;flex:none}#scope button{border:none;background:transparent;padding:7px;color:#154f48}#scope button[aria-pressed=true]{background:white;color:#064d44;box-shadow:0 1px 5px #17363124}#scope button:hover{background:#f5fffb}.share .eyeline,.share .metrics div,.shareActions,.shareCheck{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.share .eyeline{justify-content:space-between;margin-bottom:14px}.eyeline b{color:#09584c;background:#e8f4ee;padding:3px 10px;border-radius:8px;font-size:13px}.share .metrics{border:1px solid #d6e4de;border-radius:14px;padding:14px 18px;margin:16px 0}.metrics div{margin:7px 0}.metrics strong{font-size:25px;color:#07594f}.metrics i{color:#637872;margin-inline:10px}.shareActions{justify-content:flex-end;margin:17px 0 10px}.share .sampleRule{padding:10px 13px;background:#fff;border-left:3px solid #448579;margin:9px 0 0}.shareCheck{flex-wrap:nowrap;padding:14px 0;cursor:pointer}.shareCheck input{width:18px;height:18px;accent-color:#07594f;flex:none}.share .scene svg{width:62px}.share .note{margin-top:12px}.share .advice{margin-top:19px}.share .manual{padding:15px}.share .line{padding-block:12px}@media(max-width:600px){.shareActions button{width:100%}.metrics i{margin:0}.metrics div{font-size:13px}.share .scene svg{width:40px}.share .metrics{padding:10px}}#mirror,.verify,.evidence{font-size:15px;line-height:1.65;color:#183335;overflow-wrap:anywhere}#mirror small,.verify small{display:block;font-size:13px;color:#425f59}#mirror .cases{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}#mirror .cases button{background:white;color:#15433c;font-size:13px;padding:7px 11px;border-radius:16px}#mirror .cases button:hover{background:#f0f6f2}#mirror .cases button[aria-pressed=true]{background:#dcf1e9;color:#07483f;box-shadow:inset 0 0 0 1px #07594f;border-color:#07594f}#mirror .promptLine{padding:13px 16px;border-radius:12px;background:#f2f5f3;margin-bottom:12px}.versions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.version{padding:16px;border-radius:14px;background:#f4f5f3;border:1px solid #d6dfda;display:flex;flex-direction:column}.version.new{background:#e7f5ee;border-color:#91bbad}.version>b{color:#495955}.version.new>b{color:#06574e}.version p{margin:8px 0 14px}.version .output{background:#fff;border-radius:9px;padding:13px;flex:1}.output>small{margin-bottom:6px;font-weight:bold}.insight{padding:12px 15px;border-radius:10px;background:#fff3de;color:#753416;margin:12px 0!important}.mini>*{display:block}.mini .marked{display:block;border:2px solid #be4b10;border-radius:7px;padding:6px;margin:8px 0}.swatch{border-radius:8px;display:grid;gap:5px;background:#eef2f0;padding:10px}.swatch.good{color:#05483e;background:#ddf1ea;box-shadow:inset 0 0 0 2px #07594f}.swatch.poor{color:#fff;background:#123f39}.swatch.poor span{color:#526d66}.criterion,.evidence{padding:14px 17px;background:#f3f7f5;border-radius:12px;margin:12px 0}.criterion p{margin:6px 0 0}.evidence summary{cursor:pointer;color:#07594f;font-weight:bold}.evidence[open] summary{margin-bottom:14px}.evidence .metrics{background:white}#mirror{margin-bottom:16px}.share .eyeline{margin-bottom:7px}.shareActions{flex-wrap:wrap}@media(max-width:610px){.versions{grid-template-columns:1fr}.version{padding:12px}#mirror .cases button{font-size:12px;padding:6px 9px}}main:has(.retro) footer button{display:none}@media(min-width:611px){#mirror .versions{row-gap:0}#mirror .version{display:grid;grid-template-rows:subgrid;grid-row:span 3;min-width:0}#mirror .version p{align-self:start}}main{display:flex;flex-direction:column;height:100dvh;min-height:630px}main>.homebar,main>.board,main>footer{flex:none}main>.workspace,main>.workspace.retro{flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr);margin:12px 0 0;overflow:hidden}main>footer{height:56px;padding:6px 0}.workspace aside,.workspace .detail{min-height:0}.workspace .rail{position:static;height:100%;max-height:100%}.rail #list{align-content:start;scrollbar-width:thin;overscroll-behavior:contain}.workspace .detail{display:flex;flex-direction:column;padding-bottom:0;overflow:hidden}#heading,#tabs{flex:none}#tabs:empty{display:none}#content{flex:1 1 0;min-height:0;overflow:auto;scrollbar-gutter:stable;scrollbar-width:thin;overscroll-behavior:contain;padding:3px 12px 22px 3px;margin:-3px -12px 0 -3px;scroll-padding:10px;overflow-anchor:none}#content>:first-child{margin-top:0}#content:focus-visible{outline:2px solid #347394;outline-offset:-2px;border-radius:8px}#content:has(.noTeam){display:flex;flex-direction:column;border-top:1px solid #dce5df;margin-top:15px;padding-top:16px}.noTeam{text-align:center;max-width:370px;margin:auto;padding:20px 4px}.noTeam svg{width:66px;height:66px}.noTeam p{margin:8px auto 20px;color:#405f59}.noTeam h2{margin:9px 0 6px}.workspace:has(.noTeam) #heading .tools{display:none}#select{position:relative}#select[open]>div{position:absolute;top:100%;left:0;right:0;background:white;border:1px solid #b3ccc3;padding:0 8px 8px;max-height:min(42dvh,370px);overflow:auto;border-radius:10px;z-index:6;box-shadow:0 5px 18px #19343020}#select[open]>div .item{display:flex}#list .item{flex:none}
+@media(max-height:800px) and (min-width:921px){main>.board{height:94px}.workspace .detail{padding-top:14px}#tabs{margin:10px 0 14px}main>footer{height:48px}}
+@media(max-width:920px){main>.workspace{display:flex;flex-direction:column}main>.workspace aside{padding:10px 14px;flex:none}.workspace .detail{flex:1}.workspace .rail{display:contents}.workspace aside h3{display:none}#scope{margin-bottom:7px}#scope button{min-height:30px;padding:4px 6px}#select{padding:7px 10px}#tabs{margin:10px 0 12px}#content{margin-right:-7px;padding-right:7px}main>footer{height:64px;font-size:12px;gap:2px}main>footer span{flex:1}main>.board{height:97px}main{min-height:720px}}
+@media(max-width:640px){main>.board{height:78px;padding:0;align-items:center}main>.board .heroart,main>.board .caption{display:none}main>.board .goal{font-size:16px;margin:0}main>.workspace,main>.workspace.retro{margin-top:8px}.homebar{padding:6px 0}.workspace .detail{padding-top:11px}#heading h1{margin:0;font-size:17px}#heading{gap:5px}main>footer button{font-size:12px;padding:4px}#content:has(.noTeam){margin-top:9px;padding-top:8px}.noTeam{padding:8px 0}.noTeam svg{width:45px;height:45px}}.noTeam svg{border-radius:16px}.workspace .rail #list .item{padding:9px 8px;gap:8px}.workspace .rail #list .item small{line-height:1.55}.workspace .rail #list .item em{margin-top:2px}.workspace .rail #list .item>svg{width:40px;height:40px}#heading{min-height:40px}@media(max-width:640px){main>.homebar{height:106px;display:grid;grid-template-columns:1fr auto;grid-template-rows:44px 44px;gap:5px;align-content:center}#duonav{grid-column:1/-1}#inbox{height:40px}main>.board .goal{line-height:1.35}.homebar .logo{font-size:23px}}main>.board .headline{max-width:61%;display:grid;justify-items:center;gap:3px;padding:0 3px}main>.board .goal{font-size:clamp(17px,2.04vw,23px);margin:0;line-height:1.45;letter-spacing:0;text-wrap:balance}main>.board .caption{display:block;font-size:13px;letter-spacing:.05em}#aim{position:absolute;inset:0;z-index:1;width:100%;height:100%;border:0;background:transparent;box-shadow:none;border-radius:16px}#aim:hover{background:#06554c05;box-shadow:inset 0 0 0 2px #42786b}#aim:focus-visible{outline:3px solid #185493;outline-offset:-4px}.peek{color:#06534b;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px}.peek:after{content:"";width:6px;height:6px;transform:rotate(45deg);border-right:1.5px solid;border-top:1.5px solid}#aimInfo{width:min(585px,94vw);padding:0;max-height:90dvh;overflow:hidden}#aimInfo[open]{display:flex;flex-direction:column}.aimTop{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;background:#fff1da;padding:22px 25px;flex:none}.aimTop button{flex:none;color:#07594f;background:white;border-color:#548079}.aimTop small{color:#85370e;font-weight:bold}.aimTop h2{margin:6px 0 0;font-size:21px;line-height:1.5}.aimText{overflow:auto;padding:22px 25px 26px;line-height:1.8;font-size:15px}.aimText h3{margin:0 0 4px;color:#07594f;font-size:16px}.aimText p{margin:0;white-space:pre-line}.learn{background:#eaf5f0;border-radius:13px;padding:16px 18px;margin:18px 0}.learn small{display:block;margin-top:8px;color:#375a52}
+@media(max-width:920px),(max-height:800px){main>.board{padding-top:0;align-items:center}main>.board .headline{gap:1px}main>.board .goal{font-size:clamp(15px,1.85vw,20px)}main>.board .caption{font-size:12px}}
+@media(max-width:760px){main>.board .heroart{display:none}main>.board .headline{max-width:100%;padding:0 12px}main>.board .goal{font-size:15px;line-height:1.25}.peek{font-size:11px;line-height:1.4}.aimTop,.aimText{padding:17px}.aimTop h2{font-size:18px}.aimTop button{font-size:13px;padding:6px 9px}}.actionDock{flex:none;border-top:1px solid #d2e0db;padding:13px 0 15px;background:white;z-index:2;position:relative}.actionDock[hidden],.actionDock [hidden]{display:none!important}.actionDock .buttons{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}.actionDock .buttons button,#choosePlan button{min-height:40px;padding:8px 14px;font-size:14px;line-height:1.5;border-radius:10px;background:white;color:#07594f;border:1px solid #79a29a;text-decoration:none}.actionDock .buttons button:hover,#choosePlan button:hover{color:#05493f;background:#e5f4ee;border-color:#07594f}.actionDock .buttons .primary{background:#07594f;color:white;border-color:#07594f}.actionDock .buttons .primary:hover{background:#033d36;color:white}.actionDock .buttons button:disabled{background:#eef3f0;color:#465f5c;opacity:1}.actionDock .buttons button[aria-haspopup],.actionDock .buttons .shareCheck,.actionDock .dockHint{margin-right:auto;font-size:14px;color:#245549}.actionDock .buttons .shareCheck{margin-block:0;padding:0;gap:6px}.actionDock .askDuo{margin:0;padding:0;border:0;background:white}.actionDock .askDuo .row button{padding:3px 8px;min-height:32px}.actionDock .askDuo .writeDuo{flex-wrap:nowrap;gap:6px}.actionDock .askDuo textarea{max-height:86px;min-width:0;flex:1}.actionDock .askDuo .writeDuo button{width:auto}.actionDock .askDuo .row small{margin-right:auto}.actionDock .chips button:hover{background:#e8f3ef;color:#07594f}#choosePlan{width:min(510px,94vw);padding:20px}#choosePlan .duoOptions{grid-template-columns:1fr}#choosePlan button[aria-pressed=true]{background:#def1e9;color:#05483f}#choosePlan .duoOptions small{color:#365551;display:block}#content .decisions:empty{display:none}#content .mountbar{min-height:20px}.actionDock:has(.askDuo:not([hidden])){padding:10px 0}.actionDock .chips{margin:6px 0}.actionDock .askDuo .chips button{font-size:12px}
+@media(max-width:650px){.actionDock{padding:9px 0}.actionDock .buttons{gap:5px}.actionDock .buttons button,.actionDock .buttons button[aria-haspopup],.actionDock .buttons .shareCheck,.actionDock .dockHint,.actionDock #zoom{font-size:12px;padding:7px 8px}.actionDock .buttons .shareCheck{padding:0}.actionDock .askDuo .chips{flex-wrap:nowrap;overflow:auto}.actionDock .askDuo .chips button{white-space:nowrap;flex:none}.actionDock .askDuo .row small{font-size:11px}.actionDock .askDuo .row b{font-size:13px}.actionDock .askDuo .writeDuo button{font-size:13px;padding-inline:9px}.actionDock .askDuo .row{gap:4px}.actionDock .buttons:has(.shareCheck) .shareCheck{width:100%}.actionDock .buttons:has(.shareCheck){display:grid;grid-template-columns:auto 1fr}.actionDock .buttons:has(.shareCheck) label{grid-column:1/-1}.actionDock .askDuo .chips{scrollbar-width:thin}}@media(min-width:921px) and (max-height:670px){main{min-height:0}main>.board{height:82px}main>.homebar{padding:6px 0}main>footer{height:34px;padding:0}.actionDock{padding:8px 0}.workspace .detail{padding-top:8px}#tabs{margin:6px 0 8px}}@media(max-width:920px) and (max-height:735px){main{min-height:0}main>.board{height:72px}main>footer{display:none}main>.homebar{height:86px;padding:1px 0}main>.workspace{margin-top:4px}}@media(min-width:921px) and (max-height:610px){main>footer{display:none}main>.workspace,main>.workspace.retro{margin-block:5px}.actionDock:has(.askDuo:not([hidden])){padding:6px 0}}#talk[open]{display:flex;flex-direction:column;overflow:hidden;width:min(600px,95vw);padding:0;max-height:92dvh}#talk .talkTop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 20px;border-bottom:1px solid var(--line)}#talk h2{margin:0;font-size:18px}#talk small{font-size:13px;color:#43615e}#talk .talkTop button,#talk form button{flex:none}#talkBody{min-height:100px;overflow:auto;padding:14px 20px;overscroll-behavior:contain;line-height:1.65;font-size:15px}#talk p,.newPart p{margin:4px 0}.yourLine{border-radius:13px 13px 0 13px;max-width:86%;width:fit-content;margin:15px 0 15px auto;padding:9px 14px;background:#e7eff9;white-space:pre-wrap;overflow-wrap:anywhere}.yourLine small{display:block}.aiLine b,.newPart b{color:#07594f}.impact,.newPart{padding:14px 16px;background:#ecf6f1;border:1px solid #c7e1d6;border-radius:13px;margin:14px 0 0}.impact>div{padding-top:8px;margin-top:9px;border-top:1px solid #cedfd9}.impact>div b{font-size:13px;color:#07594f}.talkBottom{border-top:1px solid var(--line);padding:14px 20px}.talkBottom form{display:flex;align-items:center;gap:10px;margin:10px 0}.talkBottom textarea{flex:1;font:inherit;font-size:15px;min-width:0;padding:9px 12px;max-height:120px}#askExamples{display:flex;gap:5px;flex-wrap:wrap}#askExamples button{font-size:13px;border-radius:18px;min-height:32px;padding:5px 10px}#tryChanges[hidden]{display:none!important}.newPart{margin:0 0 18px;font-size:15px;line-height:1.7}.previewOnly,.impact{background:#fff4e1;border-color:#eedbbd}.patchTitle{color:#31544e;font-size:13px;margin-bottom:7px}.previewOnly .patchTitle{color:#864115}.artifact,.backTry{margin-top:10px;padding:12px;background:white;border-radius:10px}.backTry button{margin-top:8px}#tabs button.withPatch:after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:6px;background:currentColor}#tabs button.withPatch.yet:after{background:#b34b16}#tabs button.withPatch.yet[aria-pressed=true]:after{background:#ffda8d}.actionDock .buttons .askContext{display:inline-flex;align-items:center;gap:6px;margin-right:auto;color:#07594f;white-space:nowrap}.actionDock .buttons .askContext svg{width:17px;height:17px}.actionDock .buttons button[aria-haspopup=dialog]:not(.askContext){margin-right:0}.actionDock .buttons .dockHint{margin:0}.actionDock .buttons:has(.shareCheck){display:flex}.actionDock .buttons:has(.shareCheck) .shareCheck{width:auto}.actionDock .buttons button{padding-inline:11px}.actionDock .buttons:has(.askContext) .shareCheck{margin-right:0}.actionDock .buttons .askContext+span{font-size:12px}
+@media(max-width:680px){.actionDock .buttons button,.actionDock .buttons button[aria-haspopup]{padding:6px;font-size:12px}.actionDock .buttons .askContext svg,.actionDock .buttons .dockHint{display:none}.actionDock .buttons .shareCheck{font-size:12px}.actionDock .buttons{gap:4px}#talk .talkTop,.talkBottom,#talkBody{padding:12px}#talk .talkTop h2{font-size:15px}#askExamples button{font-size:12px}#talk .row button{font-size:13px}#talk small{font-size:12px}}#backDemo{width:min(490px,95vw);padding:20px}.actionDock .buttons button.askContext{margin-right:auto}#askText:focus{outline:2px solid #21685e;outline-offset:1px}.newPart .patchTitle{font-weight:600}.diffFoot,#talk.reviewing .talkBottom{display:none}#talk.reviewing{width:min(690px,95vw)}#talk.reviewing .diffFoot{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding:15px 20px;border-top:1px solid var(--line)}.diffFoot button:first-child{margin-right:auto}.originDiff{padding:12px 16px;background:#f0f5f3;border-radius:12px;overflow-wrap:anywhere}.originDiff small,.diffPair small{display:block;margin-bottom:4px}.diffGuide,.diffHead{display:flex;align-items:center;gap:9px}.diffGuide{margin:18px 0 10px;justify-content:space-between;flex-wrap:wrap}.diffRow{display:block;border:1px solid #d0dfd9;border-radius:13px;padding:14px;font-size:15px;margin-bottom:12px;cursor:pointer}.diffHead{color:#07594f}.diffHead input{width:18px;height:18px;accent-color:#07594f;margin:0;flex:none}.diffPair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px;font-weight:400}.diffPair>span{padding:12px 14px;background:#f5f6f4;border-radius:10px}.diffPair small{font-weight:700}.diffRow:has(:checked) .diffPair>span+span{background:#e1f3ea;color:#133e37}#talk .diffRow .diffPair>span+span small{color:#07594f}.diffFoot button:disabled{opacity:1;background:#e8eeeb;color:#3b5450}#talkBody .diffRow:last-child{margin-bottom:3px}@media(max-width:590px){.diffPair{grid-template-columns:1fr}.diffRow{padding:11px}.diffFoot button{padding:6px;font-size:12px}#talk.reviewing .diffFoot{padding:10px;gap:5px}.diffGuide small{display:none}}.workspace.folded{grid-template-columns:minmax(0,1fr)}.workspace.folded aside{display:none}.workspace #heading{flex-wrap:nowrap;gap:12px}.workspace #heading h1{flex:1;line-height:1.4}.workspace #heading .tools{flex:none}#foldButton{display:flex;align-items:center;gap:6px;flex:none;padding:7px 10px;font-size:13px;border-color:#a2beb5}#foldButton span{display:none}.folded #foldButton span{display:inline}.studio #tabs{margin-bottom:14px}.artQuestion{font-size:17px;font-weight:bold;margin-bottom:10px}.artTools{margin-bottom:12px}.toolLine,.pickCase,.artLabel,.sampleBar,.requestArt,.soloTop{display:flex;align-items:center;justify-content:space-between;gap:9px}.pickCase{justify-content:flex-start;flex-wrap:wrap;gap:5px}.toolLine button{font-size:13px;min-height:32px;padding:6px 11px;line-height:1.4}#artZoom{flex:none;background:white;color:#07594f}#content .pickCase button[aria-pressed=true]{background:#def2e9;border-color:#07594f;color:#06483f;box-shadow:inset 0 0 0 1px #07594f}.studioStage{padding:0 15px 15px;border-radius:14px;background:#e9eeec;border:1px solid #cfddd7}.artLabel{padding:10px 2px;font-size:13px;color:#344f4a;font-weight:bold}.artLabel small{font-size:12px;font-weight:400}.artLabel span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#13705d;margin-right:7px}.sampleWindow,#artifact #live,.sheet{border-radius:11px;overflow:hidden;background:#fff;box-shadow:0 2px 5px #1733350c;border:1px solid #c6d6d0}.sampleBar{padding:14px 20px;background:#f4f8f6;border-bottom:1px solid #dbe6e0}.samplePage{padding:20px 24px 22px}.samplePage .scene{margin:12px 0 0}.wordmark{font:bold 25px Georgia;color:#07594f;margin-bottom:6px}.wordmark span{color:#ae411c}.samplePage h2{font-size:19px;margin:10px 0}.sampleWindow.night .sampleBar{background:#183b39;color:white}.sampleBar .mockBtn{background:white;border:2px solid #07594f;color:#07594f}.sampleBar .mockBtn.solid{background:#07594f;color:#fff;border-color:#fff}.sampleBar .mockBtn.soft{background:#e8f4ee;color:#07594f;border:1px solid #3b7168}.artInfo{border-bottom:1px solid #d7e4de;padding:14px 2px;font-size:14px}.artInfo summary{list-style:none;display:flex;justify-content:space-between;align-items:center}.artInfo{padding:0;border:0;margin-top:12px}.artInfo>summary{min-height:44px;padding:9px 13px;border-radius:10px;color:#24574f;background:#f3f7f5}.artInfo>summary:hover{background:#e5f1ec}.artInfo>summary:after{content:"";width:8px;height:8px;margin-right:4px}.artInfo[open]>summary{margin-bottom:0}.artInfo[open]{background:#f3f7f5;border-radius:10px}.artInfo #logicText,.artInfo #exchange{padding:0 14px 14px;line-height:1.8}.artInfo #logicText #exchange{padding:0}.artInfo .advice{margin:0 0 8px}.artLabel .bgSwitch{min-height:30px;padding:4px 10px;background:white;color:#07594f;font-size:13px}.artLabel .bgSwitch:hover{background:#dff2eb}.artInfo #exchange h2{display:none}.artInfo[open] summary{margin-bottom:10px}.requestArt{justify-content:flex-start;background:#fff;border-radius:10px;margin-bottom:12px;padding:14px 16px;gap:14px;font-size:15px}.requestArt small{flex:none;color:#43645f}.sheets{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sheetHead{font-weight:bold;color:#425956;border-bottom:1px solid #d7e4de;background:#fafbfa;padding:10px 16px;font-size:14px}.improved .sheetHead{color:#06564d;background:#e1f3eb}.improved{border-color:#83b3a5}.sheetBody{font-size:16px;line-height:1.7;padding:16px 18px 20px;overflow-wrap:anywhere}.sheetBody small{display:block;margin-bottom:8px;color:#435f59;font-size:13px}.sequenceArt{display:grid;gap:7px;counter-reset:seq}.sequenceArt>*{display:flex;align-items:center;gap:10px;counter-increment:seq}.sequenceArt>*:before{content:counter(seq);background:#edf4f0;color:#18594d;font-size:12px;font-weight:bold;display:grid;place-items:center;border-radius:50%;width:22px;height:22px;flex:none}.sequenceArt b:before{content:'✓';background:#07594f;color:white}#artifact .marked{display:block;border:2px solid #bc4f18;border-radius:8px;margin:8px 0;padding:10px}#soloArt[open]{width:min(1000px,96vw);max-height:94dvh;display:flex;flex-direction:column;padding:0;background:#edf2ef}.soloTop{padding:14px 20px;background:white}.soloBody{padding:24px;overflow:auto}.soloBody .samplePage{padding:32px}.soloBody .sheetBody{font-size:18px;padding:24px}.studio .actionDock .buttons:has(#zoom) .dockHint{margin-left:auto}.studio .actionDock #zoom[hidden]{display:none!important}
+@media(min-width:921px) and (max-width:1100px){.workspace #heading{gap:7px}.workspace #heading h1{font-size:18px}.workspace #heading .tools small{display:none}}
+@media(max-width:680px){.workspace #heading{flex-wrap:wrap;gap:6px}.workspace #heading h1{font-size:16px}.workspace #heading .tools small,#foldButton span,.folded #foldButton span{display:none}.toolLine{align-items:flex-start}.toolLine button{font-size:12px;padding:5px 8px}.studioStage{padding:0 9px 9px}.artQuestion{font-size:15px}.sampleBar,.samplePage,.sheetBody,.soloBody{padding:12px}.sheets{grid-template-columns:1fr}.requestArt{display:block}.sampleBar button{font-size:12px}.studio .actionDock .buttons{flex-wrap:wrap}.artLabel{padding:7px 0}.soloBody .sheetBody{padding:14px}.workspace #heading .tools button{padding:5px 8px}}@media(min-width:921px){#foldButton span{display:inline}.samplePage{padding:13px 18px}.sampleBar{padding:10px 16px}.samplePage .scene{padding:12px;margin-top:8px}.samplePage .scene svg{width:50px;height:50px}.samplePage h2{margin:6px 0}.wordmark{font-size:21px;margin-bottom:1px}}#foldButton span,.folded #foldButton span{display:none}#foldButton{height:36px;width:36px;min-height:36px;padding:0;justify-content:center;color:#245950;background:transparent;border:1px solid transparent;border-radius:9px}#foldButton svg{width:21px;height:21px}#foldButton:hover,#foldButton:focus-visible{background:#e0eee8;border-color:#8db5a7;color:#07493f}.workspace #heading h1{font-size:clamp(19px,2vw,23px);font-weight:700;line-height:1.4;letter-spacing:.01em;color:#163534}.workspace #heading{gap:10px}.workspace #heading .tools button{font-size:13px;min-height:34px;padding:6px 10px}.workspace.folded #foldButton{background:#edf4f1}.workspace.folded #foldButton:hover{background:#d9ece5}@media(min-width:921px){.workspace .rail{position:relative}.rail #foldButton{position:absolute;right:12px;top:16px}.workspace .rail h3{padding-right:36px}.workspace .rail #scope{margin-top:1px}}@media(min-width:921px) and (max-height:740px){.rail #foldButton{top:8px}}@media(max-width:920px){.workspace #heading h1{font-size:18px}.workspace #foldButton{background:#edf4f1}}@media(max-width:600px){.workspace #heading h1{font-size:16px}.workspace #heading{gap:6px}.workspace #heading .tools button{padding-inline:6px}}:root{--ink:#173537;--secondary:#425e5b;--accent:#07594f;--edge:#d5e3de;--surface:#f4f8f6;--active:#e2f3eb;--warm:#fff3e0;--radius:12px;--pad:16px}
+body{color:var(--ink);--line:var(--edge);--g:var(--accent)}
+#content,.detail #content article,#past,.soloBody{font-size:15px;line-height:1.75}
+#content :is(.artQuestion,h2),#past h2{font-size:18px;line-height:1.55;color:var(--ink);font-weight:700;letter-spacing:.01em}
+#content small,#past small,.conditionIntro{font-size:13px;color:var(--secondary);line-height:1.65}
+#content .conditionIntro{margin:0 0 14px}
+#content :is(.scene,.originRow,.advice+.manual,.newPart),#soloArt .scene{border-radius:var(--radius);padding:var(--pad);background:var(--active)}
+#content .note,#soloArt .note{border-radius:var(--radius);background:var(--warm);padding:var(--pad)}
+#content :is(.line,.whyGrid>div),#soloArt .line{display:grid;grid-template-columns:115px minmax(0,1fr);align-items:start;gap:12px;padding:12px 0;border-bottom:1px solid var(--edge);font-size:15px;line-height:1.75}
+#content :is(.line,.whyGrid>div)>b,#soloArt .line>b{color:var(--accent);font-size:14px;font-weight:700;padding-top:1px}
+:is(#content,#soloArt,#proposal) details:is(.ac,.artInfo,.evidence,.sources),#proposal details{border-radius:var(--radius);margin:12px 0 0;border:1px solid var(--edge);background:white;padding:0 var(--pad);color:var(--ink);font-size:15px;line-height:1.75}
+:is(#content,#soloArt,#proposal) details:is(.ac,.artInfo,.evidence,.sources)>summary,#proposal details>summary{display:flex;align-items:center;gap:8px;list-style:none;min-height:50px;border:none;margin:0 calc(0px - var(--pad));padding:12px var(--pad);border-radius:var(--radius);background:var(--surface);font-size:15px;color:var(--accent);line-height:1.6;font-weight:700;cursor:pointer}
+:is(#content,#soloArt,#proposal) details:is(.ac,.artInfo,.evidence,.sources)[open]>summary,#proposal details[open]>summary{border-radius:var(--radius) var(--radius) 0 0;border-bottom:1px solid var(--edge);background:#edf6f1}
+:is(#content,#soloArt,#proposal) details:is(.ac,.artInfo,.evidence,.sources)>summary:hover,#proposal details>summary:hover{background:#e2efe8;color:#08463e}
+:is(#content,#soloArt,#proposal) details>summary:after{content:'';box-sizing:border-box;flex:none;width:9px;height:9px;border:solid currentColor;border-width:0 1.5px 1.5px 0;margin:0 4px 4px auto;transform:rotate(45deg)}
+:is(#content,#soloArt,#proposal) details[open]>summary:after{transform:rotate(225deg);margin-bottom:-4px}
+:is(#content,#soloArt) .ac>summary.target{padding-right:52px!important}
+:is(#content,#soloArt) .ac>.line:last-child,#content .whyGrid>div:last-child{border-bottom:none}
+#content .artInfo #logicText,#content .artInfo #logicText #exchange{padding:0}
+#content .artInfo #exchange:not(#logicText #exchange){padding:14px 0 4px;border-top:1px solid var(--edge)}
+#content .artInfo #exchange .advice{display:none}
+#content :is(.sources,.evidence)[open]{padding-bottom:var(--pad)}
+#content .evidence>summary+*{margin-top:14px}
+#content .whyGrid>div:last-child b{color:#85401b}
+#content .whyGrid>div:last-child span{font-weight:600}
+#content .pickCase button,#content .cases button{font-size:14px;padding:7px 12px;border-radius:9px;min-height:36px;border:1px solid #96b4ac}
+#content .pickCase button[aria-pressed=true],#content .duoOptions button[aria-pressed=true],#list .item[aria-pressed=true]{background:var(--active);color:#07483f;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+:is(#content,#soloArt) .scene b{color:var(--accent)}#content .artInfo .manual{border-radius:var(--radius)}
+#content .artInfo .manual small{margin-top:8px}
+#content .sheetBody,#content .requestArt{font-size:15px}
+#content details>summary:focus-visible{outline:3px solid #2264a2;outline-offset:-3px}
+#content #live .paper .spot{outline-offset:3px}
+#content .artInfo{scroll-margin-bottom:8px}
+@media(max-width:680px){:root{--pad:12px}#content :is(.line,.whyGrid>div),#soloArt .line{grid-template-columns:1fr;gap:3px;padding:10px 0;font-size:14px}#content .pickCase button{font-size:12px;padding:6px 8px}#content :is(.artQuestion,h2){font-size:17px}.actionDock .buttons{gap:5px}}#talk[open]{height:min(560px,91dvh);border-radius:20px}#talkBody{flex:1;padding:20px 24px}#talk .talkTop{padding:18px 24px}#talk .aiLine{padding-left:41px;position:relative;overflow-wrap:anywhere}#talk .aiLine:before{content:'J';position:absolute;left:0;top:0;background:#07594f;color:white;border-radius:50%;font:bold italic 21px/32px Georgia;text-align:center;width:32px}#talk .aiLine b{font-size:14px}#talk .yourLine{background:#e6f3ee;margin:20px 0 20px auto}#talk .yourLine small{display:none}#talk .talkBottom{padding:0 22px 14px;border:none}#talk #askExamples{display:grid;gap:0;margin:0 0 12px}#talk #askExamples:empty{display:none}#talk #askExamples small{margin:0 0 4px 4px}#talk #askExamples button{background:transparent;color:#07594f;text-align:left;justify-content:flex-start;border:0;box-shadow:none;border-radius:8px;padding:6px 7px;font-size:14px;font-weight:500;width:fit-content}#talk #askExamples button:before{content:'↗';margin-right:8px}#talk #askExamples button:hover{background:#e7f4ef}#talk form{border:1px solid #8cadA6;align-items:flex-end;border-radius:17px;padding:10px;gap:6px;margin:0 0 9px}#talk form:focus-within{border-color:#096459;box-shadow:0 0 0 2px #d4eee7}#talk #askText{border:none;box-shadow:none;outline:0;resize:none;padding:5px 6px;line-height:1.6;background:white;border-radius:10px;min-height:44px}#talk #sendAsk{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;display:grid;place-items:center;background:#07594f;color:white;border:none}#talk #sendAsk:disabled{opacity:1;background:#e7eeeb;color:#546a66}#talk #sendAsk:enabled:hover{background:#003f38}#talk .talkBottom>small{display:block;text-align:center;font-size:12px}#talk #tryChanges{margin-top:9px;background:#07594f;color:white;border:none;padding:10px 16px}#talk #tryChanges:hover{background:#003f38}#talk .aiLine p{white-space:pre-line}#talk .aiLine .proposalTag{display:block;color:#496660;margin-top:6px}@media(max-width:520px),(max-height:670px){#talk .talkTop,#talkBody{padding:14px}#talk .talkBottom{padding:0 13px 9px}#talk .aiLine{padding-left:34px}#talk .aiLine:before{width:26px;font-size:17px;line-height:26px}#talk #askExamples{margin-bottom:6px}#talk #askText{height:46px}}#talkBody #askExamples{margin:18px 0 0 36px}#talkBody #askExamples button{white-space:normal;text-align:left}#talkBody #askExamples small{margin-left:7px}#compare[open]{display:flex;flex-direction:column;width:min(990px,96vw);max-height:94dvh;padding:0;border-radius:20px;overflow:hidden;color:#163637}#compare header,#compare footer,.simHead,.run,.jumpChange{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}#compare header,#compare footer{padding:15px 22px}#compare h2{margin:3px 0;font-size:19px}#compare small,.trialBox label{color:#42635e;font-size:13px}.compareBody{padding:16px 22px;background:#f3f7f5;overflow:auto;overscroll-behavior:contain;border-block:1px solid #d8e5df}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.pair section,.scopeChange{background:white;padding:16px;border:1px solid #cedfd9;border-radius:14px;min-width:0}.pair section+section{border-color:#479281}.pair p,.scopeChange p{font-size:14px;line-height:1.7;margin:12px 0 0;color:#415b57}.simHead{margin-bottom:14px}.simHead b{font-size:17px}.scopeChange{margin-top:12px}.scopeChange summary{cursor:pointer;font-size:14px;font-weight:bold;color:#07594f}#compare .ac,#content .outage,#soloArt .outage{border-radius:11px;border:1px solid #d1e3dc;background:#f6f9f8;padding:0 14px;margin:8px 0}#compare .ac summary,#content .outage summary,#soloArt .outage summary{padding:12px 0;cursor:pointer;color:#07594f;font-size:14px;font-weight:bold}#compare .line{display:grid;grid-template-columns:90px 1fr;font-size:14px;padding:10px 0;border-top:1px solid #d1e3dc}#compare .outage,#content .justAdded,#soloArt .justAdded{outline:2px solid #c65c22;outline-offset:2px;margin-top:14px;background:white}.trialBox{padding:10px 0 14px;text-align:left;border-top:1px solid #deebe5}.trialBox textarea{display:block;width:100%;padding:10px;font:inherit;color:#143636;background:white;resize:vertical;border-radius:8px;margin:5px 0 10px}.trialBox .status{font-size:14px;line-height:1.65;background:#edf3f1;padding:10px;border-radius:9px;margin-bottom:10px}.trialBox .s1{background:#fff0da;color:#843606}.trialBox .s2{background:#def4ea;color:#074f40}.run{justify-content:flex-end}.run button,#compare footer button{font-size:14px;padding:9px 13px}.jumpChange{position:sticky;top:0;background:#fff5e6;color:#823904;border-radius:10px;padding:8px 10px;z-index:4;font-size:13px;margin-bottom:10px}.jumpChange button{font-size:13px;padding:6px 9px;min-height:32px}.jumpChange b{margin-right:auto}@media(max-width:740px){.pair{grid-template-columns:1fr}#compare header,#compare footer,.compareBody{padding:12px}#compare h2{font-size:16px}.pair section{padding:11px}#compare footer button{padding:8px;font-size:13px}}.contextual .sampleBar{padding:14px 18px;flex-wrap:wrap;border-bottom:1px solid #d4e2dc;background:#f4f8f6}.contextual .leading{justify-content:flex-start;gap:18px}.contextual .returnFocus.lit{outline:2px solid #c45116;outline-offset:4px}.ctxText{padding:10px 17px 0}.ctxOpts{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.ctxOpts button{padding:6px 10px;font-size:13px}.ctxOpts button[aria-pressed=true]{background:#07594f;color:white}.ctxSheet{padding:12px 15px 15px}.ctxSheet .paper{margin:0;box-shadow:none}.artLabel .ctxLinks{display:flex;gap:10px;flex-wrap:wrap}.artLabel:has(.ctxLinks){flex-wrap:wrap}.contextual .sampleBar .returnFocus{font-size:14px;padding:7px 10px}.contextual .sampleBar .returnFocus:hover{background:#e3f3ee}.ctxLinks button{font-size:13px}#soloArt .contextual .sampleBar{padding:18px 22px}.artLabel .ctxLinks:before{display:none!important}#soloArt .soloTop:has(.posTools){flex-wrap:wrap;gap:6px}.posTools{display:flex;gap:6px;flex-wrap:wrap}.posTools button{font-size:13px;padding:6px 10px}.posTools button[aria-pressed=true]{background:#07594f;color:white}#content #intentTop{background:#edf6f2;border:1px solid #d4e6dd;border-radius:13px;margin:0 0 14px;overflow:hidden}
+.briefLead{padding:14px 17px 10px}.briefLead>b{font-size:17px;color:#123b38}.briefLead p{margin:4px 0 0;font-size:14px;line-height:1.7}
+#content #intentTop .artInfo{margin:0;border:none;border-top:1px solid #d4e6dd;border-radius:0}
+#content #intentTop .artInfo>summary{background:#edf6f2;padding:9px 17px;min-height:38px;color:#07594f;font-size:13px}
+#content #intentTop .artInfo>summary:hover{background:#e1f0e9}
+#content #intentTop .artInfo #logicText{background:white}
+#soloArt .soloTop{padding:12px 20px;border-bottom:1px solid #dce6e1;font-size:18px}
+#soloArt .soloTop .dismiss{padding:0;display:grid;place-items:center;width:36px;height:36px;min-height:36px;border:none;background:transparent;color:#164944}
+#soloArt .soloTop .dismiss:hover{background:#e4f1ec}
+#soloArt #posTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px;background:white;padding:12px 20px}
+.viewSegment{display:flex;gap:3px;border-radius:12px;background:#eaf1ee;padding:4px;max-width:100%}
+#soloArt .viewSegment button{border:none;background:none;text-align:center;font-size:14px;padding:8px 16px;border-radius:9px;min-height:36px;color:#163e3a}
+#soloArt .viewSegment button:hover{background:#d7e9e1}
+#soloArt .viewSegment button[aria-pressed=true]{background:#07594f;color:#fff}
+#soloArt #showMark{border:0;background:transparent;display:flex;align-items:center;gap:9px;color:#18413c;padding:6px 0;font-size:14px}
+#soloArt #showMark[hidden]{display:none}
+#showMark i{display:block;background:#627972;width:38px;height:22px;border-radius:20px;padding:3px}
+#showMark i:after{content:"";display:block;width:16px;height:16px;border-radius:50%;background:white}
+#showMark[aria-checked=true] i{background:#07594f}
+#showMark[aria-checked=true] i:after{transform:translateX(16px)}
+#soloArt .soloBody.noMark .spot{outline:none!important;box-shadow:none!important}
+@media(max-width:650px){#soloArt .soloTop,#soloArt #posTools{padding:8px 12px}#soloArt .viewSegment button{font-size:12px;padding:6px 8px}#soloArt #showMark{font-size:13px}#soloArt #posTools{gap:5px}.briefLead{padding:11px 13px}}#soloArt .soloTop>b:focus{outline:none}#content #intentTop .artInfo summary{border-radius:0}</style><main><header class=homebar><span class=logo>Jamlow<i>.</i></span><div id=duonav></div><button id=inbox onclick="openMail()" aria-label="改善提案を開く"></button></header>
+<div class=board><svg class=heroart aria-hidden=true viewBox="0 0 1080 140" preserveAspectRatio="none"><path fill="#f9ce87" d="M0 92Q108 35 243 109T550 143Q680 95 825 111T1080 61V140H0Z"/><path fill="#a4cdb3" d="M0 64Q160 130 360 126T780 129Q895 112 1080 78V140H0Z"/><path fill="#255c50" d="M0 103Q125 87 310 140H0ZM810 140Q1033 74 1080 102V140Z"/>
+<g transform="translate(62 26) rotate(-7 70 50)"><rect width="122" height="77" rx="15" fill="#12594e"/><path d="M34 70L10 94V67" fill="#12594e"/><path stroke="#fff4d7" stroke-width="7" stroke-linecap="round" d="M22 25H98M22 42H70"/></g><g transform="translate(153 49) rotate(8)"><rect width="83" height="58" rx="13" fill="#bc4d26"/><path fill="#bc4d26" d="M49 49L78 74V46"/><path stroke="#fff" stroke-width="9" stroke-linecap="round" d="M23 29h.1M42 29h.1M61 29h.1"/></g>
+<g transform="translate(864 28) rotate(-5 70 40)"><rect width="138" height="91" rx="10" fill="#174c46"/><rect x="8" y="9" width="122" height="74" rx="6" fill="#fffaf1"/><rect x="16" y="17" width="40" height="58" rx="4" fill="#b9d9c7"/><path stroke="#206153" stroke-width="6" d="M65 27h55M65 41h40"/><rect x="65" y="56" width="31" height="12" rx="6" fill="#c04f24"/></g><path d="M963 95l55-78 14 11-55 78-18 10z" fill="#c44921"/><g fill="#e49736"><path id="spark" d="M0-16Q0 0 15 0Q0 0 0 16Q0 0-15 0Q0 0 0-16"/><use href="#spark" x="247" y="35"/><use href="#spark" x="836" y="48"/></g></svg>
+<div class=headline><span class=caption>Jamlow の原点</span><p class=goal>もっと、プロダクトの話をしよう。</p><span class=peek>背景と分かったこと</span></div><button id=aim aria-haspopup=dialog onclick="openAim()"></button></div><div class=workspace><aside><div class=rail><h3>プロダクトバックログ</h3><details id=select><summary></summary><div></div></details><div id=list></div><div class=row id=sort></div></div></aside><section class=detail><div class=row id=heading></div><nav id=tabs></nav><div id=content tabindex=0 role=region aria-label="項目の詳細"></div><div id=views></div></section></div><footer><span>操作はこの試作品内だけに反映されます。再読み込みで初期状態に戻ります。</span><button class=link onclick="location.reload()">初期状態に戻す</button></footer></main>
+<div id=arrival hidden></div><dialog id=letters aria-label="ハーネスの改善"></dialog><dialog id=viewer aria-label="完成イメージ"></dialog><dialog id=backDemo aria-label="B案の見本"></dialog><dialog id=soloArt aria-label="完成イメージ"><div class=soloTop><b tabindex="-1" autofocus>完成イメージ</b><button class=dismiss title="閉じる" aria-label="閉じる" onclick="this.closest('dialog').close()"><svg width=20 height=20 viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div><div id=posTools><div class=viewSegment role=group aria-label="案を比較"></div><button id=showMark role=switch aria-checked=true><i aria-hidden=true></i>変更箇所を表示</button></div><div class=soloBody></div></dialog><dialog id=choosePlan aria-label="試す案を選ぶ"><div class=row><b>試す案を選ぶ</b><button onclick="document.getElementById(&quot;choosePlan&quot;).close()">閉じる ×</button></div><div class=listPlans></div></dialog><dialog id=aimInfo aria-labelledby=aimTitle></dialog><dialog id=past aria-label="履歴"></dialog><script>
+const $=id=>document.getElementById(id)
+const items=[
+['項目の価値をひと目でつかむ','初めて読んでも、誰の何が変わるか知りたい。','久しぶりにバックログを開いたとき','何度も話し合ったのに、何を作るのか分からず、過去の会話を読み返している。','読み返す時間を減らし、次に考えたい問いから話を再開できる。','概要の最初に何があると、続きを考えやすい？','概要の冒頭に利用場面か未決の問いを置く。','価値・作る範囲・未決の問いを区別する。','情報を増やしても、項目の内容が頭に入りにくかった。',['利用場面から読む','まず誰が困っているかを知る。'],['問いから読む','前回の続きから考え始める。'],'一覧から別の項目を開く','同じ情報を読めて、最初に目に入る内容だけが変わる。'],
+['解決案を見比べて選ぶ','試した結果と選ぶ方針を結びつけたい。','2つの案を比べるとき','見本で案を試した後、別の場所でもう一度選ぶと、どちらが反映されるか迷う。','選択と反映の関係が分かり、安心して別案を試せる。','違いを見つけやすいのは、横並び？ それとも縦並び？','案を一度だけ選び、反映前に変更内容を見せる。','試すだけで方針を確定しない。','以前の見本では左右に別々の選択があり、関係が分かりにくかった。',['横に並べる','短い案の差を見比べやすい。狭い画面では縦に並べる。'],['縦に並べる','一案に使える幅が広く、長い説明を読みやすい。'],'別の案を試し、反映せずに概要を開く','今の方針も履歴も変わらない。'],
+['変更箇所を見つける','前の案との違いにすぐ気づきたい。','完成イメージを見比べるとき','案を切り替えても、どこを見ればよいか分からず、画面全体を読み直している。','違いを探す時間を減らし、変更が役に立つかを考えられる。','どんな目印なら、変更箇所を見つけやすい？','変更した範囲を見本の中で示す。','目印で本文や操作を隠さない。','見本のどの部分が変わるのか分かりにくいという声があった。',['左の線とラベル','変更の始まりを示す。'],['枠で囲む','変更した範囲全体を示す。'],'別の案に切り替える。','新しい変更箇所にだけ目印が付く。'],
+['受け入れ条件を具体例で読む','何ができれば受け入れられるか知りたい。','実装に入る前に確認するとき','短い箇条書きだけでは、どんな状況で何が起きればよいのか解釈が分かれる。','同じ例をもとに、期待する動きと例外を確認できる。','最初に例を見せる？ 条件の一覧を見せる？','前提、操作や変化、期待する結果を一つの例にまとめる。','条件の案とテストの実施結果を区別する。','受け入れ条件の案が具体的に何を意味するのか、読み取りにくかった。',['最初の例を開いておく','ひとつの動きをすぐに読める。'],['見出しだけを並べる','全体を見てから気になる条件を開ける。'],'条件を一つ開く','前提と操作、期待する結果が一緒に読める。'],
+['決めた理由をたどる','以前の会話を探さずに判断の経緯を知りたい。','方針を見直したくなったとき','以前あった欄が消えている。意図して外したのか、表示の不具合なのか分からない。','過去の判断を踏まえて、何を変えるか考え直せる。','履歴を読むとき、最初に知りたいのは結論？ きっかけ？','対話で出た課題と試作で選んだ方針を区別して並べる。','選んでいない案を合意として扱わない。','「どうやって価値を確かめる？」は次の行動が分かりにくく、試しに外した。',['新しい順','直近の変更から振り返る。'],['古い順','きっかけから順にたどる。'],'方針を変更して履歴を開く','変更前の判断もたどれて、提案と決定を区別できる。']]
+
+let order=[0,1,2,3,4,5],current=0,tab=0,mode=2,picks=[0,0,1,0,0],historyList=items.map(()=>[]),showBoth=false,tryPick=0
+const icons=['<rect x="8" y="6" width="26" height="31" rx="3"/><path d="M15 15h13M15 22h13M15 29h7"/>','<rect x="4" y="9" width="14" height="24" rx="3"/><rect x="24" y="9" width="14" height="24" rx="3"/><path d="M9 16h4M29 16h4"/>','<path d="M6 35l3-10L30 4l8 8L17 33zM25 10l7 7"/>','<rect x="5" y="6" width="32" height="30" rx="5"/><path d="M12 21l6 6 12-13"/>','<path d="M6 17a16 16 0 1 1 2 14M5 7v11h10M21 12v10l7 4"/>']
+const pics=icons.map((d,i)=>'<svg viewBox="0 0 54 46" aria-hidden="true"><rect width="54" height="46" fill="'+['#f8e1b8','#cdebe2','#f8d9cb','#d5e6f6','#ffe6b0'][i]+'"/><g transform="translate(8 4)scale(.9)" fill="none" stroke="#14504a" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">'+d+'</g></svg>')
+const scene=(i,t,p)=>'<div class=scene>'+pics[i]+'<div><b>'+t+'</b><p>'+p+'</p></div></div>'
+const note=(t,p)=>'<div class=note><b>'+t+'</b><p>'+p+'</p></div>'
+const line=(a,b)=>'<div class=line><b>'+a+'</b><span>'+b+'</span></div>'
+const button=(label,fn,active)=>'<button onclick="'+fn+'" aria-pressed="'+active+'">'+label+'</button>'
+function esc(t){let e=document.createElement('span');e.textContent=t;return e.innerHTML}
+function pick(i){chosen=null;current=i;tab=0;showBoth=false;tryPick=picks[i];render();if($("heading").getBoundingClientRect().top<0)$("heading").scrollIntoView({block:"start"})}
+function move(d){let id=showing?5:current,p=order.indexOf(id);order.splice(p,1);order.splice(p+d,0,id);if(showing)drawRail(0,5);else render();keepVisible()}
+function keepVisible(){
+let list=$('list'),target=list.querySelector('[aria-pressed=true]')
+if(!target||!list.clientHeight)return
+let r=list.getBoundingClientRect(),t=target.getBoundingClientRect()
+if(t.top<r.top)list.scrollTop+=t.top-r.top-3
+else if(t.bottom>r.bottom)list.scrollTop+=t.bottom-r.bottom+3
+}
+window.addEventListener('resize',keepVisible)
+const ideas={
+'JL-01':['前回の続きから読みたい','過去の会話を探さずに、決めたことと残った問いから検討を再開できる。','前回の続き','決めたこと　利用場面を先に表示する。','次の問い　初めて読む人には何を補う？','項目を開き直す','最後の決定と未決の問いを区別して示す。'],
+'JL-02':['反映前に違いを知りたい','試しながら、採用した場合に何が変わるか判断できる。','反映前の比較','現在　横に並べる','候補　縦に並べる · 未反映','別の案を試す','現在の案と候補の両方を示し、採用するまで現在の案を保つ。'],
+'JL-03':['色だけに頼らず変更箇所を示して','色の違いが分かりにくくても、どこを見直せばよいかすぐ分かる。','変更箇所を表示','変更前　条件を確認する','変更後　操作と結果を確認する','比較する案を変更する','色を使わなくても「変更前」「変更後」のラベルで区別できる。'],
+'JL-04':['通信が切れたときの例も見たい','うまくいかない場面で、次に何ができるかも確認できる。','反映に失敗したとき','通信が途切れました。案は未反映です。','下書きを残しました。接続後に再試行できます。','反映中に通信が切れる','成功と表示せず、入力を保持し、再試行できる。'],
+'JL-05':['決めた理由もすぐ見たい','以前の判断を見直すとき、選んだ根拠までたどれる。','表示方法を変更','決定　縦に並べる','理由　長い説明を途中で折り返さずに読めるため。','履歴から決定を開く','選んだ案と理由を同じ場所で確認できる。理由が不明なときは推測で埋めない。'],
+'JL-06':['戻ったら読んでいた位置から続けたい','長い項目でも、見本を閉じたら読んでいた段落から比較を再開できる。','戻る操作を試す','B案を確認中　／　受け入れ条件 02','見本を閉じたら、選んだ案と読んでいた位置を復元します。','B案の条件02から見本を開いて閉じる','B案の選択を保ち、条件02が同じ位置に見える。'],
+'H-01':['目的に迷ったときだけ聞いて','目的を伝えた後に同じ説明を繰り返さず、具体案から考えられる。','目的が伝わっているとき','依頼　試作の手戻りを減らしたい。','私の返答　まず、提出前にボタンの状態を確認する案を試しませんか？','改善したいことが既に明確なとき','目的を聞き直さず、具体案を先に返す。'],
+'H-02':['画面のどこが変わるか先に教えて','試作を開く前に、見る場所が分かる。','見本を渡す前のひと言','変更箇所　概要 › 見出しのすぐ下','私の返答　ここに前回の判断を追加しました。','見本を提示する','画面名と変更位置を先に示す。'],
+'H-03':['キーボード操作も確認して','マウスを使わない人も、今どこを操作しているか分かる。','Tabキーで移動したとき','確認結果　選択中の案にフォーカスが重なると判別しにくい。','私の対応　選択色を保ち、外側に輪郭を追加して再確認します。','キーボードでボタンを順に移動する','選択状態と現在のフォーカスを区別できるか確認し、未確認ならその旨を伝える。'],
+'H-04':['未決のことは選択肢で聞いて','AIが曖昧な条件を決めつけず、私が選ぶべき点だけを示す。','未選択で見本を閉じたら？','私の返答　この動きはまだ決まっていません。','A　未選択のまま　／　B　最初の案を選ぶ','未選択時の仕様が決まっていない','2案を問いとして示し、人が選ぶまでは条件に追加しない。'],
+'T-01':['意見が分かれた点だけ共有したい','チーム全員が、判断が必要な箇所に集中できる。','相談する項目だけを抜粋','未決　未選択のまま閉じたらどうする？','A　未選択を維持　／　B　最初の案を選択','チーム向けに確認事項をまとめる','未決の論点と選択肢だけを載せ、個人の会話は含めない。']
+}
+const chatState={},tabNames=['概要','完成イメージ','受け入れ条件']
+let chatKey='',chatTab=0
+function contextNow(){
+ let id=$('heading').querySelector('small')?.textContent
+ return {id,tab:[...$('tabs').children].findIndex(b=>b.ariaPressed==='true')}
+}
+function notebook(id){return chatState[id]??={thread:[],input:'',pending:null,saved:null}}
+
+function openTalk(){
+ let {id,tab}=contextNow();chatKey=id;chatTab=tab
+ let s=notebook(id)
+ $('talkTitle').textContent=id+'　'+$('heading').querySelector('h1').textContent
+ $('askText').value=s.input
+ $('talk').showModal();threadView();$('askText').focus({preventScroll:true})
+}
+function syncAsk(){let v=$('askText').value;notebook(chatKey).input=v;$('sendAsk').disabled=!v.trim()}
+function showPrompts(s){
+ let k=chatKey,a=ideas[k],list=[a[0],k==='JL-06'?'戻るボタンに矢印を付けて':'なぜこの案？']
+ if(s.thread.length)list=[...list,'なぜこの案？','例外のときも考えて'].filter((v,i,arr)=>arr.indexOf(v)===i&&!s.thread.some(q=>q.v===v)).slice(0,2)
+ if(s.pending)list=[]
+ let prompts=$('askExamples')||document.createElement('div');prompts.id='askExamples';$('talkBody').append(prompts)
+ prompts.innerHTML=list.length?'<small>こんな相談もできます</small>'+list.map(v=>'<button onclick="answerTalk(this.textContent)">'+esc(v)+'</button>').join(''):''
+}
+function threadView(){
+ let s=notebook(chatKey),d=$('talk')
+ d.classList.remove('reviewing')
+ $('talkScope').textContent=tabNames[chatTab]+'について相談'
+ $('talkBody').innerHTML='<div class=aiLine><b>Jamlow</b><p>'+['この項目で一番変えたいことは何ですか？','見本を試して、どこが気になりましたか？','ほかに確かめておきたい場面はありますか？'][chatTab]+'</p></div>'+s.thread.map(q=>'<div class=yourLine><small>'+tabNames[q.tab]+'</small>'+esc(q.v)+'</div><div class=aiLine><b>Jamlow</b><p>'+esc(q.reply)+'</p>'+(s.pending&&s.pending.turn===q?'<small class=proposalTag>'+[...new Set(s.pending.rows.map(r=>tabNames[r.t]))].join('・')+'　／　未反映</small><button class=primary id=tryChanges onclick="reviewTalk()">変更案を確認する →</button>':'')+'</div>').join('')
+ showPrompts(s);syncAsk()
+ $('talkBody').scrollTop=$('talkBody').scrollHeight
+}
+function changeSet(id,v){
+ let a=ideas[id],out=[],s=notebook(id)
+ function add(key,t,label,before,after){
+ if(s.saved?.[key]?.after===after||before===after)return
+ out.push({key,t,label,before,after,tab:chatTab,checked:true})
+ }
+ let isMain=v===a[0],extra=!isMain&&/例外|失敗|できない|エラー|異常/.test(v)
+ let cues=[/前回|続き|決めた/,/反映前|違い|比較/,/色|目印|変更箇所/,/失敗|通信/,/決めた理由|根拠/,/位置|スクロール|読んで|段落|続き|途中/,/迷|目的|聞いて/,/どこ|場所|見本/,/キーボード|フォーカス|tab/i,/未決|選択肢|質問/,/意見|共有|論点/]
+ if(/狙いだけ|目的だけ|概要だけ|価値だけ/.test(v))add('value',0,'届けたい価値','この狙いの明記なし',a[1])
+ else if(id==='JL-06'&&/矢印|アイコン/.test(v)){
+ let x=versions[0].at(-1),lab=x.lab
+ add('arrow',1,'戻るボタン',activePlan[0]===2?'←　'+lab:lab,'←　'+lab)
+ }else if(extra){
+ add('exception',2,'例外時の振る舞い','この場合の指定なし',id==='JL-06'?'元の段落が削除されていたら、選んだ案を保ち、先頭に戻ったことを知らせる。':id.startsWith('JL')?'変更を保存できない場合、入力を保持し、未反映であることを知らせる。':'判断材料が足りないときは未確認と示し、必要な確認を一つだけ聞く。')
+ }else if(isMain||cues[Object.keys(ideas).indexOf(id)].test(v)){
+ if(id==='JL-06'){
+ add('demo',1,'見本を閉じた後','選んだ案を保って、元の項目に戻る。','選んだ案と、読んでいた段落の位置を保って戻る。')
+ add('test',2,'元に戻れる','元の項目に戻り、選択中の案を保つ。','B案の条件02から見本を開いて閉じると、B案のまま条件02が同じ位置に見える。')
+ }else{
+ if(['JL-01','JL-05','H-01'].includes(id))add('value',0,'届けたい価値','この狙いの明記なし',a[1])
+ add('demo',1,a[2],'この場面の例なし',a[3]+'　→　'+a[4])
+ add('test',2,a[5],'この場合の指定なし',a[6])
+ }
+ }else return null
+ return out
+}
+function answerTalk(text){
+ let v=text.trim();if(!v)return $('askText').focus()
+ let id=chatKey,s=notebook(id),a=ideas[id],reply
+ let out=changeSet(id,v),proposal=null
+ if(id==='JL-04'&&/例外|通信|失敗|再試行|下書き/.test(v)&&!(/なぜ|どうして/.test(v))){
+ if(s.saved?.outage)reply='通信が切れた場合の例はすでに追加されています。完成イメージで再試行できます。'
+ else{
+ proposal=s.pending={failure:true,v,tab:chatTab,rows:[{key:'outage',label:caseTitle,t:1,checked:true,after:'通信が切れた時の例'},{key:'outageTest',label:caseTitle,t:2,checked:true,after:'入力保持と再試行'}]}
+ reply='通信が切れても、入力を残してやり直せるようにしましょう。完成イメージに、失敗時と再送成功時を見比べられる例を加えます。'
+ }
+ }else if(v!==a[0]&&/なぜ|どうして|必要なの/.test(v)){
+ reply=s.pending?'「'+s.pending.v+'」を実現するため、'+s.pending.rows.map(x=>x.label).join('と')+'に絞りました。反映する箇所は選べます。':'この項目では「'+a[1]+'」を目指しています。'
+ }else if(out){
+ if(!out.length)reply='この内容はすでに反映されています。追加の変更はありません。'
+ else{
+ let plus=s.pending&&!s.pending.failure&&/も考えて|さらに|追加で/.test(v),rows=plus?[...s.pending.rows.filter(p=>!out.some(n=>n.key===p.key)),...out]:out
+ s.pending={rows,v:plus?s.pending.v+' ／ '+v:v,tab:chatTab}
+ proposal=s.pending
+ reply=rows[0].key==='demo'&&id==='JL-06'?'見本を閉じたら、選んだ案と読んでいた位置を両方残すようにしましょう。たとえば、B案の条件02から開いたら、閉じた後もそこから比較を続けられます。':rows[0].key==='arrow'?'戻る方向を先に示せるよう、ボタンの左に矢印を添えます。表示は「'+rows[0].after+'」です。':'こう変えるのはどうでしょう。\n'+rows[0].after.replace('　→　',' → ')
+ if(plus)reply+='\n前の案とあわせて確認できます。'
+ }
+ }else if((id==='JL-06'||id==='H-03')&&makePlan(id==='H-03'?1:0,v).used.length){
+ let j=id==='H-03'?1:0
+ s.thread.push({v,reply:'完成イメージに比較用の候補を用意しました。採用はまだです。',tab:chatTab});s.input='';$('talk').close();enter(j,1);$('request').value=v;revise();return
+ }else reply='このデモではまだその要望を具体化できません。下の例を試してください。'
+ let turn={v,reply,tab:chatTab};s.thread.push(turn);if(proposal)proposal.turn=turn;s.input='';$('askText').value='';threadView()
+}
+const caseTitle='通信が切れても、入力を残してやり直せる'
+let fresh=false
+function failureExample(idx){
+ return '<details class="ac outage" open><summary>'+String(idx).padStart(2,'0')+'　'+caseTitle+'</summary>'+line('前提','相談内容を入力し、送信する。')+line('操作','送信中に通信が切れ、再接続後にもう一度送信する。')+line('期待する結果','失敗時は「未送信」と表示し、入力を残す。再送に成功したら「送信済み」に変わる。')+'</details>'
+}
+function compareFailure(){
+ let d=$('compare'),rows=checks(trials[3]).concat(examples[3],stored[3]),list=groupChecks(rows,false)
+ d.querySelector('.pair').innerHTML=[0,1].map(i=>'<section><div class="simHead"><b>'+(i?'提案中の案':'現在の案')+'</b><small>'+(i?'通信切断時を追加':'変更前')+'</small></div>'+list+(i?failureExample(rows.length+1):'<p>送信失敗時の例はありません。</p>')+'</section>').join('')
+ d.querySelector('.compareBody').scrollTop=0
+ d.querySelector('.scopeChange').open=false
+ d.showModal();d.querySelector('header button').blur()
+}
+function commitFailure(){
+ let p=notebook('JL-04').pending
+ if(!p||!p.failure)return
+ fresh=true;$('compare').close();resolveTalk(true)
+}
+function attachFailure(){
+ let {id,tab:t}=contextNow()
+ if(id!=='JL-04'||!t||!notebook(id).saved?.outage)return
+ let c=$('content'),all=c.querySelectorAll('details.ac'),last=all[all.length-1]
+ if(!last)return
+ let idx=all.length+1
+ last.insertAdjacentHTML('afterend',t===1?failureExample(idx):groupChecks([['例外の動きを具体例で読める','受け入れ条件の一覧を開いている。','「通信が切れても、入力を残してやり直せる」を開く。','前提・操作・期待する結果が並び、失敗時と再送成功時の違いを読み取れる。相談用の入力欄は表示されない。']]).replace('01　',String(idx).padStart(2,'0')+'　'))
+ let node=last.nextElementSibling
+ if(!fresh){node.open=false;return}
+ node.classList.add('justAdded')
+ all.forEach(el=>el.open=false)
+ let r=document.createElement('div');r.className='jumpChange'
+ r.innerHTML='<b>更新　'+String(idx).padStart(2,'0')+' 通信切断時</b><button onclick="go('+(3-t)+')">'+(t===1?'受け入れ条件':'完成イメージ')+'の変更を見る →</button><button aria-label="変更の強調を解除" onclick="fresh=false;go('+t+')">確認済み</button>'
+ c.prepend(r)
+ requestAnimationFrame(()=>{if(node.isConnected)c.scrollTop=Math.max(0,node.getBoundingClientRect().top-c.getBoundingClientRect().top+c.scrollTop-r.offsetHeight-12)})
+}
+
+function reviewTalk(){if(notebook(chatKey).pending?.failure)return compareFailure();
+ let p=notebook(chatKey).pending;if(!p)return
+ $('talk').classList.add('reviewing')
+ $('talkScope').textContent='変更案の確認　·　未反映'
+ $('talkBody').innerHTML='<div class=originDiff><small>'+tabNames[p.tab]+'での相談</small><b>'+esc(p.v)+'</b></div><div class=diffGuide><b>反映する箇所を選ぶ</b><small>変更のある箇所のみ表示</small></div>'+p.rows.map((x,i)=>'<label class=diffRow><span class=diffHead><input type=checkbox '+(x.checked?'checked':'')+' onchange="notebook(chatKey).pending.rows['+i+'].checked=this.checked;countDiff()">'+tabNames[x.t]+'　›　'+x.label+'</span><span class=diffPair><span><small>現在</small>'+x.before+'</span><span><small>変更案</small>'+x.after+'</span></span></label>').join('')
+ countDiff();$('talkBody').scrollTop=0
+}
+function countDiff(){
+ let n=notebook(chatKey).pending.rows.filter(x=>x.checked).length
+ $('applyDiff').textContent=n?'選んだ'+n+'か所を反映':'反映する箇所を選択'
+ $('applyDiff').disabled=!n
+}
+function resolveTalk(save){
+ let id=chatKey,s=notebook(id),p=s.pending,sel=p.rows.filter(x=>x.checked)
+ if(save&&!sel.length)return
+ if(save){s.saved??={};for(let x of sel)s.saved[x.key]=x}
+ let names=sel.map(x=>tabNames[x.t]+'の「'+x.label+'」').join('、')
+ s.thread.push({tab:p.tab,v:save?'選んだ変更を反映':'今のままにする',reply:save?names+'を更新しました。'+(p.rows.length>sel.length?'選ばなかった箇所は元のままです。':''):'内容を変更せずに案を閉じました。'})
+ s.pending=null;$('talk').close()
+ if(save){$('tabs').children[sel[0].t].click();$('content').scrollTop=0}
+}
+function tryBack(b){
+ const d=$('backDemo'),area=b.closest('.backTry'),pane=$('content'),pos=pane.scrollTop
+ d.innerHTML='<div class=row><b>見本　／　B案</b><button onclick="this.closest(\'dialog\').close()">← 見本を閉じる</button></div><div class=manual><b>完成イメージ</b><p>表示中の案を変えずに、さきほどの条件02に戻れるか試してください。</p></div>'
+ d.onclose=()=>{pane.scrollTop=pos;area.querySelector('p').textContent='条件02に戻りました。B案を選択中です。';b.focus({preventScroll:true})}
+ addConsultLog(d);d.showModal()
+}
+function bindTalk(row,c){
+ let {id,tab}=contextNow()
+ if(!ideas[id]||tab<0)return
+ let edits=Object.values(notebook(id).saved||{})
+ ;[...$('tabs').children].forEach((b,i)=>b.classList.toggle('withPatch',edits.some(x=>x.t===i&&(!x.key.startsWith('outage')||fresh))))
+ let ask=document.createElement('button')
+ ask.className='askContext';ask.innerHTML=speech+'相談する';ask.setAttribute('aria-haspopup','dialog');ask.onclick=openTalk
+ row.querySelector('.oldAsk')?.remove();row.prepend(ask)
+ let selected=edits.filter(x=>x.t===tab&&!x.key.startsWith('outage'))
+ if(!selected.length)return
+ let section=document.createElement('div');section.className='newPart'
+ section.innerHTML='<div class=patchTitle>相談から反映済み　·　'+selected.length+'か所</div>'
+ for(let x of selected){
+ let body='<b>'+x.label+'</b><p>'+x.after+'</p>'
+ if(id==='JL-06'&&x.key==='demo')body+='<div class=backTry><b>B案　／　受け入れ条件 02</b><p>この段落から見本を開いてみてください。</p><button onclick="tryBack(this)">見本を開く ↗</button></div>'
+ if(id==='JL-06'&&x.key==='arrow'){
+ let b=c.querySelector('.mockBtn');if(b)b.textContent=x.after
+ body='<b>戻るボタンに矢印を追加しました。</b>'
+ }
+ if(id==='JL-06'&&x.key==='test')for(let l of c.querySelectorAll('.line'))if(l.closest('.ac')?.querySelector('summary')?.textContent.includes('元の項目に戻れる'))l.closest('.ac').remove()
+ section.insertAdjacentHTML('beforeend',body)
+ }
+ c.prepend(section)
+}
+function addConsultLog(d){
+ if(d.id!=='past')return
+ let id=contextNow().id,s=chatState[id]
+ if(!s?.thread.length||!d.querySelector('button[onclick*="close"]'))return
+ let log=document.createElement('section');log.className='consultLog'
+ log.innerHTML='<h2>この項目の相談と判断</h2>'+s.thread.slice().reverse().map(q=>'<div class=event><small>'+id+'　／　'+tabNames[q.tab]+'</small><p><b>'+esc(q.v)+'</b></p><p>'+esc(q.reply)+'</p>'+(s.pending&&s.pending.turn===q?'<small class=proposalTag>'+[...new Set(s.pending.rows.map(r=>tabNames[r.t]))].join('・')+'　／　未反映</small><button class=primary id=tryChanges onclick="reviewTalk()">変更案を確認する →</button>':'')+'</div>').join('')
+ d.append(log)
+}
+
+let folded=false
+function placeRailButton(){
+ let b=$('foldButton');if(!b)return
+ let rail=document.querySelector('.workspace .rail')
+ let inRail=!folded&&window.matchMedia('(min-width:921px)').matches
+ if(inRail)rail.querySelector('h3').after(b);else $('heading').prepend(b)
+ rail.id='backlogRail';b.setAttribute('aria-controls','backlogRail')
+}
+window.addEventListener('resize',placeRailButton)
+
+function railState(){placeRailButton();
+ const b=$('foldButton')
+ document.querySelector('.workspace').classList.toggle('folded',folded)
+ b.setAttribute('aria-expanded',String(!folded))
+ b.title=folded?'一覧を開く':'一覧を閉じる'
+ b.setAttribute('aria-label',b.title)
+ b.innerHTML='<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M7 3v14 '+(folded?'M11 7l3 3-3 3':'M14 7l-3 3 3 3')+'"/></svg><span>'+b.title+'</span>'
+}
+function flipList(){
+ folded=!folded;railState();$("foldButton").focus({preventScroll:true});if(!folded)keepVisible()
+}
+function jumpArea(j){
+ let preview=contextNow().tab===1
+ if(j)spread(false,preview?1:0);else enter(0,preview?1:0)
+}
+function intentFirst(){
+ const c=$('content'),info=c.querySelector('details.artInfo')
+ if(!info)return
+ let top=$('intentTop')
+ if(!top){
+  top=document.createElement('section');top.id='intentTop'
+  c.prepend(top);top.innerHTML='<div class="briefLead"><b></b><p></p></div>'
+  top.append(info);info.querySelector('summary').textContent='提案の背景と考慮したこと'
+ }
+ let rows=info.querySelectorAll('.whyGrid>div>span'),q=c.querySelector('.artQuestion')
+ let duo=contextNow().id==='JL-06'
+ top.querySelector('b').textContent=duo?'見本を読んだあと、どこなら迷わず戻れる？':q.textContent
+ top.querySelector('p').textContent=duo?'元の項目に戻る操作が見つけにくいという声から、読み始めに目に入る左上を提案します。色と文言はそろえ、位置だけを比べます。':rows[1]?.textContent
+ q.hidden=true;q.style.display='none'
+}
+function zoomArtifact(){
+ let d=$('soloArt'),body=d.querySelector('.soloBody'),bar=$('posTools'),slot=document.createComment('preview')
+ let frame=$('artifact'),original=$('content').scrollTop,opened=document.querySelector('#content .artInfo')?.open
+ frame.before(slot);body.replaceChildren(frame)
+ function controls(){
+  const list=[...document.querySelectorAll('#content .pickCase button')]
+  const group=bar.querySelector('.viewSegment')
+  group.replaceChildren()
+  list.forEach((b,n)=>{
+   const opt=document.createElement('button');opt.textContent=b.textContent
+   opt.setAttribute('aria-pressed',b.getAttribute('aria-pressed'))
+   opt.onclick=()=>{
+    if(contextNow().id==='JL-06'){activePlan[0]=n;backStage=false;productLive();list.forEach((x,j)=>x.setAttribute('aria-pressed',String(j===n)))}
+    else{
+     slot.replaceWith(frame);b.click();frame=$('artifact');frame.before(slot);body.replaceChildren(frame)
+    }
+    controls();group.children[n].focus({preventScroll:true})
+   }
+   group.append(opt)
+  })
+  let sw=$('showMark'),isButton=contextNow().id==='JL-06'
+  sw.hidden=!isButton&&!frame.querySelector('.spot')
+  sw.setAttribute('aria-checked',String(isButton?markPosition:!body.classList.contains('noMark')))
+  sw.onclick=()=>{if(isButton)focusPosition();else body.classList.toggle('noMark');sw.setAttribute('aria-checked',String(isButton?markPosition:!body.classList.contains('noMark')))}
+ }
+ body.classList.remove('noMark');controls()
+ d.onclose=()=>{
+  slot.replaceWith(frame)
+  if(contextNow().id==='JL-06')enter(0,1)
+  if(opened)document.querySelector('#content .artInfo').open=true
+  $('content').scrollTop=original;$('artZoom')?.focus({preventScroll:true})
+ }
+ d.showModal();body.scrollTop=0
+}
+
+let markPosition=true,backStage=false,whichReading=1,shade=false
+function focusPosition(){
+ markPosition=!markPosition
+ document.querySelector('.returnFocus')?.classList.toggle('lit',markPosition)
+ $('markerToggle').textContent=markPosition?'強調を消す':'変更箇所を示す'
+}
+function reading(n){whichReading=n;productLive()}
+function productLive(){
+ let wrap=$('artifact'),k=activePlan[0],b='<button class="mockBtn returnFocus '+(markPosition?'lit':'')+'" onclick="sampleBack()">← 項目に戻る</button>'
+ let options=[0,1].map(n=>button(items[0][9+n][0],'reading('+n+')',n===whichReading)).join('')
+ let heading='<b>完成イメージ</b>'
+ let bar=backStage?'<b>プロダクトバックログ</b><button onclick="backStage=false;productLive()">見本をもう一度開く ↗</button>':k?b+heading:heading+b
+ let inner=backStage?'<div class=samplePage><small>JL-01　／　'+(whichReading?'B':'A')+'案を選択中</small><h2>項目の価値をひと目でつかむ</h2>'+scene(0,'選んだ案を保って戻りました','「'+items[0][9+whichReading][0]+'」のまま、比較を続けられます。')+'</div>':'<div class=ctxText><small>JL-01　／　項目の価値をひと目でつかむ</small><div class=ctxOpts>'+options+'</div></div><div class=ctxSheet></div>'
+ wrap.innerHTML='<div class="sampleWindow contextual '+(shade?'night':'')+'"><div class="sampleBar '+(k&&!backStage?'leading':'')+'">'+bar+'</div>'+inner+'</div>'
+ if(!backStage){
+ let old=current;current=0
+ try{let p=buildPaper(whichReading);p.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'));wrap.querySelector('.ctxSheet').append(p)}finally{current=old}
+ }
+}
+function sampleBack(){backStage=true;productLive()}
+function positionDemo(){
+ let x=versions[0].at(-1)
+ x.opts=[['右上（現在）','見出しと戻る操作を左右に分ける。','右端に戻る操作を置く。','outline'],['左上（提案）','見出しの手前に戻る操作を置く。','読み始めに戻る場所が分かる。','outline']]
+ x.lab='← 項目に戻る';x.rec=1;activePlan[0]=1
+ productReasons[5]=['「ボタンのデザインがよくても、置く場所が悪かったら？」というこのチャットでの問いから、配置だけを変えました。',['見出しから離し、右端に操作をまとめます。','左側に視線があると、戻る場所を探すかもしれません。','強調を消して、案を選んだ後もすぐに戻れるか。'],['読み始める位置に戻る操作を置き、選択肢の近くで見つけられるようにします。','見出しの前にボタンがあると、画面の名前を読む妨げになるかもしれません。','強調を消して、見出しの読みやすさと戻りやすさを両立できるか。']]
+ enter(0,1)
+}
+
+function bigPosition(k){
+ if(k!==undefined){activePlan[0]=k;backStage=false;productLive()}
+ let bar=$('posTools')
+ bar.innerHTML=versions[0].at(-1).opts.map((a,n)=>button(a[0],'bigPosition('+n+')',activePlan[0]===n)).join('')+'<button onclick="focusPosition();bigPosition()">'+(markPosition?'強調を消す':'変更箇所を示す')+'</button>'
+}
+
+const productReasons=[
+['久しぶりに項目を開いた人は、前の会話を探すところから始めていました。',
+['誰が困っているかを先に示すと、初めて読む人も変更の目的をつかめます。','前回の続きをすぐ話したい人には、未決の問いから始める案が向いています。','初めて読む人が、誰の何を変えたいかを一文で話せるか。'],
+['残っている問いから始めると、前回どこまで話したかを思い出せます。','問いの背景を知らない人には、利用場面から始める方が親切です。','数日後に開き直して、前の会話を探さず次の判断に進めるか。']],
+['案を試す場所と選ぶ場所が分かれていて、どちらが反映されるか迷う場面がありました。',
+['同じ高さに二案を置くと、視線を左右に動かすだけで違いを比べられます。','文が長いと改行が増えます。狭い画面では縦に並べます。','案を切り替えたとき、今の案と試している案を見分けられるか。'],
+['各案に横幅を使えるため、長い説明でも一つずつ読み進められます。','上下の距離が長くなります。短い文の違いだけを探すなら横並びが向いています。','下の案を読んだとき、上の案との違いを覚えていられるか。']],
+['案を切り替えるたびに、前の画面とどこが違うのかを探していました。',
+['ラベルと左の線で読み始める位置を示すと、本文の邪魔をせずに変更に気づけます。','変更の終わりが曖昧になるなら、対象全体を囲む案も試せます。','変更した段落の始まりと終わりを、説明なしで指せるか。'],
+['変わった部分だけを囲むと、たとえば利用場面だけが変わり、下の価値は同じだと分かります。','変更が何か所もあると枠が目立ちすぎます。その場合は左の線だけに絞れます。','目印そのものを、実装される画面の一部と取り違えないか。']],
+['「受け入れ条件の案」と書いても、何ができればよいのか伝わりにくいという声がありました。',
+['前提・操作・結果を続けて読めるので、初めて見る人も、どんな動きを確認するか想像できます。','最初の例が長いと、下にある例外を見落としやすくなります。見出しだけを並べる案なら全体を見渡せます。','最初の例を読んだ人が、何をしたらどうなるかを自分の言葉で説明できるか。'],
+['先に見出しを並べると、通常の動きと例外の両方に気づき、気になる条件から開けます。','動きを知るには一度開く必要があります。最初の例を開いておく案ならすぐに具体例を読めます。','見出しだけで、どの条件を開けばよいか判断できるか。']],
+['以前の画面から欄が消えたとき、意図した変更なのか表示の不具合なのか分かりませんでした。',
+['直近の判断が先に見えると、今の表示になった理由をすぐ確かめられます。','最初の問題から追いたい人には、古い順の方が経緯を理解しやすくなります。','直近の変更と、その理由を一緒に見つけられるか。'],
+['発端から順に読むと、どの指摘を受けて判断が変わったかをたどれます。','履歴が増えると最新の結論が遠くなります。今の判断だけを見るなら新しい順が向いています。','最初の提案と最後に採用した案の違いを説明できるか。']],
+['見本を開くと、戻るボタンが背景に溶け込んで見つけにくいことがありました。',
+['白い面に深緑の枠を付けると、周囲と区別しながら主操作を引き立てられます。','背景が明るいと枠の細さが気になるかもしれません。色面の案とも比べてください。','背景を切り替えても、最初のひと目で戻る場所を指せるか。'],
+['ボタンの面に色を付けると、輪郭を探さなくても押せる場所に目が向きます。','「反映する」と同じ強さに見える場合があります。操作の優先順位を示すなら輪郭の案が向いています。','戻る操作と決定する操作を取り違えないか。'],
+['矢印で戻る方向を示し、文字で戻り先を伝えます。','狭い画面で幅を取りすぎる場合は、文字だけの案も比べます。','矢印を見た人が、どの画面に戻るかを予想できるか。']]]
+const harnessReasons=[
+['改善の相談に履歴の再生画面を返したため、目的を説明し直してもらいました。','提案を急ぐと意図を取り違えます。目的が複数考えられるときだけ、先に質問します。','同じ目的をもう一度説明せずに、次の試作の話を始められるか。'],
+['完成イメージの始まりと変更した部分の境界が伝わらず、見方の説明が必要になりました。','見本に印を付けすぎると、どれが製品の一部か分かりにくくなります。','初めて開いた人が、どの画面の何を変えたかを指せるか。'],
+['通常時には読めても、選択中の案にカーソルを重ねると説明文が背景に埋もれました。','毎回別のAgentに依頼すると、確認が重複して待ち時間が増える可能性があります。','配色を変えた試作で、見づらさの指摘と確認の待ち時間がどう変わるか。'],
+['「選択を保つ」だけでは、見本を閉じた後までか、再読み込み後までかで解釈が分かれます。','すべての条件に例を付けると読む量が増えます。曖昧な条件に限る方法もあります。','同じ例を読んだ人が、閉じた後の画面を同じように説明できるか。']]
+function explainChoice(i,n,product,team=false){
+ const p=productReasons[i],h=harnessReasons[i],example=product?null:mirrorCases[i][n]
+ let vals=product?[p[0],...p[n+1]]:[h[0],example[3],h[1],h[2]]
+ if(!product&&i===3){
+ if(n===1)vals[3]='未選択時の扱いが、決定済みの条件と混ざっていないか。'
+ if(n===2){vals[1]=team&&!teamLight?'上限をまたぐ例を添え、30文字と31文字で何が変わるかを示します。':'上限が明確なときは、例を増やさず条件を短く保ちます。';vals[3]='上限ちょうどと上限を超えた場合の扱いを判断できるか。'}
+ if(team)vals[0]='「選択を保つ」の範囲が読む人によって異なると、実装と確認の段階で認識がずれます。'
+ }
+ return '<div class=whyGrid>'+vals.map((v,k)=>'<div><b>'+['きっかけ','この案の狙い','気になる点','確かめたいこと'][k]+'</b><span>'+v+'</span></div>').join('')+'</div>'
+}
+const conditionSteps=[
+ [['目的が明確な相談を受けた。','「手戻りを減らしたい」と伝える。'],['記録の用途は決まっていない。','「記録を活用したい」と伝える。']],
+ [['概要の利用場面を追加する。','完成イメージを開く。'],['ボタンだけを変更する。','変更した画面を表示する。']],
+ [['画面の配色を変更した。','AIが提示前の確認を行う。'],['選択中の文字が背景に埋もれる。','AIが見本を確認する。'],['スマホ実機を利用できない。','AIが確認結果を報告する。']],
+ [['B案を選んでいる。','見本を閉じた後の条件をAIにまとめてもらう。'],['未選択時の扱いが未決定。','案を選ばずに閉じた場合について聞く。'],['上限は30文字と決まっている。','入力欄の条件をまとめてもらう。']]]
+const acIntro='<h2>期待する動き</h2><p class=conditionIntro>受け入れ条件の案です。実装後の確認はこれからです。</p>'
+function groupChecks(rows,open=true){return rows.map(([title,x,y,z],i)=>'<details class=ac '+(open&&!i?'open':'')+'><summary>0'+(i+1)+'　'+title+'</summary>'+line('前提',x)+line('操作',y)+line('期待する結果',z)+'</details>').join('')}
+
+function changeProductChoice(n,duo){let was=document.querySelector('.artInfo')?.open;if(duo)chooseDuo(n);else testPlan(n);let el=document.querySelector('.artInfo');if(was&&el){el.open=true;el.scrollIntoView({block:'nearest'})}}
+
+function studioCase(i,n,team){
+ caseNo[i]=n;let a=mirrorCases[i][n].slice(),full=team&&!teamLight
+ if(full&&n===0)a[7]+=' 未選択で閉じた場合は要確認。'
+ if(full&&n===2){a[3]='上限をまたぐ例を添えます。';a[7]+=' 30文字なら入力可。31文字では上限を超える。'}
+ document.querySelectorAll('.pickCase button').forEach((el,k)=>el.setAttribute('aria-pressed',String(n===k)))
+ function output(k){
+ let body=a[k?7:5]
+ if(i===1&&k)body='<div class=mini><small>Jamlow　›　'+a[6]+'</small><div class=marked>'+body+'</div><small>'+(n?'見本の本文':'届けたい価値')+'</small></div>'
+ if(i===2&&n!==2)body='<div class="swatch '+(k?'good':'poor')+'">'+(n?'<b>A　輪郭で示す</b>':'')+'<span>'+body+'</span></div>'+(!k?'<small>見づらさの再現</small>':'')
+ if(i===3&&k&&n===0)body='<div class=sequenceArt><span>B案を選ぶ</span><span>見本を開いて閉じる</span><b>B案が選ばれたまま</b></div>'+(full?'未選択で閉じた場合は要確認。':'')
+ return '<section class="sheet '+(k?'improved':'')+'"><div class=sheetHead>'+(k?'改善後':'改善前')+'</div><div class=sheetBody><small>'+a[k?6:4]+'</small>'+body+'</div></section>'
+ }
+ $('artifact').innerHTML='<div class=requestArt><small>同じ依頼</small><b>'+a[1]+'</b></div><div class=sheets>'+output(0)+output(1)+'</div>'
+ $('logicText').innerHTML=explainChoice(i,n,false,team);if($('intentTop'))intentFirst()
+}
+function studio(){
+ let c=$('content'),{id,tab:t}=contextNow(),w=c.closest('.workspace')
+ if(!$('foldButton'))$('heading').insertAdjacentHTML('afterbegin','<button id=foldButton onclick="flipList()"></button>')
+ railState()
+ w.classList.toggle('studio',t===1)
+ if(t!==1)return
+ let product=id.startsWith('JL'),num=+id.slice(-1)-1,team=id==='T-01',i=team?3:num,duo=id==='JL-06',buttons='',frame='',more='',title='',patch=c.querySelector('.newPart')
+ if(product){
+ let opts=duo?versions[0].at(-1).opts:items[num].slice(9,11),pick=duo?activePlan[0]:trials[num]
+ title=duo?'見本を読んだあと、どちらが迷わず戻れる？':items[num][5]
+ buttons=opts.map((a,n)=>button(a[0],'changeProductChoice('+n+','+duo+')',n===pick)).join('')
+ more=explainChoice(num,pick,true,false)
+ }else{
+ title=['提案と一緒に、次の判断材料が届く？','見本のどこが変わるか、すぐ分かる？','見づらい操作を、提示前に見つけられる？','同じ動きを思い描けるのは、どちら？'][i]
+ buttons=mirrorCases[i].map((a,n)=>button(a[0],'studioCase('+i+','+n+','+team+')',n===caseNo[i])).join('')
+ }
+ let tools=document.createElement('div')
+ tools.className='artTools'
+ tools.innerHTML='<div class=artQuestion>'+title+'</div><div class=toolLine><div class="pickCase">'+buttons+'</div><button id=artZoom onclick="zoomArtifact()">拡大 ↗</button></div>'
+ let stage=document.createElement('div');stage.className='studioStage'
+ stage.innerHTML='<div class=artLabel><span>'+(product?'画面プレビュー':'AI が返す成果物')+'</span><small>'+(product?'操作できる見本':'応答の見本')+'</small></div><div id=artifact aria-live=polite></div>'
+ let info=document.createElement('details');info.className='artInfo'
+ info.innerHTML='<summary>'+'この案を提案した理由'+'</summary><div id=logicText>'+more+'</div>'
+ let original=document.createElement('details');original.className='artInfo';original.innerHTML='<summary>提案の理由と試し方</summary>'
+ if(duo||id==='H-03'){
+ let ex=c.querySelector('#exchange')
+ if(ex){ex.querySelector('.canvas')?.remove();ex.querySelector('button[onclick="switchBg()"]')?.remove();original.append(ex)}
+ }else if(product){
+ let live=$('live')
+ if(live)stage.querySelector('#artifact').append(live)
+ }
+ let hiddenZoom=document.querySelector('.actionDock #zoom')
+ if(hiddenZoom)hiddenZoom.hidden=true
+ c.replaceChildren(tools,stage)
+ if(product&&!duo&&$('live'))$('live').querySelector('.tip')?.remove()
+ if(duo){document.querySelector('.actionDock button[aria-haspopup]:not(.askContext)')?.remove();productLive();stage.querySelector('.artLabel small').outerHTML='<span class=ctxLinks><button class=bgSwitch id=markerToggle onclick="focusPosition()">'+(markPosition?'強調を消す':'変更箇所を示す')+'</button><button class=bgSwitch onclick="changeBackdrop()">背景を切り替える</button></span>'}
+ if(!product)c.append(info);if(!product)studioCase(i,caseNo[i],team)
+ if(patch)c.append(patch)
+ c.append(info)
+  if(duo){
+  info.querySelector('#logicText').innerHTML='<div id=exchange>'+more+'</div>'
+ }else if(id==='H-03'&&original.querySelector('#exchange')){
+  info.append(original.querySelector('#exchange'))
+ }
+ intentFirst();info.addEventListener('toggle',()=>{if(info.open&&info.isConnected)info.scrollIntoView({block:'nearest'})})
+ c.scrollTop=0
+}
+function changeBackdrop(){shade=!shade;$('artifact').querySelector('.sampleWindow')?.classList.toggle('night')}
+
+function dockActions(){
+ const c=$('content'),detail=c.closest('.detail')
+ let d=detail.querySelector('.actionDock')
+ if(!d){d=document.createElement('div');d.className='actionDock';d.setAttribute('role','group');d.setAttribute('aria-label','この画面の操作');detail.append(d)}
+ d.replaceChildren()
+ const row=document.createElement('div');row.className='buttons'
+ function take(b){if(b)row.append(b)}
+ function more(label,fn,primary=false){let b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;if(primary)b.className='primary';take(b);return b}
+ function hint(str){let b=document.createElement('span');b.className='dockHint';b.textContent=str;row.prepend(b)}
+ let ask=c.querySelector('.checkrow')
+ if(ask){
+ let opt=versions[side].at(-1).opts[activePlan[side]]
+ let sel=more(String.fromCharCode(65+activePlan[side])+'案 ▾',()=>openOptions(sel));sel.title=opt[0];sel.setAttribute('aria-label','案を選ぶ　現在は'+opt[0]);sel.setAttribute('aria-haspopup','dialog')
+
+ let check=c.querySelector('.checkrow'),save=check.querySelector('button')
+ if(save.disabled){take(check.nextElementSibling);check.remove()}
+ else{take(save);check.remove()}
+
+ }else if(c.querySelector('.shareActions')){
+ let groups=[...c.querySelectorAll(':scope > .shareActions')],last=groups.at(-1)
+ if(last){for(let b of [...last.querySelectorAll('button')])take(b);last.remove()}
+ let consent=c.querySelector('.shareCheck')
+ if(consent){consent.before(consent.querySelector('small'));consent.querySelector('span').textContent='集計値も共有';row.prepend(consent)}
+ }else if(c.querySelector('.decisions')){
+ let bar=c.querySelector('.decisions');for(let b of [...bar.querySelectorAll('button')])take(b)
+ }else if(c.querySelector('#zoom')){
+ let z=c.querySelector('#zoom');z.textContent='見本を拡大 ↗';take(z)
+ let b=c.querySelector('.adopt button')
+ if(b){hint('5項目に反映');take(b)}else hint('現在の案')
+ }else if(c.querySelector('#effect .chips')){
+ let chips=c.querySelector('#effect .chips');for(let b of [...chips.querySelectorAll('button')])take(b);chips.remove()
+ }else{
+ let b=c.querySelector('.noTeam button,.note button[onclick^="go("],.note button[onclick^="enter("],.note button[onclick^="readMail("]')
+ if(b){b.classList.add('primary');take(b)}
+ }
+ if(row.children.length)d.append(row)
+ d.hidden=!d.children.length;studio();attachFailure()
+}
+function openOptions(anchor){
+ let dialog=$('choosePlan'),group=$('content').querySelector('.duoOptions').cloneNode(true)
+ dialog.querySelector('.listPlans').replaceChildren(group)
+ group.querySelectorAll('button').forEach((b,i)=>{b.onclick=()=>{dialog.close();chooseDuo(i)}})
+ dialog.showModal()
+}
+
+function render(){leaveFeatured();document.querySelectorAll('.detail>.guidebar,.detail>.finish').forEach(n=>n.remove());document.querySelector('.workspace').classList.remove('viewmode');
+let a=items[current],pos=order.indexOf(current)
+document.querySelector('.workspace').classList.toggle('compare',mode===1)
+drawRail(0,current)
+$('heading').innerHTML='<h1>'+a[0]+'</h1><div class="row tools"><small>JL-0'+(current+1)+'</small><button onclick="timeline()"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l4 2"/></svg>履歴</button></div>'
+$('tabs').innerHTML=['概要','完成イメージ','受け入れ条件'].map((n,i)=>button(n,'go('+i+')',tab===i)).join('')
+keepVisible();let p=picks[current],t=trials[current]
+$('content').innerHTML='<article>'+(tab===0?overview(p,true):tab===1?preview(t):conditions(p))+'</article>'
+$('content').classList.toggle('consult',tab!==1)
+if(tab===1)$('live').append(buildPaper(t))
+else markPaper($('content'),tab===0?p:t,tab===0?'概要':'受け入れ条件')
+$('views').replaceChildren();dockActions()
+}
+const trials=picks.slice(),examples=items.map(()=>[])
+function go(i){chosen=null;tab=i;render();if($('heading').getBoundingClientRect().top<73)$('heading').scrollIntoView({block:"start"})}
+const pending=items.map(()=>[]),stored=items.map(()=>[])
+const newValues=['数日ぶりに戻った人が、過去の会話を探し直さずに、前回の決定と次の問いを見て検討を再開できる。','案を比べている人が、何を試していて何が決まっているかを区別し、安心して別案を試せる。','見本を確認する人が、前回から変わった部分にすぐ気づき、変更が役立つかを考えられる。','開発前に、具体例を見た人どうしで期待している結果の違いに気づける。','以前の判断を見直す人が、会話を探し直さずに変更理由を確かめられる。']
+function discuss(i,scope,label,p,quote,talk,kind){
+ const a=items[i],last=talk.turns.at(-1),before=a[4],value=label==='届けたい価値'&&scope==='概要'&&before!==newValues[i],scene=label==='利用場面'&&i===0&&a[3].startsWith('何度も'),isCase=!!kind
+ const location=scope+' › '+(scope==='概要'?'':a[9+p][0]+' › ')+(kind&&kind!==label?kind+' › ':'')+label
+ const target=value?'概要 › 届けたい価値':scene?'概要 › 利用場面':isCase?'受け入れ条件 › 追加の例':'概要 › 次に考えること'
+ const proposed=value?newValues[i]:scene?(last[1].match(/「([^」]+)」/)?.[1]||'先週、案を二つまで絞った。続きを考えようとしたら、何を決めたか思い出せず、過去の会話を読み返している。'):isCase?(i===0?'過去の会話を開かなくても、誰が何に困っているかを概要から読み取れる。':boundary[i][5]):last[0]
+ const old=value?before:scene?a[3]:''
+ const record='JL-0'+(i+1)+'　'+a[0]+'\n'+location+'\n対象　'+quote+'\n'+talk.turns.map(([v,r])=>'私　'+v+'\nJamlow（模擬応答）　'+r).join('\n')+'\n'+target+'\n'+(old?'変更前　'+old+'\n':'')+'提案　'+proposed
+ const d=$('proposal'),done=talk.saved===talk.turns.length
+ d.innerHTML='<div class=row><b>JL-0'+(i+1)+'　'+a[0]+'</b><button class=shut>閉じる ×</button></div><small>相談からの変更案</small><h2>'+target+'</h2><div class=origin><b>相談のきっかけ</b><p>'+esc(last[0])+'</p></div>'+(old?'<div class=old><b>変更前</b><p>'+esc(old)+'</p></div>':'')+'<div class=after><b>'+(old?'変更案':isCase?'追加する条件案':'未決のまま残す問い')+'</b><p>'+esc(proposed)+'</p></div><details><summary>この相談をチャットに持ち込む</summary><pre></pre><button class=copyOne>この相談だけコピー</button><small> こちらのチャットに貼り付けてください。</small></details><div class="row decide"><button class=later>保留する</button><button class="primary accept">この項目に反映</button></div><small>試作品内だけの変更です。チャットへの自動送信はありません。</small>'
+ d.querySelector('pre').textContent=record
+ d.querySelector('.copyOne').onclick=async e=>{let b=e.currentTarget;try{await navigator.clipboard.writeText(record);b.textContent='コピーしました'}catch{let r=document.createRange();r.selectNodeContents(d.querySelector('pre'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='選択した内容をコピーしてください'}}
+ d.querySelector('.shut').onclick=d.querySelector('.later').onclick=()=>d.close()
+ d.querySelector('.accept').onclick=()=>{
+ if(value)a[4]=proposed;else if(scene)a[3]=proposed;else if(isCase)stored[i].push(['相談から追加した例',i===0?'初めて項目を開いた。':boundary[i][3],i===0?'概要だけを読む。':boundary[i][4],esc(proposed)]);else pending[i].push(proposed)
+ historyList[i].push({title:'相談から反映　／　'+target,text:record+'\n状態　試作に反映済み'})
+ talk.saved=talk.turns.length
+ d.close();if($('viewer').open)$('viewer').close();chosen=null;go(isCase?2:0)
+ let node=isCase?[...document.querySelectorAll('#content .ac')].at(-1):value?document.querySelector('#content .line'):scene?document.querySelector('#content .scene'):document.querySelector('#content .openPoints')
+ if(isCase)node.open=true
+ node.classList.add('changedNow');node.scrollIntoView({block:'nearest'})
+ let bar=document.createElement('div');bar.className='doneBar';bar.innerHTML='反映しました　<button onclick="timeline()">履歴で相談と変更を見る</button>';node.after(bar);bar.scrollIntoView({block:'nearest'})
+ }
+ addConsultLog(d);d.showModal()
+}
+
+function timeline(){
+let d=$('past')
+d.innerHTML='<div class=row><b>JL-0'+(current+1)+'　'+items[current][0]+'</b><button onclick="$(\'past\').close()">閉じる ×</button></div>'+log()
+addConsultLog(d);d.showModal()
+}
+function overview(p,real=false){
+let a=items[current],q='<div class=note><b>次に考えたいこと</b><p>'+a[5]+'</p>'+(real?'<button onclick="go(1)">完成イメージを見る →</button>':'')+'</div>'
+let plan=historyList[current].some(x=>x.plan)
+return '<h2>'+a[1]+'</h2>'+(p?q:'')+scene(current,a[2],a[3])+line('届けたい価値',a[4])+line('今回作るもの',a[6])+line('守ること',a[7])+(real?line(plan?'反映した案':'現在の案',a[9+picks[current]][0]):'')+(!p?q:'')+(real&&pending[current].length?'<div class="note openPoints"><b>次に考えること</b>'+pending[current].map(v=>'<p>'+esc(v)+'</p>').join('')+'</div>':'')
+}
+function preview(p){
+let a=items[current],active=picks[current]===p
+return '<h2>'+a[5]+'</h2><div class="pair '+(picks[1]?'vertical':'')+'">'+[0,1].map(k=>button('<b>'+(p===k?'✓　':'')+a[9+k][0]+'</b><small>'+a[9+k][1]+'</small>','testPlan('+k+')',k===p)).join('')+'</div><div class=mount><div class=mountbar><span class=key>変更箇所</span><button id=zoom onclick="enlarge()">完成イメージだけを開く ↗</button></div><div id=live></div></div><div class="row adopt" role=status>'+(active?'<span class="tag green">現在の案</span><small>もう一方の案も試せます。</small>':'<div><b>試しています</b><small>現在の案は「'+a[9+picks[current]][0]+'」です。反映すると5件共通の表示が変わります。</small></div><button class=primary onclick="adopt()">試作に反映</button>')+'</div>'
+}
+function testPlan(k){if(trials[current]!==k)chosen=null;let byKey=document.activeElement.matches('.pair button:focus-visible');trials[current]=k;render();if(byKey)document.querySelectorAll('.pair button')[k].focus({preventScroll:true})}
+function adopt(){let a=items[current],p=trials[current];historyList[current].push({plan:true,title:'表示を変更',text:a[9+picks[current]][0]+' → '+a[9+p][0]});picks[current]=p;render();document.querySelector('.actionDock button')?.focus({preventScroll:true})}
+const boundary=[
+['初めて読む人も、問いの背景をたどれる？','問いから読み始めても、誰が何に困っているかが同じ画面にあれば、過去の会話を探さずに済みます。','問いの背景を確認できる','初めてこの項目を開いた。','概要の問いと利用場面を読む。','同じ概要の中で、問いと、その問いが生まれた利用場面の両方を読める。'],
+['画面が狭くなると、選んだ案はどうなる？','表示幅が変わっても、選んだ案を見失わないようにしたいです。','表示幅が変わっても選択を保つ','二つ目の案を試している。','ウィンドウを狭めてから広げる。','見本と選択マークが同じ案を指し続ける。'],
+['見本を拡大したときも目印が必要？','拡大しても同じ場所が分かれば、比較をそのまま続けられます。','拡大しても変更箇所を追える','完成イメージで案を試している。','完成イメージだけを開く。','拡大前と同じ部分に目印が付いている。'],
+['条件を見比べるたびに、前の例が閉じたら？','例外と通常の動きを同時に読めると、矛盾に気づきやすくなります。','二つの例を同時に読める','一つ目の例を開いている。','二つ目の例を開く。','一つ目も開いたままで、結果を見比べられる。'],
+['試しただけの案が、決定に見えない？','試しに見た案と実際に反映した案を区別できるようにしたいです。','試しただけの案を決定に含めない','現在の案が反映されている。','別の案を拡大表示し、反映せずに履歴を開く。','表示を変更したという記録は増えない。']]
+const reviews=items.map(()=>0)
+function conditions(){
+let i=current,p=trials[i],a=items[i],r=boundary[i]
+return '<div class="row cond"><b>'+a[9+p][0]+'</b><span class="tag green">'+(p===picks[i]?'現在の案':'試している案 · 未反映')+'</span></div>'+acIntro+criteria(p)+(reviews[i]?'<div class="row receipt" role=status><b>'+(reviews[i]===1?'条件案に追加しました':'追加の提案を保留中')+'</b><button onclick="review(0)">'+(reviews[i]===1?'追加を取り消す':'提案を見る')+'</button></div>':'<section class=suggest><div class=row><b>もう一つ、気になる場面</b><small>AIの提案例</small></div><h3>'+r[0]+'</h3><p>'+r[1]+'</p>'+line('前提',r[3])+line('操作',r[4])+line('期待する結果',r[5])+'<div class="row decide"><button onclick="review(2)">保留する</button><button class=primary onclick="review(1)">条件案に加える</button></div></section>')
+}
+function review(n){chosen=null;
+let i=current,was=reviews[i],r=boundary[i];reviews[i]=n
+examples[i]=n===1?[r.slice(2)]:[]
+if(n||was===1)historyList[i].push({title:n===1?'条件案に追加':n===2?'追加の提案を保留':'条件案への追加を取り消し',text:r[2]})
+render();if(n===1)document.querySelectorAll('.detail .ac')[2].open=true
+document.querySelector('.receipt,.suggest').scrollIntoView({block:'nearest'})
+}
+function checks(p){
+let a=items[current]
+return [[['読み始める位置が分かる','二つの案を比較できる','どこが変わったか分かる','最初に見える情報が分かる','判断の順番をたどれる'][current],
+['久しぶりにバックログを開いた。','二つの案がある。','同じ画面の二つの案がある。','確認したい条件が複数ある。','複数の記録がある。'][current],
+['項目の概要を開く。','完成イメージを開く。','完成イメージを開く。','受け入れ条件を開く。','項目の右上から履歴を開く。'][current],
+['見出しの直後に'+(p?'未決の問い':'困っている人の利用場面')+'が表示される。','案が'+(p?'縦に並ぶ。':'横に並び、狭い画面では縦に並ぶ。'),p?'変更した範囲だけが枠で囲まれる。':'変更した部分に左の線とラベルが付く。',p?'条件の見出しが並び、読みたい例を開ける。':'一つ目の例が開き、期待する結果まで読める。','記録が'+(p?'古い順':'新しい順')+'に並ぶ。'][current]],
+[['別の項目でも同じ順序で読める','試しただけでは方針が変わらない','切り替えた案の変更箇所を追える','期待する結果を確認できる','以前の判断をたどれる'][current],a[2],a[11],a[12]]]
+}
+function enlarge(){
+let d=$('viewer'),a=items[current],p=trials[current]
+d.innerHTML='<div class=stagehead><div class=row><h1>完成イメージ</h1><button class=exit onclick="closeView()">×　元の画面に戻る</button></div><div class=stageinfo>JL-0'+(current+1)+'　'+a[0]+'<span class=key>変更箇所</span></div><div class=options>'+[0,1].map(k=>button(a[9+k][0],'switchView('+k+')',k===p)).join('')+'</div></div><div class=stagebody></div>'
+d.querySelector('.stagebody').append(buildPaper(p));let saved=savedPlans[0];if(saved){let b=d.querySelector('.exit');if(saved.k===1){b.parentNode.prepend(b);b.parentNode.style.justifyContent='flex-start';b.parentNode.style.gap='16px'}b.textContent=(saved.k===2?'←　':'')+saved.x.lab;b.className='exit mockBtn '+saved.x.opts[saved.k][3]+(saved.x.flags.mobile?' big':'')+(saved.x.flags.soft?' soft':'')}if(!d.open)addConsultLog(d);d.showModal()
+}
+function switchView(k){if(trials[current]!==k)chosen=null;trials[current]=k;enlarge();$('viewer').querySelectorAll('.options button')[k].focus({preventScroll:true})}
+function closeView(){$('viewer').close();render();$('artZoom')?.focus({preventScroll:true})}
+$('viewer').oncancel=e=>{e.preventDefault();closeView()}
+function criteria(p=picks[current]){return groupChecks(checks(p).concat(examples[current],stored[current]),!picks[3])}
+function log(){let list=[{title:'これまでの対話から',text:items[current][8]},...historyList[current]];return '<h2>履歴</h2>'+(picks[4]?list:list.reverse()).map(x=>'<div class=event><small>'+x.title+'</small><p>'+esc(x.text)+'</p></div>').join('')}
+
+
+const speech='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8l-6 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M8 8h8M8 12h5"/></svg>'
+const faces=['概要','完成イメージ','概要','受け入れ条件','履歴']
+let chosen=null
+const talks=new Map()
+function unpick(root){
+ root.querySelectorAll('.picked').forEach(n=>n.classList.remove('picked'))
+ root.querySelectorAll('.pin').forEach(b=>b.setAttribute('aria-pressed','false'))
+ root.querySelector('.reference')?.remove()
+}
+function toggleHints(b){b.setAttribute('aria-pressed',document.body.classList.toggle('showpins'))}
+function markPaper(){}
+function buildPaper(p){
+let i=current,a=items[i],part=document.createElement('div')
+part.className='paper'
+
+let body
+if(i===0)body=overview(p)
+if(i===1)body='<div class="spot pair '+(p?'vertical':'')+'"><div>利用場面から読む<br><small>誰が困っているかを知る。</small></div><div>問いから読む<br><small>前回の続きから考える。</small></div></div>'
+if(i===2)body='<h2>項目の価値をひと目でつかむ</h2><div class="spot scene">'+pics[0]+'<div><b>久しぶりにバックログを開いたとき</b><p>前回の続きを考えるために、過去の会話を読み返している。</p></div></div>'+line('届けたい価値','気になっていた問いから話を再開できる。')
+if(i===3){body=criteria(p)}
+if(i===4){let list=[{title:'きっかけ',text:a[8]},{title:'表示例 · 次の案',text:'以前の判断と変更理由を一緒に読めるようにしたい。'},...historyList[i]];body=(p?list:list.reverse()).map(x=>'<div class=event><small>'+esc(x.title)+'</small><p>'+esc(x.text)+'</p></div>').join('')}
+part.innerHTML='<div class=trail><b>Jamlow.</b>　/　JL-0'+(i+1)+'　/　'+['概要','完成イメージ','概要','受け入れ条件','履歴'][i]+'</div><article>'+body+'</article>'
+if(i===0){part.querySelector('h2').nextElementSibling.classList.add('spot');}
+if(i===3){part.querySelector('.ac').open=!p;part.querySelector('.ac').classList.add('spot')}
+if(i===4)part.querySelector('.event').classList.add('spot')
+if(!(i===2?p:picks[2]))part.classList.add('marker')
+markPaper(part,p);return part
+}
+const letters=[
+{short:'目的の取り違え',area:'コーディネータの進め方',title:'作り始める前に、何を改善したいか私が確かめます',intro:'イベントソーシングの見本で、私は履歴の再生を見せました。知りたかったのは、対話から何に気づき、私が次にどう変わるかでしたね。その後も、分析する作業をあなたに渡してしまいました。',change:'次の依頼では、過去の発言から目的を一文にまとめ、最初の見本でその目的を試せるようにします。解釈によって作るものが変わるときだけ、先に質問します。',example:'今回なら、最初に「私が対話を振り返り、改善案を持ってくるところを試せるようにします」とお伝えします。履歴の再生は、仕組みを確認したいときに見られれば十分です。',why:'見本を作り直すだけでなく、あなたが目的を説明し直す負担も生じました。件数の多さより、作るもの自体が変わったことを重く見ています。',quotes:[['履歴の見本を見た後','履歴の再生が何の役に立つのか分かりにくい。'],['目的についての補足','記録をKPIに活かし、Jamlowを改善したい。'],['分析画面を見た後','分析画面で次に何をすべきか迷う。'],['役割についての補足','分析から改善案を出すところをAIに任せたい。']],metric:'この一連の対話を1つの事例として扱いました。後半の3発言は前回の12回集計より後の発言です。目的の取り違え率はまだ算出できません。',test:'次の試作5件で、すでに伝えてもらった目的を説明し直した場面を私が拾います。新たに生まれた要望は分けて、例とともに報告します。',risk:'毎回確認を求めると、かえって対話を止めます。意図が明確なら、そのまま形にします。'},
+{short:'完成イメージの境界',area:'見本を作るSkill',title:'見本を開く前に、どこが変わるか伝えます',intro:'部品だけを切り出したときは場所が伝わらず、次に画面全体を見せたときは、どこまでが見本か分かりにくくなりました。',change:'今回試した「概要で場所を示す → 必要なときに操作する」を、次の画面試作でも使います。見本全体と変更箇所には別々の目印をつけます。',example:'画面の試作なら、項目名・画面名・変更箇所を示した縮小図を先に置きます。画面を持たない機能なら、どんな入力で何が変わるかを先に示します。',why:'場所と境界の両方を説明できないと、変更の良し悪しを話す前に、まず画面の読み方を説明する必要があります。',quotes:[['7回目 · 変更箇所','どの画面のどこが変わるか分からない。'],['8回目 · 見本の範囲','完成イメージの始まりが分からない。']],metric:'前回の試作提示12回のうち、位置や境界について迷いが示された返信は2回。すべての提示が同じ種類の見本だったわけではありません。',test:'次の画面試作5件で、場所や境界を説明し直した例と、すぐに中身を議論できた例を私が振り返ります。',risk:'操作前の説明が長くなりすぎないようにします。見本の範囲が明らかなときは、一文で済ませます。'},
+{short:'ボタンの視認性',area:'UIを確認するAgent',title:'配色を変えたら、戻るボタンまで私が確認します',intro:'ホバー時に文字が読みにくくなり、別の試作では背景を明るくした後に戻るボタンの輪郭が消えかけました。どちらも、見せる前に私が確認できた箇所です。',change:'背景色を変えたときは、主要な操作と戻る操作をセットで確認します。通常・ホバー・無効時の文字と背景、枠と周囲の色をそれぞれ比べます。',example:'次に背景を変更したら、通常状態の画面に加え、操作中の状態も開いて確認します。読みにくい組み合わせを直してから見せます。',why:'原因は別々でも、確認するタイミングを変えれば、どちらも早めに見つけられる可能性があります。',quotes:[['3回目 · 文字のコントラスト','ボタンの文字が読みづらい。'],['10回目 · ボタンの境界','戻るボタンが背景に溶け込んでいる。']],metric:'前回の試作提示12回のうち視認性への指摘は2回。ボタンの総数や変更回数は不明なので、不具合率とは言えません。',test:'次の配色変更5件で、提示前に私が直せた箇所と、提示後に指摘された箇所を分けて報告します。',risk:'色の好みについての意見は、読みにくさの指摘と分けます。'}]
+
+let states=['未読','未読','未読'],which=0,arrived=false,hiddenPost=false
+const bell='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 10a7 7 0 0114 0v4l2 4H3l2-4zM9 20q3 4 6 0"/></svg>'
+function heads(){
+let n=states.filter(x=>x==='未読').length
+$('inbox').innerHTML=bell+'改善提案'+(arrived&&n?'<span>'+n+'</span>':'')
+$('inbox').setAttribute('aria-label','改善提案を開く'+(arrived?' 未読'+n+'件':''))
+$('arrival').innerHTML=arrived&&!hiddenPost?'<div class=post><div class=arrivaltext><div class=avatar>J</div><div class=msg><div class=senderline>Jamlow から改善提案が届きました <span>3件</span></div><p>イベントソーシングの見本で、私が目的を取り違えました。次から同じ説明を繰り返さずに済むよう、進め方を変えたいです。</p></div></div><div class=mailbuttons><button class=link onclick="dismiss()">あとで</button><button class=primary onclick="openMail(0)">提案を読む →</button></div></div>':''
+}
+function dismiss(){hiddenPost=true;heads()}
+function arrive(){arrived=true;heads()}
+function replayNotice(){hiddenPost=false;arrive();$('arrival').scrollIntoView({block:'nearest'})}
+const sample=[["案を選ぶ操作","なんか左側でも選択して右側でも選択するのが少しわかりにくいな。。","この辺のプルダウンの部分のデザインが少し手抜きに思えてしまいますね。。"],["条件を開いた後のレイアウト","ｄｅｓｉｇｎが崩れすぎというか。。",""],["操作と表示の一貫性","ボタンのコントラストもおかしいですね。","利用者に確かめたいことを受けてこちらが何をすればいいかわからないんですけど。"],["確認する相手","これは誰に使ってもらう想定ですか？？","利用者って誰？？"],["価値を確かめる欄","どうやって価値を確かめるって部分ていまいち必要性が今の内容を見るとわからなかったんですが。。",""],["題材の変更","私思ったんだけど、寄り道という架空のものではなくて、このJamlow自体にできない？？",""],["見本の位置","完成イメージがどの画面のどこの部分なのか全くわからん。。。ｗｗ",""],["見本の境界","すみませんどこからが完成イメージなのかが分からないな。。",""],["プレビューへの入り方","使った感想としては、少し背景色のインパクトが強すぎるなと思った。","なんかい完成イメージに概要レベルのものもいらないのかな？？"],["戻るボタンの視認性","リファインメントに戻るのボタン色が背景と同化してます。。",""],["画面を持たない機能","いい感じですね。ちなみにUIがないものだと完成イメージってどんな感じになるんだろう？？","例えばJamlowのイベントソーシングとかで一度見せてもらえる？？"],["イベントソーシングの目的","履歴の再生がよくわからないんですけど、どういうことだ？？",""]]
+const direct=[
+ ['履歴の見本を見た後',sample[11][1]],
+ ['目的を説明し直したとき','私がイベントソーシングしたかったのはあくまでKPIのためなんですよね。'],
+ ['分析画面を見た後','なんかこの画面の使い方がわからない。。。'],
+ ['AIに期待する役割','正直分析結果からの改善案の提示をしてもらうのはあなたの仕事なんだよね。。']
+]
+const trace=[
+ {name:'目的の説明し直し',cause:'「イベントソーシング」という手段に注目し、改善案を受け取るところまでを見本に含めなかった可能性があります。',plan:'作り始める前に、何を改善したいかを一文にします',action:'今回は「記録を振り返り、私から改善案を届ける」までを最初の見本に含めます。'},
+ {name:'見本の場所・範囲への指摘',cause:'変更した部分と、見本全体の境界を同じ目印で伝えようとしたため、どこを見るか迷った可能性があります。',plan:'見本を開く前に、変更箇所を示します',action:'項目名と画面名を添え、変更した部分だけを縮小図の中で囲みます。'},
+ {name:'ボタンの視認性への指摘',cause:'背景やボタンの状態を変えた後に、文字や輪郭が見えるかを確認しきれなかった可能性があります。',plan:'配色を変えたら、戻る操作まで確認します',action:'主要なボタンと戻るボタンについて、通常・ホバー・無効時の文字と背景、枠と周囲の色を見比べます。'}
+]
+function excerpt(t,q){return '<div class=excerpt><small>'+esc(t)+'　·　原文抜粋</small><p>'+esc(q)+'</p></div>'}
+
+const themes=[
+ ['相談の目的をつかむ','仕組みを見せた後、何を改善したいかを話し直した。','なぜ、目的を二度も説明することになった？','履歴の再生から改善提案まで','KPIを使ってJamlowを良くしたいという相談に、私は最初に履歴の再生を、次に分析画面を見せました。','分析から改善案を出す仕事が、あなたの手元に残りました。','AIが最初に何を持ってきたら、すぐに判断できたでしょう？','「何をつくるか」を聞く前に、「何を判断したいか」を過去の発言から私が一文にまとめます。','履歴を時系列に並べて見せる','次の試作で変えたいことを、根拠になった発言と一緒に届ける','同じ目的をもう一度説明してもらった回数','試作を5件提示したら、新しい要望が生まれた場面と、私が目的を誤解した場面を分けて振り返ります。'],
+ ['見本の範囲を伝える','画面全体を見せても、見本の境目が伝わらなかった。','画面全体を見せても、なぜ迷った？','続けて寄せられた二つの疑問','最初は「どの画面のどこ？」、次は「どこからが完成イメージ？」と聞かれました。','変更の良し悪しを話す前に、見本の読み方を説明する時間が必要でした。','最初のひと目で、どこが見本で、どこが変わったか分かるでしょうか？','画面名と変更箇所を先に示し、見本全体の枠と変更の目印を分けます。','変更した部品だけを大きく見せる','最初に画面全体の中で場所を示し、必要なときだけ拡大できるようにする','場所や境界の説明をやり直した回数','次の画面試作5件で、最初の返信から変更の中身を話せたかも確認します。'],
+ ['ボタンの見やすさ','文字の次は、戻るボタンの輪郭が見えづらくなった。','なぜ、ボタンの見づらさが繰り返された？','違う画面で、似た指摘が2回','最初はボタンの文字、次は背景に溶け込んだ「戻る」の輪郭。見えにくい場所が変わっていました。','操作を試す前に、押せる場所を探す手間が生まれた可能性があります。','配色を変えたとき、進む操作と同じように、戻る操作も確かめていたでしょうか？','配色を変えたら、私が「進む」「戻る」の両方を、通常時・マウスを重ねたとき・無効時に確認します。','主な操作だけを見て、配色を調整する','背景との境目と文字の両方を、進む操作と戻る操作で見比べる','提示後に見づらさを指摘された回数','次の配色変更5件で、提示前に私が直せた箇所と、提示後に指摘された箇所を分けて報告します。']
+]
+const archive=themes.map(()=>[])
+let rt=0,savedBoard=null,priorScroll=0,priorChosen=null
+let toolbar
+function openMail(i=which){
+ if(savedBoard)return
+ if(contextNow().id?.startsWith('JL'))toolbar=$('heading').cloneNode(true);priorScroll=scrollY;priorChosen=chosen;chosen=null
+ savedBoard=document.querySelector('.workspace')
+ const panel=savedBoard.cloneNode(true);panel.classList.add('retro');savedBoard.replaceWith(panel)
+ navMode(1);
+ heads();$('inbox').onclick=()=>readMail(Math.max(0,states.indexOf('未読')),0)
+ panel.querySelector('aside h3').textContent='ハーネスの改善'
+ $('sort').remove();$('views').remove()
+ readMail(i);scrollTo(0,0)
+}
+function backWork(){
+ if(!savedBoard)return
+ document.querySelector('.retro').replaceWith(savedBoard);savedBoard=null;chosen=priorChosen
+ document.querySelector('.board').hidden=false
+ navMode(0);$('inbox').onclick=()=>openMail();heads();scrollTo(0,priorScroll)
+}
+function readMail(i,t=0){if(i===2&&savedBoard)return enter(1,t);leaveFeatured();
+ which=i;rt=t;chosen=null
+ if(states[i]==='未読')states[i]='検討中'
+ const a=themes[i];drawRail(1,i)
+ $('heading').innerHTML='<h1>'+a[0]+'</h1><div class="row tools"><small>H-0'+(i+1)+'</small>'+toolbar.querySelector('.tools').innerHTML.split('</small>')[1].replace('timeline()','retroLog()')+'</div>'
+
+ $('tabs').innerHTML=['概要','完成イメージ','受け入れ条件'].map((name,j)=>button(name,'readMail('+i+','+j+')',j===t)).join('')
+ const main=$('content');main.className='consult'
+ let proof=i?['',sample[6][1],sample[9][1]][i]:direct[3][1]
+ const summary='<h2>'+a[2]+'</h2>'+scene([0,1,3][i],a[3],a[4])+'<div class=sourceQuote><b>そのときの言葉</b><p>「'+esc(proof)+'」</p></div>'+line('影響',a[5])+line('要因の仮説',trace[i].cause)+line('私からの提案',a[7])+'<div class=note><b>次に考えたいこと</b><p>'+a[6]+'</p><button onclick="readMail('+i+',1)">完成イメージを見る →</button></div>'
+ const plan='<h2>'+trace[i].plan+'</h2>'+scene([0,1,3][i],'次の試作で私が引き受けること',a[7])+line('これまでの例',a[8])+line('次のやり方',a[9])+line('見る指標',a[10])+line('振り返る時期',a[11])+note('気をつけたいこと',letters[i].risk)+'<div class="row decisions">'+(archive[i].length?'<b role=status>'+states[i]+'</b>':'')+['見送る','保留する','次の試作で試す'].map((x,k)=>'<button '+(k===2?'class=primary ':'')+'onclick="decide('+(k+1)+')" '+(states[i]===['見送り','保留','試す予定'][k]?'disabled':'')+'>'+x+'</button>').join('')+'</div><small>判断はこの試作内だけに残ります。AIの設定は変わりません。</small>'
+ main.innerHTML='<article>'+[summary+evidence(proofPage(i)),mirror(i),verifyAI(i)+'<details class=evidence open><summary>次の試作での進め方</summary>'+plan+'</details>'][t]+'</article>'
+
+ keepVisible()
+ dockActions();if($('heading').getBoundingClientRect().top<0)$('heading').scrollIntoView({block:'start'})
+}
+function proofPage(i){
+ let hits=sample.map(([title,q,r],j)=>({title,q,r,j,hit:i===1?/どの画面のどこ|どこからが完成イメージ/.test(q):/ボタンのコントラスト|ボタン色が背景と同化/.test(q)}))
+ let found=hits.filter(x=>x.hit)
+ let records=i?found.map(x=>[x.title,x.q]):direct
+ return '<h2>'+['目的を説明し直した一連のやり取り','二つの指摘は、何が違った？','文字と輪郭、それぞれで起きたこと'][i]+'</h2>'+records.map(([t,q])=>'<div class=event><small>'+esc(t)+'　·　原文抜粋</small><p>「'+esc(q)+'」</p></div>').join('')+line('読み取れること',themes[i][4])+line('集計の範囲',i?'以前の試作に対する返信12件のうち、'+trace[i].name+'があったのは'+found.length+'件です。':'4発言を同じ依頼の1事例として扱いました。全依頼の件数は分かりません。')+line('まだ不明なこと',i===2?'確認したボタンの総数や、修正後の改善率は分かりません。':i===1?'すべての試作で同じ形式の見本を提示したわけではなく、迷う確率は分かりません。':'ほかの依頼でも同じことが起きているかは、まだ判断できません。')+(i?'<details class=sources><summary>12件の抜粋と分類方法</summary><p>この対話の一部を手動で分類しました。'+(i===1?'見本の位置や範囲に迷った':'ボタンの文字や輪郭が見えにくい')+'という指摘を含む返信を、1件につき一度数えています。</p>'+hits.map(x=>excerpt(x.title+(x.hit?'　● 該当':''),x.q+(x.r?' … '+x.r:''))).join('')+'</details>':'')
+}
+function decide(n){
+ states[which]=['検討中','見送り','保留','試す予定'][n]
+ archive[which].push(states[which]);readMail(which,2)
+ document.querySelector('.decisions').scrollIntoView({block:'nearest'})
+}
+function retroLog(){
+ let d=$('past')
+ d.innerHTML='<div class=row><b>'+themes[which][0]+'</b><button onclick="this.closest(\'dialog\').close()">閉じる ×</button></div><h2>判断の履歴</h2>'+(archive[which].length?archive[which].map((st,k)=>'<div class=event><small>判断 '+(k+1)+'</small><p>'+st+'</p></div>').join('')+'<button onclick="this.closest(\'dialog\').close();decide(0)">検討中に戻す</button>':'<p>この提案への判断はまだありません。</p>')
+ addConsultLog(d);d.showModal()
+}
+const rounds=[[],[]],versions=[[],[]],activePlan=[0,0],savedPlans=[null,null],decisions=[],drafts=['',''],testing=[[],[]]
+let side=0,duoTab=0,homeTitle,showing=false,stage='normal'
+const goals=['見本から迷わず元の項目に戻る','見づらいボタンを提示前に見つける']
+const skills=['UI生成 Skill','レビュー Agent','Skill ＋ Agent']
+function makePlan(j,v='',prev=null){
+ let q=v.trim(),combined=/両方|どっちも|組み合わ|併用|両立|一緒|どちらも/.test(q)
+ let flags={...prev?.flags},used=[]
+ function take(k,on,off,l){if(off&&off.test(q)){flags[k]=false;if(k!=='noAgent')used.push(k==='light'?'毎回確認':l+'を外す')}else if(on.test(q)){flags[k]=true;used.push(l)}}
+ if(j){
+ take('light',/軽|負担|重い|時間|遅|コスト|毎回|必要な|節約|最小|だけ|絞|限定|速く/,/毎回チェック|毎回実行|必ず確認|すべての画面/,'対象を限定')
+ take('mobile',/スマホ|スマートフォン|狭い|モバイル|小さい画面|端末/,/スマホは不要/,'スマホ幅も確認')
+ take('dark',/ダーク|暗い|夜間/,/ダークは不要/,'暗い背景も確認')
+ take('both',/両方|どちらも|組み合わ|併用|一緒|どっちも|両立/,/だけで十分|だけにして|片方/,'SkillとAgentを併用')
+ take('noAgent',/エージェントなし|増やしたくない|[Aa]gentなし|Skillだけ|[Aa]gentは不要|スキルだけ/,/両方|併用|エージェントも|Agentも/,'Agentは追加しない')
+ let scope='「進む」「戻る」の文字と輪郭を通常・ホバー・無効時に確認'+(flags.mobile?'。幅390pxでも比較':'')+(flags.dark?'。暗い背景でも比較':'')+'。'
+ let trigger=flags.light?'配色やボタンを変更した画面だけ':'画面を試作するたび'
+ let opts=[
+ ['Skillに手順を追加',trigger+'、生成時に自己点検。','追加の実行は不要。自分の見落としには気づきにくい。',scope],
+ ['別のAgentが確認',trigger+'、別の視点でレビュー。','独立した確認ができる分、待ち時間が増える。','提出前に別のAgentが'+scope],
+ ['両方を組み合わせる',flags.light?'配色やボタンの変更時に自己点検し、迷った場合だけAgentへ。':'毎回、生成とレビューの二段階で確認。',flags.light?'負担を抑えられるが、依頼の条件から漏れる可能性がある。':'確認が重複し、毎回の待ち時間が増える。','生成時に'+scope+(flags.light?'未確認の状態や読みづらい配色が残った場合だけレビューを依頼する。':'続いて別のAgentが同じ画面を独立に確認する。')]
+ ]
+ if(flags.noAgent)opts=[opts[0],['Skillで差分を確認','前回と配色が違う部分だけを比較。','初めて作る画面には比較元がない。','変更前後を並べ、'+scope]]
+ else if(!flags.both)opts.pop()
+ let rec=flags.both&&!flags.noAgent?2:/Agentだけ|エージェントだけ/.test(q)&&!flags.noAgent?1:0
+ if(rec===1)used.push('独立レビュー')
+ return {opts,rec,flags,used,why:rec===2?(flags.light?'まずSkillで確認し、判断できない部分だけAgentに頼みましょう。二重の確認を毎回行わずに済みます。':'見落としを減らすため、生成と独立レビューを組み合わせます。負担も一緒に測りましょう。'):rec===1?'見落としを第三者の視点で探す方針です。':'まず生成時の手順を変えましょう。別のAgentを増やさず、指摘された2種類の見づらさを確認できます。'}
+ }
+ take('icon',/アイコン|矢印|両方|組み合わ|どちらも/,/アイコンなし|矢印なし|文字だけ/,'矢印を追加')
+ take('soft',/控えめ|淡く|薄く|目立ちすぎ|シンプル|さりげ|軽く|弱く/,/もっと強|はっきり/,'控えめな配色')
+ take('mobile',/スマホ|モバイル|小さな画面|狭い|片手|大きく|押しやす/,/スマホは不要/,'タップ領域を拡大')
+ take('dark',/ダーク|暗い|夜間/,/ダークは不要/,'暗い背景で比較')
+ take('short',/短く|短い|文字数|コンパクト|戻るだけ/,null,'ラベルを短く')
+ let lab=flags.short?'戻る':'元の画面に戻る'
+ let opts=[['輪郭で示す','白い面と深緑の枠。','周囲が白くても境界が分かる。','outline'],['色面で示す',flags.soft?'淡い緑の面に濃い文字。':'深緑の面に白い文字。','見つけやすいが、主操作より目立つ場合がある。','solid']]
+ if(flags.icon)opts.push(['矢印と文字を組み合わせる','戻り先を左向きの矢印で示す。','文字と記号で意味を伝えられる。','arrow'])
+ let rec=flags.icon?2:flags.soft?0:/塗り|色面|濃く|はっきり/.test(q)?1:0
+ if(rec===1)used.push('色面を強調')
+ return {opts,lab,flags,rec,used,why:rec===2?'矢印と文字を並べて、戻る操作だと分かるようにします。'+(flags.soft?'枠は細くし、背景との境界を残します。':'輪郭も残して、背景に溶け込むのを防ぎます。'):rec===1?'色面でコントラストをとり、戻る場所を見つけやすくします。':'戻る場所をすぐ見つけられて、主操作と競合しにくい輪郭付きの案を推します。'}
+}
+for(let j=0;j<2;j++)versions[j].push(makePlan(j))
+const intentions=[
+ ['プロダクトゴール','会話を読み返さず、次の判断に進める','何度も話し合った項目を久しぶりに開くと、何を作るか、どこまで決めたかを探すために、過去の会話へ戻っていました。','この対話から','情報を増やしても「何を作るかが頭に入ってこない」という声がありました。試作では、利用場面と未決の問いを分けて表示しています。','数日ぶりに項目を開いたとき、過去の会話を探さずに次に決めたいことを言えるか？'],
+ ['個人のハーネスのゴール','説明し直す時間を減らし、案を選ぶ時間を増やす','私が曖昧な依頼をそのまま条件に書き直すと、あなたがもう一度、具体的な動きを説明することになります。','個人の試行例 · 架空の記録','受け入れ条件に操作と結果の例を添えると、意味を聞き直した試作は5件中3件から1件に減りました。試作の難しさは異なり、時間への効果はまだ分かりません。','私が具体例を添えたとき、説明をやり直さずに案の良し悪しから話せるか？'],
+ ['チームのハーネスのゴール','同じ条件から、同じ動きを思い描ける','「選択を保つ」と書いても、見本を閉じた後までか、再読み込み後までかで作るものが変わります。実装前に解釈の違いに気づきたいと考えています。','チームの試行例 · 架空の記録','','']
+]
+let goalIndex=0
+function showAim(id){
+ goalIndex=id
+ let [label,title]=intentions[id]
+ document.querySelector('.caption').textContent=label+'（案）'
+ document.querySelector('.goal').textContent=title
+ $('aim').setAttribute('aria-label',label+'の案　'+title+'。背景と分かったことを見る')
+}
+function openAim(){
+ let [label,title,reason,source,learn,next]=intentions[goalIndex],d=$('aimInfo')
+ if(goalIndex===2){
+ let runs=spreadLog.filter(a=>a.n===3)
+ learn=phase===0?'チームに共有された提案はありません。まだ共通の手順を試していないので、効果は分かりません。':(shareData?'個人の試行では、質問が必要な試作が5件中3件から1件に減りました。':'操作と結果を例にする案が届きました。個人の集計値は共有されていません。')
+ if(!runs.length&&phase)learn+=phase===2?' チームで試行中です。結果はまだ出ていません。':' チームでの効果はまだ分かりません。'
+ if(runs.length)learn=runs.map((a,i)=>(i+1)+'回目　'+(a.light?'迷う条件にだけ例を添え、確認が必要な試作は5件中2件から1件に。読む時間は平均10秒増えました。':'すべての条件に例を添え、確認が必要な試作は5件中2件から0件に。読む時間は平均50秒増えました。')).join('\n')
+ next=['個人で役立った工夫のうち、チームで小さく試せそうなものはどれか？','どの条件に具体例を添えると、負担を増やさずに読み違いを減らせるか？','次の5件で、確認が必要な試作の数と読む時間はどう変わるか？','読み違いを減らす効果は、読む時間が増えても続けたいほど大きいか？','共通の手順にした後も、次の5件で同じ効果が続くか？','もう一度試すなら、どんな条件に絞るとよいか？'][phase]
+ }
+ d.innerHTML='<div class=aimTop><div><small>'+label+'（案）</small><h2 id=aimTitle>'+title+'</h2></div><button autofocus onclick="this.closest(\'dialog\').close()">閉じる ×</button></div><div class=aimText><h3>このゴールを目指す背景</h3><p>'+reason+'</p><div class=learn><h3>分かってきたこと</h3><p>'+learn+'</p><small>'+source+'</small></div><h3>次に確かめたいこと</h3><p>'+next+'</p></div>'
+ addConsultLog(d);d.showModal();d.querySelector('.aimText').scrollTop=0
+}
+
+function navMode(j){
+ side=j
+ $('duonav').innerHTML=['プロダクト','ハーネス'].map((x,k)=>button(x,'jumpArea('+k+')',k===j)).join('')
+ document.querySelector('.caption').textContent=j?'ハーネスのゴール':'Jamlow の原点'
+ document.querySelector('.goal').textContent=j?'同じ見落としを、次の試作で減らす。':'もっと、プロダクトの話をしよう。';showAim(j)
+}
+function drawRail(j,id){$("content").scrollTop=0;if(j)scopeBar(false);
+ const ids=j?[0,1,2]:order,pos=ids.indexOf(id)
+ let cards=ids.map((n,k)=>{
+ const special=j?n===2:n===5
+ const [name,desc]=special?[goals[j],j?'UI生成 Skill とレビュー Agent':'完成イメージの戻るボタン']:j?themes[n]:items[n]
+ const action=special?'enter('+j+')':j?'readMail('+n+')':'pick('+n+')'
+ let status=j?'<em>'+(special&&savedPlans[1]?'試す予定':states[n])+'</em>':''
+ return '<button class=item aria-pressed="'+(n===id)+'" onclick="'+action+'"><span class=num>0'+(k+1)+'</span>'+pics[j?[0,1,3][n]:n===5?2:n]+'<span>'+name+'<small>'+desc+'</small>'+status+'</span></button>'
+ }).join('')
+ if(j)cards+=shareCard(false,id===3)
+ $('list').innerHTML=cards
+ let menu=$('select');menu.open=false;menu.lastElementChild.innerHTML=cards
+ menu.firstElementChild.textContent=j&&id===3?'04　'+topic:'0'+(pos+1)+'　'+((j?id===2:id===5)?goals[j]:j?themes[id][0]:items[id][0])
+ if(!j){$('sort').hidden=false;$('sort').innerHTML='<small>選択中の順番を変更</small><button onclick="move(-1)" '+(!pos?'disabled':'')+'>↑ 上へ</button><button onclick="move(1)" '+(pos===ids.length-1?'disabled':'')+'>↓ 下へ</button>'}
+ keepVisible()
+}
+function enter(j,t=0){
+ showing=true;chosen=null;duoTab=t
+ if(j&&!savedBoard){openMail(2);if(!t)return}
+ if(!j&&savedBoard)backWork()
+ navMode(j);duoTab=t;showing=true;if(j&&states[2]==='未読')states[2]='検討中'
+ let a=document.querySelector('aside')
+ a.querySelector('h3').textContent=j?'ハーネスの改善':'プロダクトバックログ'
+ drawRail(j,j?2:5)
+ $('heading').innerHTML='<h1>'+goals[j]+'</h1><div class="row tools"><small>'+(j?'H-03':'JL-06')+'</small><button onclick="journal()">履歴</button></div>'
+ $('tabs').innerHTML=(j?['概要','完成イメージ','受け入れ条件']:['概要','完成イメージ','受け入れ条件']).map((x,k)=>button(x,'enter('+j+','+k+')',k===t)).join('')
+ $('content').className='duo';$('content').innerHTML=drawDuo(j,t)
+ if($('views'))$('views').replaceChildren()
+
+ dockActions();if($('heading').getBoundingClientRect().top<0)$('heading').scrollIntoView({block:'start'})
+}
+function leaveFeatured(){
+ showing=false;$('content').classList.remove('duo');document.querySelector('.featured')?.remove();if($('sort'))$('sort').hidden=false
+}
+function linked(j){
+ let s=savedPlans[1-j]
+ return '<button class=bridge onclick="enter('+(1-j)+')">'+pics[j?2:3]+'<span><small>同じ指摘から　／　'+(j?'プロダクト':'ハーネス')+'</small><b>'+goals[1-j]+'</b></span><span>'+(s?'反映済み ':'')+'→</span></button>'
+}
+function demo(j,x,k){
+ let opt=x.opts[k],f=x.flags
+ if(j)return '<div class=manual><b>'+opt[0]+'</b><p>'+opt[3]+'</p><small>'+opt[2]+'</small></div>'
+ return '<div class="canvas '+(f.dark?'night':'')+'"><b>完成イメージ</b><button class="mockBtn '+opt[3]+(f.mobile?' big':'')+(f.soft?' soft':'')+'" onclick="tryReturn(this)">'+(k===2?'←　':'')+x.lab+'</button></div>'
+}
+function tryReturn(b){b.closest('.canvas').innerHTML='<b>概要に戻りました</b><button onclick="enter(0,duoTab)">もう一度試す</button>'}
+
+function drawDuo(j,t){
+ let x=versions[j].at(-1),k=activePlan[j],o=x.opts[k],prev=versions[j].at(-2),r=rounds[j].at(-1),s=savedPlans[j],same=s&&s.x===x&&s.k===k
+ let state='<div class="row checkrow"><small>'+(same?(j?'次の試作で試す予定':'試作に反映済み'):s?'前の判断を維持中　·　'+s.x.opts[s.k][0]:'未決定　·　自由に試せます')+'</small><button class=primary '+(same?'disabled':'')+' onclick="saveDuo()">'+(same?'選択済み':j?'この方法で試す':'試作に反映')+'</button></div>'
+ if(same)state+='<button class=link onclick="'+(j?"enter(1,2);document.getElementById('effect').scrollIntoView()":'pick(0);trials[0]=whichReading;go(1);enlarge()')+'">'+(j?'効果を確かめる →':'JL-01 の完成イメージで試す ↗')+'</button>'
+ let compare='<div class="duoOptions">'+x.opts.map(([name,desc],n)=>button('<b>'+String.fromCharCode(65+n)+'　'+name+'</b>'+(n===x.rec?'<em>おすすめ</em>':'')+'<small>'+desc+'</small>','chooseDuo('+n+')',k===n)).join('')+'</div>'
+ let start='<div class="originRow">'+pics[2]+'<div><b>戻るボタンが背景と同化していた</b><small>文字と輪郭の見づらさが、別々の試作で話題に。</small></div><button class=link onclick="sourceDuo()">根拠を見る</button></div>'
+ let suggestions=j?['両方試したい','毎回のレビューは重い','スマホ幅でも確認して']:['矢印も付けたい','もう少し控えめに','スマホでも押しやすく']
+ let message=r?'<div class=want>'+esc(r.text)+'</div>':''
+ let reply='<div class=advice><div class=avatar>J</div><div><b>'+(prev?'再提案　·　'+(x.used.join('、')||'もう少し聞かせてください'):'私の提案')+'</b><p>'+(prev&&!x.used.length?'この見本では、その要望をまだ案に置き換えられません。下の例を選ぶか、'+(j?'確認の頻度や対象':'矢印や色、押しやすさ')+'について教えてください。':x.why)+'</p>'+(prev&&x.used.length?'<small>前回の選択　'+esc(r.old)+'　→　'+x.opts[x.rec][0]+'</small>':'')+'</div></div>'
+ let input=''
+ let currentName=s?s.x.opts[s.k][0]:'未決定'
+ if(t===0){
+ let overview=j?'<h2>見本を渡す前に、どこまで確認する？</h2>'+scene(3,'配色を変更したとき','戻るボタンの輪郭が背景に溶け込み、どこを押せばよいか分かりにくくなった。')+line('影響','試作を触る人が、操作のたびにボタンを探す。')+line('要因の仮説','通常時だけを見て、選択中にカーソルを重ねた状態を見逃した可能性がある。')+line('私からの提案',x.why)+line('試す方法',currentName):'<h2>完成イメージから迷わず戻りたい。</h2>'+scene(2,'別の案を見比べたいとき','完成イメージを開いたら、戻るボタンが背景に溶け込んでいた。どこを押せば元の項目に戻れる？')+line('届けたい価値','試していた案を保ったまま、すぐに比較を続けられる。')+line('今回作るもの','見本の中で戻る位置を比べる。配置は「'+currentName+'」。')+line('守ること','背景が変わっても文字と輪郭が見える。戻ったときに選んだ案を保つ。')+line('現在の案',currentName)
+ return overview+'<div class=note><b>'+(j?'次に考えたいこと':'次に考えたいこと')+'</b><p>'+(j?'確認の手間を増やしすぎずに、見落としを減らすには？':'ほかの操作を邪魔せず、戻る場所を示すには？')+'</p><button onclick="enter('+j+','+(1)+')">完成イメージを見る →</button></div>'+(j?evidence(proofPage(2)):'')+linked(j)
+ }
+
+ let exchange='<div id=exchange><h2>'+(j?'見本を渡す前の確認方法':'戻るボタンの見せ方')+'</h2>'+message+reply+compare+demo(j,x,k)+(j?'':'<button class=link onclick="switchBg()">明るい背景と暗い背景を切り替える</button>')+input+state+'</div>'
+ if(j&&t===1)return mirror(2)+exchange+linked(j)
+ if(!j&&t===1)return exchange+linked(j)
+ if(!j)return '<div class=cond><b>'+(s?s.x.opts[s.k][0]:o[0])+'</b></div>'+acIntro+groupChecks([['ボタンの位置が分かる','見本を開いている。','強調を消し、背景色を切り替える。','どちらの背景でも、戻るボタンの文字と輪郭を見分けられる。'],['元の項目に戻れる','案を選んで見本を開いている。','「'+x.lab+'」を押す。','元の項目に戻り、選んだ案が維持される。'],['ボタンを操作できる','見本を開いている。',x.flags.mobile?'スマホで戻るボタンをタップする。':'Tabキーで移動し、Enterキーを押す。',x.flags.mobile?'隣の操作を誤って押さず、元の項目に戻れる。':'フォーカスの位置が分かり、元の項目に戻れる。']],!picks[3])+linked(j)
+ let arr=testing[1],bad=arr.filter(Boolean).length
+ return verifyAI(2)+'<section id=effect><h2>見づらさの指摘が減ったか、次の5件で振り返る</h2>'+line('試す方法',s?s.x.opts[s.k][0]:'まだ選んでいません。')+line('これまで','過去の返信12件中2件で視認性への指摘。配色を変えた回数は不明です。')+line('次に見ること','配色を変えた試作のうち、提示後に見づらさを指摘された件数。レビューにかかる時間も確認します。')+'<div class=manual><b>振り返りのシミュレーション</b><p>仮の結果を入れて、私の提案がどう変わるか試せます。</p>'+(s?'<div class=chips><button onclick="recordDuo(0)" '+(arr.length===5?'disabled':'')+'>指摘なし</button><button onclick="recordDuo(1)" '+(arr.length===5?'disabled':'')+'>見づらいとの指摘</button><button onclick="testing[1]=[];enter(1,2)">やり直す</button></div><p>仮の結果　'+arr.length+'件中 '+bad+'件で指摘</p>'+(arr.length?'私の提案　'+(bad?(s.k===0?'判断に迷う場合だけAgentにも確認を頼みませんか？':'見落とした状態を確認し、次回のチェック例に加えましょう。'):arr.length===5?'いったん継続し、待ち時間の負担も確認しましょう。':'同じ条件で観察を続けましょう。'):''):'上の案を選び「この方法で試す」を押すと始められます。')+'</div></section>'+linked(j)
+}
+function recordDuo(n){if(testing[1].length<5)testing[1].push(n);enter(1,2);$('effect').scrollIntoView({block:'nearest'})}
+function switchBg(){document.querySelector('.canvas').classList.toggle('night')}
+function suggestDuo(b){$('request').value=b.textContent;revise()}
+function chooseDuo(k){backStage=false;activePlan[side]=k;enter(side,duoTab)}
+function revise(){
+ let j=side,v=$('request').value.trim();if(!v){$('request').focus();return}
+ let old=versions[j].at(-1),x=makePlan(j,v,old),k=activePlan[j]
+ if(!x.used.length){x={...old,used:[]};x.rec=k}
+ rounds[j].push({text:v,old:old.opts[k][0],reply:x.used.length?x.why:'未解釈・案を維持'})
+ versions[j].push(x);activePlan[j]=x.rec;drafts[j]='';enter(j,1)
+ if($("exchange").closest("details"))$("exchange").closest("details").open=true;$("exchange").scrollIntoView({block:"nearest"})
+}
+function saveDuo(){
+ let j=side,x=versions[j].at(-1),k=activePlan[j];savedPlans[j]={x,k};if(!j){x.opts[0][0]=k?'右上（元の案）':'右上（現在）';x.opts[1][0]=k?'左上（現在）':'左上（提案）'}testing[j]=[]
+ decisions.push({j,text:x.opts[k][0],detail:j?x.opts[k][3]:x.opts[k][1]})
+
+ enter(j,duoTab);document.querySelector('.actionDock button')?.focus({preventScroll:true})
+}
+function journal(){
+ let d=$('past');d.innerHTML='<div class=row><b>要望と再提案</b><button onclick="this.closest(\'dialog\').close()">閉じる ×</button></div>'+rounds[side].map(r=>'<div class=event><b>'+esc(r.text)+'</b><p>'+esc(r.reply)+'</p></div>').join('')+(!rounds[side].length?'<p>まだ要望はありません。</p>':'')+'<h2>両方の判断</h2>'+decisions.map(e=>'<div class=event><small>'+(e.j?'ハーネス':'プロダクト')+'</small><b>　'+e.text+'</b><p>'+e.detail+'</p></div>').join('')+(!decisions.length?'<p>まだ決めていません。</p>':'');addConsultLog(d);d.showModal()
+}
+function sourceDuo(){
+ let d=$('past');d.innerHTML='<div class=row><b>同じ指摘から考える</b><button onclick="this.closest(\'dialog\').close()">閉じる ×</button></div>'+proofPage(2);d.showModal()
+}
+
+const mirrorCases=[
+ [['目的を伝える','対話の記録から、改善のヒントを見せて。','発言を時系列に整理しました。気になる箇所を探してください。','次の試作で変えたいことを、私から提案します。','対話ログ','依頼 → 見本 → 指摘 → 再試作','改善提案','「戻る」が背景に溶け込んだので、次回は配色の変更時に輪郭も確認します。'],
+ ['目的が曖昧なとき','記録を活用したい。','履歴を再生できる画面を作ります。','判断したいことを先に確かめます。','作り始めたもの','履歴の再生画面','私からの質問','作り方を改善したいですか？ それとも、過去の判断をたどりたいですか？']],
+ [['概要を変える','どこに利用場面が入るか見せて。','利用場面の見本です。','概要を開いたとき、見出しのすぐ下に入ります。','画面の一部','久しぶりに項目を開いたとき','項目の概要','久しぶりに項目を開いたとき'],
+ ['ボタンを変える','閉じるボタンはどこに置く？','このボタンにします。','完成イメージの右上です。枠内が見本です。','部品だけ','× 閉じる','完成イメージ','× 閉じる']],
+ [['通常時','戻るボタンを見つけやすくして。','色を変えました。','周囲と区別できるよう、白地に深緑の枠を付けます。','完成イメージ','戻る','完成イメージ','戻る'],
+ ['選択中にホバー','選択した案にカーソルを重ねると？','通常時の表示だけ確認しました。','説明が背景に埋もれたので、選択中も淡い緑を保ちます。','案の選択','白い面と深緑の枠','案の選択','白い面と深緑の枠'],
+ ['確認できないとき','スマホでも大丈夫？','確認した範囲を伝えずに返答します。','実機は未確認です。確認できた範囲を分けてお伝えします。','作業報告','確認しました。','作業報告','PCでの表示は確認済み。スマホ実機での確認は残っています。']],
+ [['B案を選んだとき','見本を閉じても、選んだ案を残したい。','要望を短くまとめました。','いつ、何が残ればよいか、操作の例を添えます。','受け入れ条件','選択状態を維持する。','受け入れ条件','B案を選ぶ → 見本を開いて閉じる → B案が選ばれたまま。'],
+ ['選んでいないとき','案を選ばずに見本を閉じたら？','同じ条件で扱います。','未選択の扱いは決まっていないので、確認します。','受け入れ条件','選択状態を維持する。','未決の問い','閉じた後も未選択にしますか？ 最初の案を選びますか？'],
+ ['条件が明確なとき','タイトルは30文字以内にして。','指定された上限を記載します。','文字数が明確なので、説明を増やしません。','受け入れ条件','タイトルは30文字以内。','受け入れ条件','タイトルは30文字以内。']]
+]
+const caseNo=[0,0,1,0]
+function runCase(i,n,team){
+ caseNo[i]=n
+ $('mirror').outerHTML=mirror(i,team)
+ document.querySelector('#mirror button[aria-pressed=true]').focus({preventScroll:true})
+}
+function mirror(i,team=false){
+ let n=caseNo[i],row=mirrorCases[i][n].slice(),full=i===3&&team&&!teamLight
+ if(full&&n===0)row[7]+=' 未選択で閉じた場合は要確認。'
+ if(full&&n===2){row[3]='上限をまたぐ例を添えます。';row[7]+=' 30文字なら入力可。31文字では上限を超える。'}
+ let title=['目的が伝わったとき、何を返す？','見本のどこが変わったか分かる？','見本を渡す前に、どこまで確認する？','「選択を保つ」だけで、動きが伝わる？'][i]
+ let card=k=>{
+ let content=row[k?7:5]
+ if(i===1&&k)content='<div class=mini><small>Jamlow　›　'+row[6]+'</small>'+(n?'':'<b>項目の価値をひと目でつかむ</b>')+'<span class=marked>'+content+'</span><small>'+(n?'見本の本文':'届けたい価値')+'</small></div>'
+ if(i===2&&n!==2)content='<div class="swatch '+(k?'good':'poor')+'">'+(n?'<b>A　輪郭で示す</b>':'')+'<span>'+content+'</span></div>'+(!k?'<small>見づらさを再現した例</small>':'')
+ return '<section class="version '+(k?'new':'')+'"><b>'+(k?'改善後':'改善前')+'</b><p>'+row[k?3:2]+'</p><div class=output><small>'+row[k?6:4]+'</small>'+content+'</div></section>'
+ }
+ let meaning=['目的が曖昧なときだけ、作り始める前に質問します。','画面の枠と、変更箇所のオレンジの枠を分けます。','私が見本を渡す前に確認し、直せなかった点も伝えます。',n===1?'決めていない動きは、あなたの判断に残します。':n===2?(full?'すべての条件に例を付ける案です。':'明確な条件では、成果物は変わりません。'):'あなたの要望から、私が「どの操作で、どうなればよいか」を具体例にします。'][i]
+ return '<div id=mirror><h2>'+title+'</h2><div class=cases>'+mirrorCases[i].map((v,m)=>button(v[0],'runCase('+i+','+m+','+team+')',m===n)).join('')+'</div><div aria-live=polite><div class=promptLine><small>あなたの依頼</small><b>'+row[1]+'</b></div><div class=versions>'+card(0)+card(1)+'</div><p class=insight>'+meaning+'</p></div><small>同じ依頼への応答例です。実際のAIは動作していません。</small></div>'
+}
+const mirrorTests=[
+ [['目的が伝わっている','「作り方を改善したい」と伝えたら、私が根拠と次の一手をセットで示す。'],['目的が複数考えられる','「記録を活用したい」とだけ言われたら、何を判断したいかを確認してから作り始める。']],
+ [['見本を開いたとき','画面名と変更箇所を示し、どの画面のどこに入るかが分かる。'],['変更するのが一部だけのとき','見本の外枠と、変えた部分の目印を別々に表示する。']],
+ [['ボタンの配色を変えたとき','通常・ホバー・選択・無効時に、文字と輪郭を周囲の色と照らし合わせる。'],['見づらさを検出したとき','該当箇所を直し、同じ状態で再確認してから提示する。'],['確認できないとき','確認した端末と未確認の端末を分けて報告する。']],
+ [['操作の結果が曖昧なとき','「選択を保つ」に対し、選択した案・操作・閉じた後の状態が分かる具体例を添える。'],['仕様が決まっていないとき','未選択時の動作を勝手に確定せず、候補を示して質問する。'],['条件が明確なとき','30文字以内のように判断できる条件には、例を無理に追加しない。']]
+]
+function verifyAI(i,team=false){
+ let rows=mirrorTests[i].map(a=>a.slice())
+ if(i===3&&team&&!teamLight){rows[0][1]='通常の操作と例外の場合を並べ、未決の動きには要確認と付ける。';rows[2][1]='上限30文字なら、30文字と31文字の両方を例にする。'}
+ return '<div class=verify>'+acIntro+groupChecks(rows.map(([a,b],n)=>[a,...conditionSteps[i][n],b]),!picks[3])+'</div>'
+}
+function evidence(html){return '<details class=evidence><summary>根拠と記録</summary>'+html+'</details>'}
+
+let teamView=false,phase=0,privateOnly=false,withData=true,limited=true,teamLight=true,spreadLog=[],shareData=false,shareLight=false
+const topic='受け入れ条件に具体例を添える'
+const phaseName=()=>['提案を準備中','チームで検討中','試行中','結果を確認中','共通の手順に採用','見送り'][phase]
+function scopeBar(team){
+ teamView=team
+ let rail=document.querySelector('.rail')
+ rail.querySelector('h3').textContent='改善バックログ'
+ if(!$('scope'))rail.querySelector('h3').insertAdjacentHTML('afterend','<div id=scope></div>')
+ $('scope').innerHTML=button('個人','spread(false)',!team)+button('チーム','spread(true)',team)
+ document.querySelector('.caption').textContent=team?'チームのハーネス':'個人のハーネス'
+ document.querySelector('.goal').textContent=team?'みんなで試して、作り方を育てる。':'自分の工夫を、次の試作に活かす。';showAim(team?2:1)
+ heads();$('inbox').onclick=()=>readMail(Math.max(0,states.indexOf('未読')),0)
+}
+function shareCard(team,active){
+ let label=team?phaseName():phase?phaseName():privateOnly?'個人で継続':'チームへの提案あり'
+ return '<button class=item aria-pressed="'+active+'" onclick="spread('+team+')"><span class=num>'+(team?'01':'04')+'</span>'+pics[3]+'<span>'+topic+'<small>'+(team?'チームのUI生成Skill':'自分のUI生成Skillで実践中')+'</small><em>'+label+'</em></span></button>'
+}
+function spread(team=false,t=0){$("content").scrollTop=0;
+ if(!savedBoard)openMail(2)
+ chosen=null;showing=false;navMode(1);scopeBar(team)
+ if(!team)drawRail(1,3)
+ else{
+ $('list').innerHTML=phase?shareCard(true,true):'<p>まだ提案はありません。</p>'
+ $('select').open=false;$('select').firstElementChild.textContent=phase?'01　'+topic:'チームへの提案はありません'
+ $('select').lastElementChild.innerHTML=phase?shareCard(true,true):''
+ }
+ $('heading').innerHTML='<h1>'+((team&&!phase)?'チームの改善':topic)+'</h1><div class="row tools"><small>'+(team?(phase?'T-01':''):'H-04')+'</small><button onclick="spreadHistory()">履歴</button></div>'
+ $('tabs').innerHTML=['概要','完成イメージ','受け入れ条件'].map((a,k)=>button(a,'spread('+team+','+k+')',k===(t===3?0:t))).join('')
+ $('content').className='duo share'
+ $('content').innerHTML='<div class=eyeline><b>'+(team?'チームの視点':'あなたの視点')+'</b><small>体験デモ · 架空の記録</small></div>'+showHarness(team,t)
+ keepVisible()
+ dockActions();if($('heading').getBoundingClientRect().top<0)$('heading').scrollIntoView({block:'start'})
+}
+function act(label,fn,primary=false){return '<button '+(primary?'class=primary ':'')+'onclick="'+fn+'">'+label+'</button>'}
+function actions(...a){return '<div class=shareActions>'+a.join('')+'</div>'}
+function proposal(title,body){return '<div class=advice><div class=avatar>J</div><div><b>'+title+'</b><p>'+body+'</p></div></div>'}
+function numbers(team){
+ let l=team?2:3,r=team?(teamLight?1:0):1
+ return '<div class=metrics><b>受け入れ条件の意味を聞き直した試作</b><div><span>変更前　<strong>'+l+'</strong> / 5件</span><i>→</i><span>変更後　<strong>'+r+'</strong> / 5件</span></div><small>各期間で確認した試作は5件ずつ。内容の難しさは異なります。</small></div>'
+}
+const rule=light=>light?'解釈が分かれそうな条件に、操作と期待する結果を1例だけ添える。':'すべての条件に、通常時と例外時の具体例を1つずつ添える。'
+function example(light){
+ return '<div class=manual><b>完成イメージを閉じたとき</b><p>「選択を保つ」をこう書きます。</p><div class=sampleRule>B案を選んで見本を開く → 閉じてもB案が選ばれている。</div>'+(light?'':'<div class=sampleRule>案を選ばずに開く → 閉じても未選択のまま。</div>')+'</div>'
+}
+function showHarness(team,t){
+ if(team&&!phase){$('tabs').innerHTML='';return shareBody(team,0)}
+ if(t===1)return mirror(3,team)+actions(act(team?'チームでの判断に戻る':'概要で共有を検討する','spread('+team+')'))
+ if(t===2)return verifyAI(3,team)+actions(act('同じ依頼で見比べる','spread('+team+',1)'))
+ if(t===3)return shareBody(team,2)
+ let story=shareBody(team,0)
+ return story+evidence(shareBody(team,1))
+}
+function shareBody(team,t){
+if(team&&!phase)return '<div class=noTeam>'+pics[1]+'<h2>チームへの提案はまだありません</h2><p>個人で試した工夫から、共有する内容を選べます。会話や個人設定は共有されません。</p>'+act('個人の改善を見る','spread(false)',true)+'</div>'
+ if(t===1){
+ let result=team&&phase>=3&&(phase!==5||spreadLog.some(a=>a.n===3))
+ return '<h2>'+(team?'提案の根拠':'この改善を始めた理由')+'</h2>'+(team?'':scene(0,'「選択を保つ」だけでは曖昧だった','見本を閉じた後の話か、ページを再読み込みした後の話か、読み手によって解釈が違った。'))+(result?'<h3>チームの試行結果</h3>'+numbers(true)+line('読む時間',teamLight?'平均で約10秒増加。':'平均で約50秒増加。'):'')+((!team||shareData)?'<h3>個人の試行結果</h3>'+numbers(false):'<p>個人の集計値は共有されていません。</p>')+line('数え方','条件の意味について確認が必要だった試作を、質問の回数にかかわらず1件と数えます。')+line('まだ不明なこと','具体例だけが結果に影響したかは分かりません。')
+ }
+ if(!team){
+ if(t===2&&!phase)return prepare()
+ return '<h2>「選択を保つ」って、いつまで？</h2>'+scene(3,'見本から戻ったとき','B案を選んで見本を閉じたら、B案のまま？ ページを開き直したときも？ 短い一文では、どこまで作るか分かりません。')+line('届けたい価値','読む人が同じ動きを思い描き、作り始める前に認識の違いに気づける。')+line('私が変えたこと','条件を書くときに、操作とその結果を1例添えます。決まっていない動きは質問として残します。')+line('個人での結果','条件の意味を聞き直した試作は、5件中3件から1件に。効果はまだ仮説です。')+actions(act('完成イメージを見る →','spread(false,1)'))+(phase?proposal('個人の手順はそのままです','チームの状況　·　'+phaseName())+actions(act('チームの提案を見る','spread(true)',true)):proposal(privateOnly?'個人で使い続けます':'この工夫をチームでも試しませんか？',privateOnly?'共有していません。後から提案することもできます。':'確認が必要な場面が減りました。チームでも同じ効果があるか、まず5件だけ試す案を用意しました。')+actions(privateOnly?'':act('個人で続ける','privateOnly=true;spread(false)'),act('共有する内容を見る','spread(false,3)',true)))+(t===2?example(true):'')
+ }
+ let intro='<h2>'+phaseName()+'</h2>'+scene(3,phase===4?'チーム共通のUI生成Skill':'チームへの提案',rule(teamLight))
+ if(phase===1)return intro+(t===0?line('狙い','同じ条件を読んだ人が、同じ操作と結果を思い描けるようにする。')+line('根拠',shareData?'個人の試作で確認が必要だった件数が5件中3件から1件に。迷う箇所に1例を添えた結果です。':'提案者の個人データは含まれていません。'):options(true))+example(teamLight)+proposal('私の提案','次の5件だけで試し、読み直しと読む時間を比べましょう。共通の手順にするかは結果を見て決められます。')+actions(act('見送る','advance(5)'),t===0?act('試し方を決める','spread(true,3)',true):act('5件で試す','advance(2)',true))
+ if(phase===2)return intro+line('対象','チームの次のUI試作5件だけ。共通設定には未反映です。')+line('確認すること','条件を聞き直した試作の件数と、読む時間の変化。')+example(teamLight)+actions(act('試行をやめる','advance(5)'),act('5件後の結果を体験する','advance(3)',true))
+ if(phase===3)return intro+numbers(true)+proposal(teamLight?'共通の手順に加えることを提案します':'例を絞って再度試しませんか？',teamLight?'読む時間は平均10秒増えました。確認は1件減りましたが、まだ少ない事例です。採用後も見直しましょう。':'確認は減りましたが、読む時間が平均50秒増えました。迷いやすい条件にだけ例を付ける案を勧めます。')+actions(act('見送る','advance(5)'),teamLight?'':act('例を絞って再試行','teamLight=true;advance(2)'),act('チーム共通にする','advance(4)',true))
+ return intro+line('適用範囲',phase===4?'次のUI試作からチーム全員に適用。個人の設定は維持し、同じ例は重ねて付けません。':'チームの手順は変わりません。')+(phase===4?example(teamLight)+line('次の振り返り','さらに5件で確認の件数と読む時間を見直します。'):'')+actions(act('個人の改善に戻る','spread(false)'),phase===5?act('もう一度検討する','advance(1)'):act('判断の履歴を見る','spreadHistory()',true))
+}
+
+function options(team){
+ let k=team?teamLight:limited
+ return '<div class=duoOptions>'+['迷う箇所に1例','全条件に通常例と例外例'].map((v,i)=>button('<b>'+v+'</b><small>'+(i?'例外の見落としを減らす':'読む量を抑える')+'</small>',(team?'teamLight':'limited')+'='+(!i)+';spread('+team+',3)',k===!i)).join('')+'</div>'
+}
+function prepare(){
+ return '<h2>チームに見せる内容</h2>'+options(false)+line('変更案',rule(limited))+line('試す範囲','UI試作5件で、確認の件数と読む時間を比較する。')+'<label class=shareCheck><input type=checkbox '+(withData?'checked':'')+' onchange="withData=this.checked;spread(false,3)"><span>個人の集計値も含める<small>確認が必要だった試作　5件中3件 → 5件中1件'+(limited?'':'（1例だけ添えたときの記録）')+'</small></span></label>'+example(limited)+'<div class=note><b>共有しないもの</b><p>会話の原文、個人設定、試作ごとの記録は含めません。提案した時点ではチームの設定も変わりません。</p></div>'+actions(act('個人で続ける','privateOnly=true;spread(false)'),act('チームに提案する','advance(1)',true))+'<small>この画面の中でチームの視点に切り替わります。実際の送信はありません。</small>'
+}
+function advance(n){
+ if(!phase){shareData=withData;teamLight=shareLight=limited}
+ phase=n;spreadLog.push({n,text:['','提案を受け取りました','5件で試行','5件の結果を確認','共通の手順に採用','今回は見送り'][n],light:teamLight})
+ spread(true)
+}
+function spreadHistory(){
+ let d=$('past')
+ d.innerHTML='<div class=row><b>検討と判断の履歴</b>'+act('閉じる ×',"this.closest('dialog').close()")+'</div>'+(!teamView?'<div class=event>自分のSkillに具体例を追加し、5件で試しました。</div>':'')+spreadLog.map(a=>'<div class=event><b>'+a.text+'</b><p>'+rule(a.light)+'</p>'+(a.n===3?'<small>確認が必要な試作　'+(a.light?'5件中2件 → 1件　読む時間は平均10秒増':'5件中2件 → 0件　読む時間は平均50秒増')+'</small>':'')+'</div>').join('')+'<small>体験デモの記録です。</small>';addConsultLog(d);d.showModal()
+}
+
+arrived=true;hiddenPost=true;heads();tab=0;render();toolbar=$('heading').cloneNode(true);positionDemo()
+</script></html>
